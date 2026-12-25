@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_controls_save">Save</string>
+    <string name="design_sample_controls_cancel">Not now</string>
+    <string name="design_sample_controls_remove">Remove</string>
+    <string name="design_sample_controls_join">Join the call</string>
+    <string name="design_sample_controls_long">Send the weekly report to everyone in the design team</string>
+    <string name="design_sample_controls_search">Search</string>
+    <string name="design_sample_controls_more">More options</string>
+    <string name="design_sample_controls_add">Add</string>
+    <string name="design_sample_controls_mic">Microphone</string>
+    <string name="design_sample_controls_yes">Going</string>
+    <string name="design_sample_controls_maybe">Maybe</string>
+    <string name="design_sample_controls_no">No</string>
+    <string name="design_sample_controls_people">People</string>
+    <string name="design_sample_controls_rooms">Rooms</string>
+    <string name="design_sample_controls_mine">Mine</string>
+    <string name="design_sample_controls_everyone">Everyone</string>
+    <string name="design_sample_controls_late">Late</string>
+    <string name="design_sample_controls_done">Done</string>
+    <string name="design_sample_controls_remind">Remind me</string>
+</resources>

@@ -37,7 +37,11 @@ data class WorkplaceColours(
     val cloud: Color,
     val onSoft: Color,
     val onSoftQuiet: Color,
-    val snackAction: Color
+    val snackAction: Color,
+    /** Half transparent light on a soft coloured card, for the buttons and labels that sit on it. */
+    val veil: Color,
+    /** Laid thinly over what lies behind, to push it back. */
+    val shade: Color
 )
 
 val DayColours = WorkplaceColours(
@@ -71,7 +75,9 @@ val DayColours = WorkplaceColours(
     cloud = Color(0xFFE6E5DF),
     onSoft = Color(0xFF1A1A17),
     onSoftQuiet = Color(0xFF4B4A45),
-    snackAction = Color(0xFFF6D06A)
+    snackAction = Color(0xFFF6D06A),
+    veil = Color(0x80FFFFFF),
+    shade = Color(0xFF000000)
 )
 
 val NightColours = WorkplaceColours(
@@ -105,7 +111,9 @@ val NightColours = WorkplaceColours(
     cloud = Color(0xFF3B3A35),
     onSoft = Color(0xFFF6F4EC),
     onSoftQuiet = Color(0xFFD9D6CA),
-    snackAction = Color(0xFF7A5200)
+    snackAction = Color(0xFF7A5200),
+    veil = Color(0x44000000),
+    shade = Color(0xFF000000)
 )
 
 internal val LocalWorkplaceColours = staticCompositionLocalOf { DayColours }

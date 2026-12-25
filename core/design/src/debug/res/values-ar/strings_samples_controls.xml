@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_controls_save">حفظ</string>
+    <string name="design_sample_controls_cancel">ليس الآن</string>
+    <string name="design_sample_controls_remove">إزالة</string>
+    <string name="design_sample_controls_join">انضم إلى المكالمة</string>
+    <string name="design_sample_controls_long">أرسل التقرير الأسبوعي إلى جميع أعضاء فريق التصميم</string>
+    <string name="design_sample_controls_search">بحث</string>
+    <string name="design_sample_controls_more">خيارات أخرى</string>
+    <string name="design_sample_controls_add">إضافة</string>
+    <string name="design_sample_controls_mic">الميكروفون</string>
+    <string name="design_sample_controls_yes">سأحضر</string>
+    <string name="design_sample_controls_maybe">ربما</string>
+    <string name="design_sample_controls_no">لا</string>
+    <string name="design_sample_controls_people">الأشخاص</string>
+    <string name="design_sample_controls_rooms">الغرف</string>
+    <string name="design_sample_controls_mine">مهامي</string>
+    <string name="design_sample_controls_everyone">الجميع</string>
+    <string name="design_sample_controls_late">متأخرة</string>
+    <string name="design_sample_controls_done">منجزة</string>
+    <string name="design_sample_controls_remind">ذكّرني</string>
+</resources>

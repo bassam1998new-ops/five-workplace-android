@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_controls_busy">جارٍ التنفيذ</string>
+    <string name="design_controls_later">لاحقًا</string>
+</resources>
