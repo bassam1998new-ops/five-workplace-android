@@ -28,6 +28,11 @@ private fun formatter(pattern: String): DateTimeFormatter =
 fun timeText(time: LocalTime): String =
     formatter(if (DateFormat.is24HourFormat(LocalContext.current)) "H:mm" else "h:mm").format(time)
 
+/** 2, or 14 when the phone uses the 24-hour clock. */
+@Composable
+fun hourText(time: LocalTime): String =
+    formatter(if (DateFormat.is24HourFormat(LocalContext.current)) "H" else "h").format(time)
+
 /** 2:30 PM, or 14:30 when the phone uses the 24-hour clock. */
 @Composable
 fun wholeTimeText(time: LocalTime): String =

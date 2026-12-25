@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="office_sample_floor">الطابق الأرضي</string>
+    <string name="office_sample_nour">نور حداد</string>
+    <string name="office_sample_nour_short">نور</string>
+    <string name="office_sample_sam">سام بورتر</string>
+    <string name="office_sample_sam_short">سام</string>
+    <string name="office_sample_lee">لي موران</string>
+    <string name="office_sample_lee_short">لي</string>
+    <string name="office_sample_rana">رنا عزيز</string>
+    <string name="office_sample_rana_short">رنا</string>
+    <string name="office_sample_theo">ثيو ليند</string>
+    <string name="office_sample_theo_short">ثيو</string>
+    <string name="office_sample_ines">إينيس كوستا</string>
+    <string name="office_sample_ines_short">إينيس</string>
+    <string name="office_sample_dina">دينا</string>
+    <string name="office_sample_scout">سكاوت</string>
+    <string name="office_sample_about_me">متاح</string>
+    <string name="office_sample_about_sam">في تذوق القائمة، يقدّم</string>
+    <string name="office_sample_about_lee">في تذوق القائمة</string>
+    <string name="office_sample_about_rana">متاحة</string>
+    <string name="office_sample_about_theo">يركّز، بقيت 25 دقيقة</string>
+    <string name="office_sample_about_ines">في إجازة، تعود الأحد</string>
+    <string name="office_sample_tasting">تذوق القائمة</string>
+    <string name="office_sample_lights">اختيار الأضواء</string>
+    <string name="office_sample_plants">نباتات الشرفة</string>
+    <string name="office_sample_long_table">الطاولة الطويلة</string>
+    <string name="office_sample_kitchen">مطبخ التجارب</string>
+    <string name="office_sample_reception">الاستقبال</string>
+    <string name="office_sample_quiet">الركن الهادئ</string>
+    <string name="office_sample_sofas">الأرائك</string>
+    <string name="office_sample_workshop">الورشة</string>
+    <string name="office_sample_terrace">الشرفة</string>
+    <string name="office_sample_problem">تعذّر تحميل المكتب</string>
+</resources>

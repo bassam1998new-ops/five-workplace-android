@@ -7,18 +7,19 @@ import androidx.compose.ui.graphics.Color
 enum class SoftColour { Butter, Lilac, Mint, Peach, Sky, Lime, Cloud, Urgent }
 
 val SoftColour.background: Color
-    @Composable get() = with(WorkplaceTheme.colours) {
-        when (this@background) {
-            SoftColour.Butter -> butter
-            SoftColour.Lilac -> lilac
-            SoftColour.Mint -> mint
-            SoftColour.Peach -> peach
-            SoftColour.Sky -> sky
-            SoftColour.Lime -> lime
-            SoftColour.Cloud -> cloud
-            SoftColour.Urgent -> urgentSoft
-        }
-    }
+    @Composable get() = of(WorkplaceTheme.colours)
+
+/** The same colour for drawing, where nothing can be composed. */
+fun SoftColour.of(colours: WorkplaceColours): Color = when (this) {
+    SoftColour.Butter -> colours.butter
+    SoftColour.Lilac -> colours.lilac
+    SoftColour.Mint -> colours.mint
+    SoftColour.Peach -> colours.peach
+    SoftColour.Sky -> colours.sky
+    SoftColour.Lime -> colours.lime
+    SoftColour.Cloud -> colours.cloud
+    SoftColour.Urgent -> colours.urgentSoft
+}
 
 val SoftColour.content: Color
     @Composable get() = with(WorkplaceTheme.colours) {

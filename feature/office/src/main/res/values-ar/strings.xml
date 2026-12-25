@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="office_title">المكتب</string>
+    <string name="office_people">الأشخاص</string>
+    <string name="office_rooms">الغرف</string>
+    <string name="office_find_me">اعثر علي</string>
+    <string name="office_nobody">لا أحد هنا بعد</string>
+    <string name="office_say_hello">ألق التحية في الدردشة</string>
+    <string name="office_meeting_until">%1$s حتى %2$s</string>
+    <string name="office_until">حتى %1$s</string>
+    <string name="office_free">متاحة</string>
+    <string name="office_of_seats">%1$s من %2$s</string>
+    <string name="office_of_seats_in">%1$s من %2$s هنا</string>
+    <string name="office_live">مباشر</string>
+    <string name="office_you">أنت</string>
+    <string name="office_needs_you">يحتاج إليك</string>
+    <string name="office_waving">يلوّح</string>
+    <string name="office_knocking">يطرق الباب</string>
+    <string name="office_walk_over">اذهب إليه</string>
+    <string name="office_knock">اطرق الباب</string>
+    <string name="office_wave">لوّح</string>
+    <string name="office_message">رسالة</string>
+    <string name="office_call">اتصال</string>
+    <string name="office_open_tasks">المهام المفتوحة</string>
+    <string name="office_join">انضم</string>
+    <string name="office_you_are_here">أنت هنا</string>
+    <string name="office_show_more">عرض المزيد</string>
+    <string name="office_show_less">عرض أقل</string>
+    <plurals name="office_in">
+        <item quantity="zero">%1$s هنا</item>
+        <item quantity="one">%1$s هنا</item>
+        <item quantity="two">%1$s هنا</item>
+        <item quantity="few">%1$s هنا</item>
+        <item quantity="many">%1$s هنا</item>
+        <item quantity="other">%1$s هنا</item>
+    </plurals>
+    <plurals name="office_free_seats">
+        <item quantity="zero">متاحة، %1$s مقعد</item>
+        <item quantity="one">متاحة، مقعد %1$s</item>
+        <item quantity="two">متاحة، %1$s مقعدان</item>
+        <item quantity="few">متاحة، %1$s مقاعد</item>
+        <item quantity="many">متاحة، %1$s مقعدًا</item>
+        <item quantity="other">متاحة، %1$s مقعد</item>
+    </plurals>
+</resources>

@@ -62,7 +62,7 @@ internal fun Bar(
             )
         }
         Box(Modifier.weight(1f)) { title() }
-        if (offline && LocalOffline.current) OfflineSign()
+        if (offline) OfflineSign()
         tools()
     }
 }
@@ -86,9 +86,10 @@ internal fun BarTitle(text: String, shown: Boolean, large: Boolean, modifier: Mo
     )
 }
 
-/** Many of a page's changes wait until the phone is online again. */
+/** Many of a page's changes wait until the phone is online again. Shows nothing while it is. */
 @Composable
-private fun OfflineSign(modifier: Modifier = Modifier) {
+fun OfflineSign(modifier: Modifier = Modifier) {
+    if (!LocalOffline.current) return
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(Corners.medium),

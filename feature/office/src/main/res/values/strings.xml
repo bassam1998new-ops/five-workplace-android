@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="office_title">Office</string>
+    <string name="office_people">People</string>
+    <string name="office_rooms">Rooms</string>
+    <string name="office_find_me">Find me</string>
+    <string name="office_nobody">No one is in yet</string>
+    <string name="office_say_hello">Say hello in chat</string>
+    <string name="office_meeting_until">%1$s until %2$s</string>
+    <string name="office_until">Until %1$s</string>
+    <string name="office_free">Free</string>
+    <string name="office_of_seats">%1$s of %2$s</string>
+    <string name="office_of_seats_in">%1$s of %2$s in</string>
+    <string name="office_live">Live</string>
+    <string name="office_you">You</string>
+    <string name="office_needs_you">Needs you</string>
+    <string name="office_waving">Waving</string>
+    <string name="office_knocking">Knocking</string>
+    <string name="office_walk_over">Walk over</string>
+    <string name="office_knock">Knock</string>
+    <string name="office_wave">Wave</string>
+    <string name="office_message">Message</string>
+    <string name="office_call">Call</string>
+    <string name="office_open_tasks">Open tasks</string>
+    <string name="office_join">Join</string>
+    <string name="office_you_are_here">You are here</string>
+    <string name="office_show_more">Show more</string>
+    <string name="office_show_less">Show less</string>
+    <plurals name="office_in">
+        <item quantity="one">%1$s in</item>
+        <item quantity="other">%1$s in</item>
+    </plurals>
+    <plurals name="office_free_seats">
+        <item quantity="one">Free, %1$s seat</item>
+        <item quantity="other">Free, %1$s seats</item>
+    </plurals>
+</resources>

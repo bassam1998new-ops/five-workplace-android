@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="office_sample_floor">Ground floor</string>
+    <string name="office_sample_nour">Nour Haddad</string>
+    <string name="office_sample_nour_short">Nour</string>
+    <string name="office_sample_sam">Sam Porter</string>
+    <string name="office_sample_sam_short">Sam</string>
+    <string name="office_sample_lee">Lee Moran</string>
+    <string name="office_sample_lee_short">Lee</string>
+    <string name="office_sample_rana">Rana Aziz</string>
+    <string name="office_sample_rana_short">Rana</string>
+    <string name="office_sample_theo">Theo Lind</string>
+    <string name="office_sample_theo_short">Theo</string>
+    <string name="office_sample_ines">Ines Costa</string>
+    <string name="office_sample_ines_short">Ines</string>
+    <string name="office_sample_dina">Dina</string>
+    <string name="office_sample_scout">Scout</string>
+    <string name="office_sample_about_me">Available</string>
+    <string name="office_sample_about_sam">In Menu tasting, presenting</string>
+    <string name="office_sample_about_lee">In Menu tasting</string>
+    <string name="office_sample_about_rana">Available</string>
+    <string name="office_sample_about_theo">Focusing, 25 min left</string>
+    <string name="office_sample_about_ines">On leave, back Sunday</string>
+    <string name="office_sample_tasting">Menu tasting</string>
+    <string name="office_sample_lights">Choosing the lights</string>
+    <string name="office_sample_plants">Plants for the terrace</string>
+    <string name="office_sample_long_table">Long table</string>
+    <string name="office_sample_kitchen">Test kitchen</string>
+    <string name="office_sample_reception">Reception</string>
+    <string name="office_sample_quiet">Quiet corner</string>
+    <string name="office_sample_sofas">Sofas</string>
+    <string name="office_sample_workshop">Workshop</string>
+    <string name="office_sample_terrace">Terrace</string>
+    <string name="office_sample_problem">The office did not load</string>
+</resources>

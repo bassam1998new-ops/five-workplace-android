@@ -31,6 +31,7 @@ object Sizes {
     val face: Dp = 50.dp
     val faceTiny: Dp = 28.dp
     val faceLarge: Dp = 132.dp
+    val faceSheet: Dp = 116.dp
     val pill: Dp = 26.dp
     val badge: Dp = 22.dp
     val line: Dp = 1.5.dp
@@ -74,6 +75,9 @@ object Sizes {
     val chart: Dp = 112.dp
     val chartTall: Dp = 216.dp
     val bar: Dp = 26.dp
+
+    /** How much a sheet that always stays open shows before it is pulled up. */
+    val sheetMiddle: Dp = 330.dp
     val firstStep: Dp = 76.dp
     val weekDayWidth: Dp = 51.dp
     val weekDayHeight: Dp = 78.dp
