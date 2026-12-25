@@ -18,14 +18,14 @@ fun WorkplaceBadge(count: Int, modifier: Modifier = Modifier) {
     if (count <= 0) return
     val over = count > MOST_SHOWN
     val shown = if (over) {
-        stringResource(R.string.design_count_over, MOST_SHOWN)
+        stringResource(R.string.design_count_over, numberText(MOST_SHOWN))
     } else {
-        stringResource(R.string.design_count, count)
+        numberText(count)
     }
     val spoken = if (over) {
-        pluralStringResource(R.plurals.design_count_over_spoken, MOST_SHOWN, MOST_SHOWN)
+        pluralStringResource(R.plurals.design_count_over_spoken, MOST_SHOWN, numberText(MOST_SHOWN))
     } else {
-        pluralStringResource(R.plurals.design_count_spoken, count, count)
+        pluralStringResource(R.plurals.design_count_spoken, count, numberText(count))
     }
     Badge(
         modifier = modifier

@@ -6,11 +6,11 @@
     <string name="design_bubble_options">خيارات الرسالة</string>
     <string name="design_bubble_reply_to">رد على %1$s</string>
     <plurals name="design_bubble_reaction">
-        <item quantity="zero">%1$s، لا تفاعلات (%2$d)</item>
-        <item quantity="one">%1$s، تفاعل واحد (%2$d)</item>
-        <item quantity="two">%1$s، تفاعلان (%2$d)</item>
-        <item quantity="few">%1$s، %2$d تفاعلات</item>
-        <item quantity="many">%1$s، %2$d تفاعلًا</item>
-        <item quantity="other">%1$s، %2$d تفاعل</item>
+        <item quantity="zero">%1$s، لا تفاعلات (%2$s)</item>
+        <item quantity="one">%1$s، تفاعل واحد (%2$s)</item>
+        <item quantity="two">%1$s، تفاعلان (%2$s)</item>
+        <item quantity="few">%1$s، %2$s تفاعلات</item>
+        <item quantity="many">%1$s، %2$s تفاعلًا</item>
+        <item quantity="other">%1$s، %2$s تفاعل</item>
     </plurals>
 </resources>

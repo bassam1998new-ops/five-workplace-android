@@ -1,0 +1,51 @@
+package space.thefive.workplace.core.testing
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
+import com.google.common.truth.Truth.assertWithMessage
+import space.thefive.workplace.core.design.ShortenedText
+
+private val TOUCH = 48.dp
+
+/** No text on the screen is cut, except what is marked as shortened on purpose. */
+fun ComposeTestRule.assertNoTextIsCut() {
+    val mustFit = SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult) and
+        SemanticsMatcher.keyNotDefined(ShortenedText)
+    nodes(mustFit, eachText = true).forEach { node ->
+        val layouts = mutableListOf<TextLayoutResult>()
+        val asked = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        assertWithMessage("layout of a text").that(asked).isTrue()
+        layouts.forEach { assertWithMessage("cut text: ${it.layoutInput.text}").that(it.isCut()).isFalse() }
+        assertWithMessage("text cut by its box: ${layouts.first().layoutInput.text}")
+            .that(node.boundsInRoot.height)
+            .isAtLeast(node.size.height - 1f)
+    }
+}
+
+/** Every control has a name for TalkBack and is large enough to touch. */
+fun ComposeTestRule.assertControlsAreLargeAndNamed() {
+    val least = with(density) { TOUCH.toPx() } - 1f
+    nodes(hasClickAction()).forEach { node ->
+        val name = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } +
+            node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+        assertWithMessage("name of a control").that(name.filter { it.isNotBlank() }).isNotEmpty()
+        assertWithMessage("touch width of $name").that(node.touchBoundsInRoot.width).isAtLeast(least)
+        assertWithMessage("touch height of $name").that(node.touchBoundsInRoot.height).isAtLeast(least)
+    }
+}
+
+private fun TextLayoutResult.isCut(): Boolean = multiParagraph.didExceedMaxLines ||
+    multiParagraph.height > size.height + 1f ||
+    (0 until lineCount).any { line ->
+        isLineEllipsized(line) || getLineRight(line) - getLineLeft(line) > size.width + 1f
+    }
+
+private fun ComposeTestRule.nodes(matcher: SemanticsMatcher, eachText: Boolean = false): List<SemanticsNode> =
+    onAllNodes(matcher, useUnmergedTree = eachText).fetchSemanticsNodes(atLeastOneRootRequired = false)

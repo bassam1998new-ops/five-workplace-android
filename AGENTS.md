@@ -16,6 +16,7 @@ The rules of [the-five-workplace AGENTS.md](https://github.com/bassam1998new-ops
 | `app/` | `MainActivity`, `WorkplaceApp`, the start of the app |
 | `core/design/` | Colours, text styles, sizes, motion and every part. The only place where such a value is typed |
 | `core/shell/` | Tabs, page history, sheets, the line above the bar, the offline sign, links by id |
+| `core/testing/` | The looks and checks that tests of parts and pages share |
 | `feature/*/` | One module per tab: views and view models only. A feature never depends on another feature |
 | `build-logic/` | The build rules every module shares |
 | `tooling/` | The source check and its samples |

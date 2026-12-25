@@ -20,6 +20,7 @@ rootProject.name = "five-workplace-android"
 include(":app")
 include(":core:design")
 include(":core:shell")
+include(":core:testing")
 include(":feature:now")
 include(":feature:office")
 include(":feature:chat")

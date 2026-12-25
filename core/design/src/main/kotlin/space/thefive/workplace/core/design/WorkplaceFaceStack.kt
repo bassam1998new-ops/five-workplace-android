@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.Dp
 fun WorkplaceFaceStack(faces: List<Face>, modifier: Modifier = Modifier, size: Dp = Sizes.faceSmall) {
     val shown = faces.take(MOST_FACES)
     val more = faces.size - shown.size
-    val rest = if (more > 0) pluralStringResource(R.plurals.design_faces_more, more, more) else null
+    val rest = if (more > 0) pluralStringResource(R.plurals.design_faces_more, more, numberText(more)) else null
     val spoken = (shown.map { it.name } + listOfNotNull(rest))
         .joinToString(stringResource(R.string.design_list_separator))
     Row(
@@ -39,7 +39,11 @@ fun WorkplaceFaceStack(faces: List<Face>, modifier: Modifier = Modifier, size: D
                 Modifier.size(size).background(SoftColour.Cloud.background, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                FaceLetters(stringResource(R.string.design_faces_more_short, more), size, SoftColour.Cloud.content)
+                FaceLetters(
+                    stringResource(R.string.design_faces_more_short, numberText(more)),
+                    size,
+                    SoftColour.Cloud.content
+                )
             }
         }
     }

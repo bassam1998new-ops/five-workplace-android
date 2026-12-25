@@ -244,7 +244,7 @@ private fun Reactions(
                 R.plurals.design_bubble_reaction,
                 reaction.count,
                 reaction.name,
-                reaction.count
+                numberText(reaction.count)
             )
             Surface(
                 selected = reaction.chosen,
@@ -262,7 +262,11 @@ private fun Reactions(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = stringResource(R.string.design_bubble_reaction_chip, reaction.emoji, reaction.count),
+                        text = stringResource(
+                            R.string.design_bubble_reaction_chip,
+                            reaction.emoji,
+                            numberText(reaction.count)
+                        ),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.bodySmallEmphasized
                     )
