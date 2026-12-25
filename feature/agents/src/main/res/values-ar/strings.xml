@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agents_give_task">إسناد مهمة</string>
+    <string name="agents_agent">الوكيل</string>
+</resources>

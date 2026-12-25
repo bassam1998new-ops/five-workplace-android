@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="work_new">New</string>
+    <string name="work_task">Task</string>
+    <string name="work_project">Project</string>
+    <string name="work_event">Event</string>
+    <string name="work_timer">Timer</string>
+    <string name="work_report">Report</string>
+    <string name="work_new_task">New task</string>
+    <string name="work_new_project">New project</string>
+    <string name="work_new_event">New event</string>
+    <string name="work_start_timer">Start a timer</string>
+</resources>

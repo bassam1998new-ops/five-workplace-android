@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">The Five</string>
+    <string name="link">رابط</string>
+    <string name="link_unknown">هذا الرابط لا يفتح</string>
+    <string name="link_unknown_why">قد يكون قديمًا أو غير مكتمل.</string>
 </resources>

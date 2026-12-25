@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="office_book_room">حجز غرفة</string>
+    <string name="office_person">الشخص</string>
+    <string name="office_room">الغرفة</string>
+</resources>

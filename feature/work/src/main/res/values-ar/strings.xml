@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="work_new">جديد</string>
+    <string name="work_task">المهمة</string>
+    <string name="work_project">المشروع</string>
+    <string name="work_event">موعد</string>
+    <string name="work_timer">مؤقت</string>
+    <string name="work_report">التقرير</string>
+    <string name="work_new_task">مهمة جديدة</string>
+    <string name="work_new_project">مشروع جديد</string>
+    <string name="work_new_event">موعد جديد</string>
+    <string name="work_start_timer">بدء مؤقت</string>
+</resources>
