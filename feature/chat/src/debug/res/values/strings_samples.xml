@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_sample_nour">Nour</string>
+    <string name="chat_sample_sam">Sam</string>
+    <string name="chat_sample_lee">Lee</string>
+    <string name="chat_sample_rana">Rana</string>
+    <string name="chat_sample_theo">Theo</string>
+    <string name="chat_sample_scout">Scout</string>
+    <string name="chat_sample_job_sam">Head of the kitchen</string>
+    <string name="chat_sample_job_lee">Garden</string>
+    <string name="chat_sample_job_rana">Front of house</string>
+    <string name="chat_sample_job_theo">Workshop</string>
+    <string name="chat_sample_channel_one">kitchen</string>
+    <string name="chat_sample_channel_two">opening-evening</string>
+    <string name="chat_sample_room">Garden room</string>
+    <string name="chat_sample_decided">We take the round tables for the terrace.</string>
+    <string name="chat_sample_started">The tasting has started, come in when you like.</string>
+    <string name="chat_sample_look">Can you look at it before the tasting?</string>
+    <string name="chat_sample_lanterns">I can hang the lanterns tonight</string>
+    <string name="chat_sample_suppliers">I compared six flower shops. Two of them deliver on Sundays.</string>
+    <string name="chat_sample_thanks">Thank you, that helps a lot</string>
+    <string name="chat_sample_file">Seating plan.pdf</string>
+    <string name="chat_sample_file_size">3 pages, 640 KB</string>
+    <string name="chat_sample_tables">The carpenter brings the long table on Thursday.</string>
+    <string name="chat_sample_plan">Here is the seating plan. Please add who sits with you.</string>
+    <string name="chat_sample_rule">From Monday the back door stays closed after nine in the evening.</string>
+    <string name="chat_sample_ask_dina">\@Dina please remind us on Friday</string>
+    <string name="chat_sample_summary">Sam shared the seating plan. The back door closes at nine from Monday.</string>
+    <string name="chat_sample_voice_words">The baker comes an hour later, so we set the tables first.</string>
+    <string name="chat_sample_about">In the tasting until 11:30</string>
+    <string name="chat_sample_question">How does the terrace look?</string>
+    <string name="chat_sample_photo_words">Almost there. The plants arrived this morning.</string>
+    <string name="chat_sample_agent_job">Compares offers</string>
+    <string name="chat_sample_working">I started to look for garden tents.</string>
+    <string name="chat_sample_reply_one">I sit with the neighbours.</string>
+    <string name="chat_sample_reply_two">Please keep one chair free near the door.</string>
+    <string name="chat_sample_problem">The chats could not be loaded.</string>
+</resources>

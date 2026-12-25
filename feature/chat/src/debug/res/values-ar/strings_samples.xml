@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_sample_nour">نور</string>
+    <string name="chat_sample_sam">سام</string>
+    <string name="chat_sample_lee">لي</string>
+    <string name="chat_sample_rana">رنا</string>
+    <string name="chat_sample_theo">ثيو</string>
+    <string name="chat_sample_scout">سكاوت</string>
+    <string name="chat_sample_job_sam">رئيس المطبخ</string>
+    <string name="chat_sample_job_lee">الحديقة</string>
+    <string name="chat_sample_job_rana">الاستقبال</string>
+    <string name="chat_sample_job_theo">الورشة</string>
+    <string name="chat_sample_channel_one">المطبخ</string>
+    <string name="chat_sample_channel_two">ليلة-الافتتاح</string>
+    <string name="chat_sample_room">غرفة الحديقة</string>
+    <string name="chat_sample_decided">سنأخذ الطاولات المستديرة للشرفة.</string>
+    <string name="chat_sample_started">بدأ التذوق، ادخل متى شئت.</string>
+    <string name="chat_sample_look">هل يمكنك النظر إليها قبل التذوق؟</string>
+    <string name="chat_sample_lanterns">أستطيع تعليق الفوانيس الليلة</string>
+    <string name="chat_sample_suppliers">قارنت ستة محلات زهور. اثنان منها يوصلان يوم الأحد.</string>
+    <string name="chat_sample_thanks">شكرًا لك، هذا يساعد كثيرًا</string>
+    <string name="chat_sample_file">مخطط الجلوس.pdf</string>
+    <string name="chat_sample_file_size">3 صفحات، 640 كيلوبايت</string>
+    <string name="chat_sample_tables">يحضر النجار الطاولة الطويلة يوم الخميس.</string>
+    <string name="chat_sample_plan">هذا مخطط الجلوس. أضف من يجلس معك من فضلك.</string>
+    <string name="chat_sample_rule">ابتداءً من الاثنين يبقى الباب الخلفي مغلقًا بعد التاسعة مساءً.</string>
+    <string name="chat_sample_ask_dina">\@دينا ذكّرينا يوم الجمعة من فضلك</string>
+    <string name="chat_sample_summary">شارك سام مخطط الجلوس. يُغلق الباب الخلفي في التاسعة ابتداءً من الاثنين.</string>
+    <string name="chat_sample_voice_words">سيأتي الخباز بعد ساعة، لذلك نجهز الطاولات أولًا.</string>
+    <string name="chat_sample_about">في جلسة التذوق حتى 11:30</string>
+    <string name="chat_sample_question">كيف تبدو الشرفة؟</string>
+    <string name="chat_sample_photo_words">اقتربنا. وصلت النباتات هذا الصباح.</string>
+    <string name="chat_sample_agent_job">يقارن العروض</string>
+    <string name="chat_sample_working">بدأت البحث عن خيام للحديقة.</string>
+    <string name="chat_sample_reply_one">سأجلس مع الجيران.</string>
+    <string name="chat_sample_reply_two">اتركوا كرسيًا فارغًا قرب الباب من فضلكم.</string>
+    <string name="chat_sample_problem">تعذر تحميل الدردشات.</string>
+</resources>
