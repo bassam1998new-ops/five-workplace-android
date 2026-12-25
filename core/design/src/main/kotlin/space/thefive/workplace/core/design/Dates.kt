@@ -75,3 +75,15 @@ fun durationText(minutes: Int): String {
 }
 
 private const val MINUTES_IN_HOUR = 60
+
+/** Monday, in the form that stands inside a sentence. */
+@Composable
+fun weekdayText(day: DayOfWeek): String = day.getDisplayName(JavaTextStyle.FULL, locale())
+
+/** 2:00 to 2:30, and where when there is a [place]. */
+@Composable
+fun timeSpanText(start: LocalTime, end: LocalTime, place: String? = null): String = if (place == null) {
+    stringResource(R.string.design_time_span, timeText(start), timeText(end))
+} else {
+    stringResource(R.string.design_time_span_in, timeText(start), timeText(end), place)
+}

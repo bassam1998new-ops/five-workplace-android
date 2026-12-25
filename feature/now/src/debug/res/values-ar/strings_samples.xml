@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="now_sample_me">نور</string>
+    <string name="now_sample_sam">سام</string>
+    <string name="now_sample_lee">لي</string>
+    <string name="now_sample_rana">رنا</string>
+    <string name="now_sample_quill">كويل</string>
+    <string name="now_sample_scout">سكاوت</string>
+    <string name="now_sample_company">مائدة الحصاد</string>
+    <string name="now_sample_live">تذوق القائمة</string>
+    <string name="now_sample_menu">نص قائمة الربيع بلغتين</string>
+    <string name="now_sample_menu_en">طازج من الحديقة</string>
+    <string name="now_sample_size">310 كلمات</string>
+    <string name="now_sample_question">غيّر مورّد الفرن يوم التسليم. أي يوم يناسب المطبخ؟</string>
+    <string name="now_sample_question_task">طلب الفرن الجديد</string>
+    <string name="now_sample_answer_one">صباح الثلاثاء</string>
+    <string name="now_sample_answer_two">مساء الخميس</string>
+    <string name="now_sample_answer_three">طلب يوم آخر</string>
+    <string name="now_sample_stuck">موقع الصور يطلب تسجيل دخول لا أملكه.</string>
+    <string name="now_sample_stuck_task">جمع صور قاعة الطعام</string>
+    <string name="now_sample_stuck_one">استخدام صورنا</string>
+    <string name="now_sample_stuck_two">طلب الدخول من سام</string>
+    <string name="now_sample_late">اختيار الأطباق الجديدة</string>
+    <string name="now_sample_project">قاعة الطعام</string>
+    <string name="now_sample_task_one">الاتصال بمحل الزهور بشأن أمسية الافتتاح</string>
+    <string name="now_sample_task_two">مراجعة قائمة الضيوف</string>
+    <string name="now_sample_project_two">أمسية الافتتاح</string>
+    <string name="now_sample_event_one">جولة المطبخ</string>
+    <string name="now_sample_event_two">توزيع الطاولات</string>
+    <string name="now_sample_event_three">مكالمة المورّد</string>
+    <string name="now_sample_event_all">عطلة الموظفين</string>
+    <string name="now_sample_room">غرفة الحديقة</string>
+    <string name="now_sample_problem">تعذر تحميل الصفحة</string>
+</resources>

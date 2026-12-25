@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="now_app">The Five</string>
+    <string name="now_ask_dina">Ask Dina</string>
+    <string name="now_live">Live %1$s</string>
+    <string name="now_walk_over">Walk over</string>
+    <string name="now_ready">Ready to check</string>
+    <string name="now_version">Version %1$s</string>
+    <string name="now_version_with">Version %1$s, %2$s</string>
+    <string name="now_send_back">Send back</string>
+    <string name="now_approve">Approve</string>
+    <string name="now_asks">%1$s asks</string>
+    <string name="now_stuck">%1$s is stuck</string>
+    <string name="now_look">Look</string>
+    <string name="now_person_and_project">%1$s, %2$s</string>
+    <string name="now_move_to">Move to %1$s</string>
+    <string name="now_ask">Ask %1$s</string>
+    <string name="now_before">Before %1$s</string>
+    <string name="now_hours_title">Send last week\u2019s hours</string>
+    <string name="now_open">Open</string>
+    <string name="now_send">Send %1$s</string>
+    <string name="now_all_clear">All clear</string>
+    <string name="now_next_is">Next is %1$s at %2$s</string>
+    <string name="now_nothing_else">Nothing else today</string>
+    <string name="now_next_today">Next today</string>
+    <string name="now_done">Done: %1$s</string>
+    <string name="now_start_timer">Start the timer for %1$s</string>
+    <string name="now_pause_timer">Pause the timer for %1$s</string>
+    <string name="now_all_day">All day</string>
+    <string name="now_going">Going</string>
+    <string name="now_declined">Declined</string>
+    <string name="now_decline">Decline</string>
+    <string name="now_accept">Accept</string>
+    <string name="now_welcome">Welcome, %1$s</string>
+    <string name="now_first_day_at">Your first day at %1$s</string>
+    <string name="now_you_are_set">You are set</string>
+    <string name="now_first_steps">First steps</string>
+    <string name="now_step_done">Done</string>
+    <string name="now_say_hello">Say hello</string>
+    <string name="now_look_around">Look around the office</string>
+    <string name="now_last_week">Last week</string>
+    <string name="now_hours_last_week">%1$s last week</string>
+    <string name="now_day_off">Off</string>
+    <string name="now_day_hours">%1$s, %2$s</string>
+    <string name="now_send_to">Send to %1$s</string>
+    <string name="now_sent_to">Sent to %1$s</string>
+    <plurals name="now_need_you">
+        <item quantity="one">needs you</item>
+        <item quantity="other">need you</item>
+    </plurals>
+    <plurals name="now_count_need_you">
+        <item quantity="one">%1$s needs you</item>
+        <item quantity="other">%1$s need you</item>
+    </plurals>
+    <plurals name="now_days_late">
+        <item quantity="one">%1$s day late</item>
+        <item quantity="other">%1$s days late</item>
+    </plurals>
+</resources>

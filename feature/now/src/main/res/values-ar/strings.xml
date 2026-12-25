@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="now_app">The Five</string>
+    <string name="now_ask_dina">اسأل دينا</string>
+    <string name="now_live">مباشر %1$s</string>
+    <string name="now_walk_over">انضم إليهم</string>
+    <string name="now_ready">جاهز للمراجعة</string>
+    <string name="now_version">الإصدار %1$s</string>
+    <string name="now_version_with">الإصدار %1$s، %2$s</string>
+    <string name="now_send_back">إعادة</string>
+    <string name="now_approve">موافقة</string>
+    <string name="now_asks">سؤال من %1$s</string>
+    <string name="now_stuck">%1$s بحاجة إلى مساعدة</string>
+    <string name="now_look">عرض</string>
+    <string name="now_person_and_project">%1$s، %2$s</string>
+    <string name="now_move_to">نقل إلى %1$s</string>
+    <string name="now_ask">سؤال %1$s</string>
+    <string name="now_before">قبل %1$s</string>
+    <string name="now_hours_title">أرسل ساعات الأسبوع الماضي</string>
+    <string name="now_open">فتح</string>
+    <string name="now_send">إرسال %1$s</string>
+    <string name="now_all_clear">لا شيء ينتظرك</string>
+    <string name="now_next_is">التالي %1$s في %2$s</string>
+    <string name="now_nothing_else">لا شيء آخر اليوم</string>
+    <string name="now_next_today">التالي اليوم</string>
+    <string name="now_done">تم: %1$s</string>
+    <string name="now_start_timer">بدء المؤقت لمهمة %1$s</string>
+    <string name="now_pause_timer">إيقاف المؤقت لمهمة %1$s مؤقتًا</string>
+    <string name="now_all_day">طوال اليوم</string>
+    <string name="now_going">سأحضر</string>
+    <string name="now_declined">معتذر</string>
+    <string name="now_decline">اعتذار</string>
+    <string name="now_accept">قبول</string>
+    <string name="now_welcome">مرحبًا، %1$s</string>
+    <string name="now_first_day_at">يومك الأول في %1$s</string>
+    <string name="now_you_are_set">أنت جاهز</string>
+    <string name="now_first_steps">الخطوات الأولى</string>
+    <string name="now_step_done">تم</string>
+    <string name="now_say_hello">ألقِ التحية</string>
+    <string name="now_look_around">تجوّل في المكتب</string>
+    <string name="now_last_week">الأسبوع الماضي</string>
+    <string name="now_hours_last_week">%1$s الأسبوع الماضي</string>
+    <string name="now_day_off">إجازة</string>
+    <string name="now_day_hours">%1$s، %2$s</string>
+    <string name="now_send_to">إرسال إلى %1$s</string>
+    <string name="now_sent_to">أُرسلت إلى %1$s</string>
+    <plurals name="now_need_you">
+        <item quantity="zero">تنتظرك</item>
+        <item quantity="one">ينتظرك</item>
+        <item quantity="two">ينتظرانك</item>
+        <item quantity="few">تنتظرك</item>
+        <item quantity="many">تنتظرك</item>
+        <item quantity="other">تنتظرك</item>
+    </plurals>
+    <plurals name="now_count_need_you">
+        <item quantity="zero">%1$s تنتظرك</item>
+        <item quantity="one">%1$s ينتظرك</item>
+        <item quantity="two">%1$s ينتظرانك</item>
+        <item quantity="few">%1$s تنتظرك</item>
+        <item quantity="many">%1$s تنتظرك</item>
+        <item quantity="other">%1$s تنتظرك</item>
+    </plurals>
+    <plurals name="now_days_late">
+        <item quantity="zero">غير متأخر</item>
+        <item quantity="one">متأخر يومًا</item>
+        <item quantity="two">متأخر يومين</item>
+        <item quantity="few">متأخر %1$s أيام</item>
+        <item quantity="many">متأخر %1$s يومًا</item>
+        <item quantity="other">متأخر %1$s يوم</item>
+    </plurals>
+</resources>

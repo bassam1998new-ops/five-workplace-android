@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="now_sample_me">Nour</string>
+    <string name="now_sample_sam">Sam</string>
+    <string name="now_sample_lee">Lee</string>
+    <string name="now_sample_rana">Rana</string>
+    <string name="now_sample_quill">Quill</string>
+    <string name="now_sample_scout">Scout</string>
+    <string name="now_sample_company">Harvest Table</string>
+    <string name="now_sample_live">Menu tasting</string>
+    <string name="now_sample_menu">Spring menu text, two languages</string>
+    <string name="now_sample_menu_en">Fresh from the garden</string>
+    <string name="now_sample_size">310 words</string>
+    <string name="now_sample_question">The oven supplier changed the delivery day. Which day fits the kitchen?</string>
+    <string name="now_sample_question_task">Order the new oven</string>
+    <string name="now_sample_answer_one">Tuesday morning</string>
+    <string name="now_sample_answer_two">Thursday evening</string>
+    <string name="now_sample_answer_three">Ask for another day</string>
+    <string name="now_sample_stuck">The photo site needs a login I do not have.</string>
+    <string name="now_sample_stuck_task">Collect photos of the dining room</string>
+    <string name="now_sample_stuck_one">Use our own photos</string>
+    <string name="now_sample_stuck_two">Ask Sam for the login</string>
+    <string name="now_sample_late">Choose the new plates</string>
+    <string name="now_sample_project">Dining room</string>
+    <string name="now_sample_task_one">Call the flower shop about the opening evening</string>
+    <string name="now_sample_task_two">Check the guest list</string>
+    <string name="now_sample_project_two">Opening evening</string>
+    <string name="now_sample_event_one">Kitchen round</string>
+    <string name="now_sample_event_two">Table layout</string>
+    <string name="now_sample_event_three">Supplier call</string>
+    <string name="now_sample_event_all">Staff holiday</string>
+    <string name="now_sample_room">Garden room</string>
+    <string name="now_sample_problem">Now could not be loaded</string>
+</resources>

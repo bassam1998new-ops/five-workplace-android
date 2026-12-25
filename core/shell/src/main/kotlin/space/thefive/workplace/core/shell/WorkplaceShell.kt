@@ -13,6 +13,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -33,6 +35,7 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
+import space.thefive.workplace.core.design.LARGE_TEXT
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceBadge
 import space.thefive.workplace.core.design.WorkplaceTheme
@@ -97,7 +100,9 @@ private fun Tabs(open: Tab, waiting: Map<Tab, Int>, onOpen: (Tab) -> Unit, modif
 
 @Composable
 private fun TabIcon(tab: Tab, selected: Boolean, waiting: Int) {
-    BadgedBox(badge = { if (waiting > 0) WorkplaceBadge(waiting) }) {
+    // A large count moves aside, so that the icon stays in sight.
+    val aside = if (LocalDensity.current.fontScale >= LARGE_TEXT) Spacing.medium else Spacing.none
+    BadgedBox(badge = { if (waiting > 0) WorkplaceBadge(waiting, Modifier.offset(x = aside)) }) {
         Icon(painterResource(if (selected) tab.openIcon else tab.icon), contentDescription = null)
     }
 }

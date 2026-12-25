@@ -8,6 +8,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
 
 @Composable
 fun WorkplaceTheme(
@@ -16,12 +17,13 @@ fun WorkplaceTheme(
     content: @Composable () -> Unit
 ) {
     val colours = if (night) NightColours else DayColours
+    val arabic = LocalConfiguration.current.locales[0].language == "ar"
     CompositionLocalProvider(LocalWorkplaceColours provides colours, LocalCalmMotion provides calmMotion) {
         MaterialExpressiveTheme(
             colorScheme = colours.toColorScheme(),
             motionScheme = if (calmMotion) MotionScheme.standard() else MotionScheme.expressive(),
             shapes = WorkplaceShapes,
-            typography = WorkplaceTypography,
+            typography = if (arabic) JoinedTypography else WorkplaceTypography,
             content = content
         )
     }

@@ -27,6 +27,7 @@ Material 3 1.4.0 is stable but does not have the Expressive parts the design use
 | Hilt, KSP | Hand each screen what it needs |
 | kotlinx.serialization | Saves the open pages, so the app opens again where the person left it |
 | Compose, Material 3, graphics-shapes | The screens and the shapes behind faces |
+| ui-tooling-preview | Previews of the pages in Android Studio, debug builds only |
 | activity-compose, core-ktx, core-splashscreen, lifecycle | Connect Compose to Android |
 | Navigation 3 | Pages, one history per tab and the predictive back movement |
 | ktlint, ktlint-gradle, compose-rules | Format and Compose rules |

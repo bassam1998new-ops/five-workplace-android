@@ -23,6 +23,7 @@ fun ComposeTestRule.assertNoTextIsCut() {
         val asked = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         assertWithMessage("layout of a text").that(asked).isTrue()
         layouts.forEach { assertWithMessage("cut text: ${it.layoutInput.text}").that(it.isCut()).isFalse() }
+        layouts.forEach { assertWithMessage("text with a broken word").that(it.brokenWord()).isNull() }
         if (!node.isInScroller()) {
             assertWithMessage("text cut by its box: ${layouts.first().layoutInput.text}")
                 .that(node.boundsInRoot.height)
@@ -43,6 +44,13 @@ fun ComposeTestRule.assertControlsAreLargeAndNamed() {
         assertWithMessage("touch width of $name").that(node.touchBoundsInRoot.width).isAtLeast(least)
         assertWithMessage("touch height of $name").that(node.touchBoundsInRoot.height).isAtLeast(least)
     }
+}
+
+/** A word is never broken over two lines. */
+private fun TextLayoutResult.brokenWord(): String? = (0 until lineCount - 1).firstNotNullOfOrNull { line ->
+    val end = getLineEnd(line)
+    val text = layoutInput.text.text
+    if (text[end - 1].isLetterOrDigit() && text[end].isLetterOrDigit()) text else null
 }
 
 private fun SemanticsNode.isInScroller(): Boolean = generateSequence(parent) { it.parent }.any {

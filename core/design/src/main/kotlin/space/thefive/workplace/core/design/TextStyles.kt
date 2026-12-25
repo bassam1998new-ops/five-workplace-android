@@ -75,5 +75,17 @@ internal val WorkplaceTypography = Typography(
     labelSmallEmphasized = labelSmall(emphasized = true)
 )
 
+/** Arabic letters join, so they are never pushed closer together. */
+internal val JoinedTypography = with(WorkplaceTypography) {
+    copy(
+        displayLarge = displayLarge.copy(letterSpacing = TextUnit.Unspecified),
+        displayMedium = displayMedium.copy(letterSpacing = TextUnit.Unspecified),
+        displaySmall = displaySmall.copy(letterSpacing = TextUnit.Unspecified),
+        displayLargeEmphasized = displayLargeEmphasized.copy(letterSpacing = TextUnit.Unspecified),
+        displayMediumEmphasized = displayMediumEmphasized.copy(letterSpacing = TextUnit.Unspecified),
+        displaySmallEmphasized = displaySmallEmphasized.copy(letterSpacing = TextUnit.Unspecified)
+    )
+}
+
 /** From this text scale on, words get the whole width and are never shortened. */
 const val LARGE_TEXT = 1.3f

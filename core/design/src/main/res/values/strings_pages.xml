@@ -9,4 +9,6 @@
     <string name="design_month_after">Next month</string>
     <string name="design_close">Close</string>
     <string name="design_loading">Loading</string>
+    <string name="design_time_span">%1$s to %2$s</string>
+    <string name="design_time_span_in">%1$s to %2$s, %3$s</string>
 </resources>

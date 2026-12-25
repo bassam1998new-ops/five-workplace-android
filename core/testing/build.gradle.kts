@@ -12,5 +12,7 @@ dependencies {
     implementation(project(":core:design"))
     implementation(libs.junit)
     implementation(libs.robolectric)
+    implementation(libs.roborazzi)
+    implementation(libs.roborazzi.compose)
     implementation(libs.truth)
 }

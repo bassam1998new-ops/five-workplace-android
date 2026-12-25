@@ -20,7 +20,7 @@ import androidx.graphics.shapes.RoundedPolygon
 
 /** [target] as a shape. A new target grows out of the old one, or replaces it at once in calm motion. */
 @Composable
-internal fun rememberMorphingShape(target: RoundedPolygon): Shape {
+fun rememberMorphingShape(target: RoundedPolygon): Shape {
     val calm = WorkplaceTheme.calmMotion
     val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val progress = remember { Animatable(1f) }
