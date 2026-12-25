@@ -39,6 +39,7 @@ object Sizes {
     val swipeIcon: Dp = 44.dp
     val swipeThreshold: Dp = 92.dp
     val flingDistance: Dp = 40.dp
+    val wave: Dp = 20.dp
 }
 
 /** Corner radii. */

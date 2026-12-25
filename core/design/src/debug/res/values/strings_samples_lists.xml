@@ -14,4 +14,6 @@
     <string name="design_sample_read">Mark as read</string>
     <string name="design_sample_later">Later</string>
     <string name="design_sample_done">Done</string>
+    <string name="design_sample_job">Writing the report</string>
+    <string name="design_sample_loading">Loading messages</string>
 </resources>

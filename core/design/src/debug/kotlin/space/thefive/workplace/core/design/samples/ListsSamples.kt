@@ -33,6 +33,8 @@ import space.thefive.workplace.core.design.WorkplaceBadge
 import space.thefive.workplace.core.design.WorkplaceFace
 import space.thefive.workplace.core.design.WorkplaceFaceStack
 import space.thefive.workplace.core.design.WorkplaceListItem
+import space.thefive.workplace.core.design.WorkplaceLoading
+import space.thefive.workplace.core.design.WorkplaceProgress
 import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.rowPlace
 
@@ -125,6 +127,24 @@ internal val swipeSample = PartSample("swipe") {
         SwipedRow(by = 120.dp, start = read, end = delete)
         SwipedRow(by = (-72).dp, start = read, end = later)
         SwipedRow(by = (-120).dp, start = read, end = delete)
+    }
+}
+
+internal val progressSample = PartSample("progress") {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.section)) {
+        val name = stringResource(R.string.design_sample_job)
+        WorkplaceTheme(night = WorkplaceTheme.colours.isNight, calmMotion = false) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.section)) {
+                listOf(0f, 0.4f, 0.8f, 1f, null).forEach { WorkplaceProgress(name, it) }
+            }
+        }
+        WorkplaceProgress(name, 0.4f)
+        WorkplaceProgress(name, null)
+        WorkplaceTheme(night = WorkplaceTheme.colours.isNight, calmMotion = false) {
+            WorkplaceLoading(stringResource(R.string.design_sample_loading))
+        }
+        WorkplaceLoading(stringResource(R.string.design_sample_loading))
+        WorkplaceLoading(stringResource(R.string.design_sample_loading), size = Sizes.faceLarge)
     }
 }
 
