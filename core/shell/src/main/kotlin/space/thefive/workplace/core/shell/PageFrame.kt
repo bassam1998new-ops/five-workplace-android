@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -34,6 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import space.thefive.workplace.core.design.Corners
+import space.thefive.workplace.core.design.LARGE_TEXT
 import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
@@ -61,6 +63,7 @@ data class MainAction(
  *
  * @param tools the buttons at the end of the bar.
  * @param below stays under the bar while the page scrolls, such as tabs.
+ * @param largeTitle the page starts with its own [PageTitle]; the bar shows the title once that has scrolled away.
  * @param selection takes the place of the bar while things on the page are selected.
  * @param menu sits at the main action, for one that offers a choice. [dimmed] pushes the page back behind it.
  * @param content takes the padding that keeps it clear of the bar and the main action.
@@ -73,6 +76,7 @@ fun TabPage(
     dimmed: Boolean = false,
     tools: @Composable () -> Unit = {},
     below: (@Composable () -> Unit)? = null,
+    largeTitle: Boolean = false,
     selection: (@Composable () -> Unit)? = null,
     menu: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
@@ -86,11 +90,20 @@ fun TabPage(
                 if (selection == null) {
                     Bar(
                         title = {
-                            Text(
-                                text = title,
-                                modifier = Modifier.padding(start = Spacing.small).semantics { heading() },
-                                style = MaterialTheme.typography.headlineLargeEmphasized
-                            )
+                            if (largeTitle) {
+                                BarTitle(
+                                    text = title,
+                                    shown = scroll.titleInBar,
+                                    large = scroll.list != null,
+                                    modifier = Modifier.padding(start = Spacing.small)
+                                )
+                            } else {
+                                Text(
+                                    text = title,
+                                    modifier = Modifier.padding(start = Spacing.small).semantics { heading() },
+                                    style = MaterialTheme.typography.headlineLargeEmphasized
+                                )
+                            }
                         },
                         tools = tools,
                         offline = below == null
@@ -115,6 +128,7 @@ fun TabPage(
  * A page inside a tab, with a way back.
  *
  * @param title shows in the bar once the large [PageTitle] of the page has scrolled away.
+ * @param header takes the place of the title in the bar, such as who a chat is with.
  * @param tone colours the bar like the top of the page below it.
  * @param bottom stays at the lower edge, such as the main buttons of a task.
  */
@@ -123,6 +137,7 @@ fun InnerPage(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null,
     tone: SoftColour? = null,
     action: MainAction? = null,
     tools: @Composable () -> Unit = {},
@@ -130,17 +145,22 @@ fun InnerPage(
     content: @Composable (PaddingValues) -> Unit
 ) {
     val scroll = remember { PageScroll() }
+    // Beside large words of a header the sign would leave them no room.
+    val signBelow = header != null && LocalDensity.current.fontScale >= LARGE_TEXT
     PageFrame(
         scroll = scroll,
         modifier = modifier,
         tone = tone,
         bar = {
-            Bar(
-                title = { BarTitle(title, shown = scroll.titleInBar, large = scroll.list != null) },
-                onBack = onBack,
-                tools = tools,
-                offline = true
-            )
+            Column {
+                Bar(
+                    title = header ?: { BarTitle(title, shown = scroll.titleInBar, large = scroll.list != null) },
+                    onBack = onBack,
+                    tools = tools,
+                    offline = !signBelow
+                )
+                if (signBelow && LocalOffline.current) OfflineLine()
+            }
         },
         action = action,
         bottom = bottom,

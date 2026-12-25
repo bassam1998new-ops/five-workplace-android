@@ -23,6 +23,9 @@ import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.shell.PageState
 import space.thefive.workplace.core.testing.Look
 import space.thefive.workplace.core.testing.PhoneRule
+import space.thefive.workplace.core.testing.press
+import space.thefive.workplace.core.testing.pressOnTop
+import space.thefive.workplace.core.testing.write
 import space.thefive.workplace.feature.work.samples.memberWorkSample
 import space.thefive.workplace.feature.work.samples.workSample
 

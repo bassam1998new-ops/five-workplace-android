@@ -69,7 +69,7 @@ internal fun Bar(
 
 /** The title of an inner page. While its large title is on the page it stays out of sight and is not read twice. */
 @Composable
-internal fun BarTitle(text: String, shown: Boolean, large: Boolean) {
+internal fun BarTitle(text: String, shown: Boolean, large: Boolean, modifier: Modifier = Modifier) {
     val seen by animateFloatAsState(
         targetValue = if (shown) 1f else 0f,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
@@ -77,7 +77,7 @@ internal fun BarTitle(text: String, shown: Boolean, large: Boolean) {
     )
     Text(
         text = text,
-        modifier = Modifier
+        modifier = modifier
             .alpha(seen)
             .then(if (large) Modifier.clearAndSetSemantics {} else Modifier.semantics { heading() }.shortenedText()),
         maxLines = 1,

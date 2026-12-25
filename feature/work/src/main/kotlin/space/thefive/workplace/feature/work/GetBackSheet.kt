@@ -40,6 +40,7 @@ import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceFace
 import space.thefive.workplace.core.design.WorkplaceSheet
+import space.thefive.workplace.core.design.WorkplaceSheetButton
 import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.numberText
 
@@ -82,19 +83,20 @@ internal fun GetBackSheet(
             }
         }
         if (plan.steps.all { it.done }) {
-            SheetButton(stringResource(DesignR.string.design_close), onClick = onClose)
+            WorkplaceSheetButton(stringResource(DesignR.string.design_close), onClick = onClose)
         } else {
-            SheetButton(
+            WorkplaceSheetButton(
                 text = when {
                     chosen.isEmpty() -> stringResource(R.string.work_pick_one)
                     left == 0 -> stringResource(R.string.work_do_it)
                     else -> pluralStringResource(R.plurals.work_do_it_left, left, numberText(left))
                 },
-                enabled = chosen.isNotEmpty()
-            ) {
-                onDo(chosen.toSet())
-                onClose()
-            }
+                enabled = chosen.isNotEmpty(),
+                onClick = {
+                    onDo(chosen.toSet())
+                    onClose()
+                }
+            )
         }
     }
 }

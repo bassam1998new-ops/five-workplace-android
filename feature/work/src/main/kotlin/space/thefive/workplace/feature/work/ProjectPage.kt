@@ -179,7 +179,7 @@ private fun LazyListScope.projectContent(values: ProjectValues, onAction: (Proje
                 modifier = Modifier.padding(top = Spacing.small),
                 secondLine = stringResource(R.string.work_project_chat),
                 leading = {
-                    WorkplaceTile(DesignR.drawable.design_ic_tag, SoftColour.Lilac, shape = FaceShape.Square)
+                    WorkplaceTile(DesignR.drawable.design_ic_tag, SoftColour.Lilac, shape = FaceShape.Circle)
                 },
                 trailing = { RowIcon(DesignR.drawable.design_ic_chevron_right) }
             )

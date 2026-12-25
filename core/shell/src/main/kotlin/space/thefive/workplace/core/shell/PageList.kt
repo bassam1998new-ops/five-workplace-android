@@ -35,10 +35,11 @@ import space.thefive.workplace.core.design.WorkplaceTheme
 @Stable
 internal class PageScroll {
     var list by mutableStateOf<LazyListState?>(null)
+    var fromEnd by mutableStateOf(false)
 
     /** Its own large title has gone under the bar, so the bar shows it. A page without a list has no large title. */
     val titleInBar by derivedStateOf { list?.let { it.firstVisibleItemIndex > 0 } ?: true }
-    val moved by derivedStateOf { list?.canScrollBackward == true }
+    val moved by derivedStateOf { list?.let { if (fromEnd) it.canScrollForward else it.canScrollBackward } == true }
 }
 
 internal val LocalPageScroll = staticCompositionLocalOf<PageScroll?> { null }
@@ -51,6 +52,7 @@ data class PageRefresh(val refreshing: Boolean, val onRefresh: () -> Unit)
  * The scrolled content of a page. The bar and the main action of the page follow it.
  *
  * @param padding as the page gave it, so that nothing ends up under the bar or the main action.
+ * @param fromEnd the first item stands at the lower edge and the next ones above it, as in a chat.
  */
 @Composable
 fun PageList(
@@ -59,11 +61,13 @@ fun PageList(
     list: LazyListState = rememberLazyListState(),
     spacing: Dp = Spacing.none,
     refresh: PageRefresh? = null,
+    fromEnd: Boolean = false,
     content: LazyListScope.() -> Unit
 ) {
     val scroll = LocalPageScroll.current
     DisposableEffect(scroll, list) {
         scroll?.list = list
+        scroll?.fromEnd = fromEnd
         onDispose { if (scroll?.list === list) scroll.list = null }
     }
     val items = @Composable {
@@ -71,7 +75,8 @@ fun PageList(
             modifier = modifier.fillMaxSize(),
             state = list,
             contentPadding = padding,
-            verticalArrangement = Arrangement.spacedBy(spacing),
+            reverseLayout = fromEnd,
+            verticalArrangement = Arrangement.spacedBy(spacing, if (fromEnd) Alignment.Bottom else Alignment.Top),
             content = content
         )
     }

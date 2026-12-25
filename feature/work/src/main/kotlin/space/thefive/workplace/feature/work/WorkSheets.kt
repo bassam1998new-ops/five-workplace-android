@@ -37,10 +37,12 @@ import space.thefive.workplace.core.design.WorkplaceDialog
 import space.thefive.workplace.core.design.WorkplaceEmpty
 import space.thefive.workplace.core.design.WorkplaceFace
 import space.thefive.workplace.core.design.WorkplaceFacePick
+import space.thefive.workplace.core.design.WorkplaceFirstField
 import space.thefive.workplace.core.design.WorkplaceListItem
 import space.thefive.workplace.core.design.WorkplaceMonth
 import space.thefive.workplace.core.design.WorkplaceScrollRow
 import space.thefive.workplace.core.design.WorkplaceSheet
+import space.thefive.workplace.core.design.WorkplaceSheetButton
 import space.thefive.workplace.core.design.WorkplaceTile
 import space.thefive.workplace.core.design.background
 import space.thefive.workplace.core.design.content
@@ -59,7 +61,7 @@ internal fun NewProjectSheet(
         var name by rememberSaveable { mutableStateOf("") }
         var colour by rememberSaveable { mutableStateOf(SoftColour.Sky) }
         var chosen by rememberSaveable { mutableStateOf(emptyList<String>()) }
-        FirstField(name, { name = it }, stringResource(R.string.work_name))
+        WorkplaceFirstField(name, { name = it }, stringResource(R.string.work_name))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -83,10 +85,14 @@ internal fun NewProjectSheet(
                 }
             }
         }
-        SheetButton(stringResource(R.string.work_create), enabled = name.isNotBlank()) {
-            onCreate(NewProject(name.trim(), colour, chosen.toSet()))
-            onClose()
-        }
+        WorkplaceSheetButton(
+            text = stringResource(R.string.work_create),
+            enabled = name.isNotBlank(),
+            onClick = {
+                onCreate(NewProject(name.trim(), colour, chosen.toSet()))
+                onClose()
+            }
+        )
     }
 }
 
