@@ -1,9 +1,9 @@
 package space.thefive.workplace.core.design
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -113,13 +113,9 @@ class PartPicturesTest(private val part: PartSample, private val look: Look) {
 
     @Composable
     private fun Frame(content: @Composable () -> Unit) {
-        Box(
-            Modifier
-                .testTag(FRAME)
-                .background(WorkplaceTheme.colours.page)
-                .fillMaxWidth()
-                .padding(Spacing.large)
-        ) { content() }
+        Surface(Modifier.testTag(FRAME).fillMaxWidth(), color = WorkplaceTheme.colours.page) {
+            Box(Modifier.padding(Spacing.large)) { content() }
+        }
     }
 
     companion object {
