@@ -94,7 +94,7 @@ private fun TimerLine(timer: RunningTimer, modifier: Modifier) {
     ) {
         WorkplaceIconButton(
             icon = if (timer.paused) {
-                DesignR.drawable.design_ic_play_arrow_filled
+                DesignR.drawable.design_ic_play_arrow
             } else {
                 DesignR.drawable.design_ic_pause_filled
             },

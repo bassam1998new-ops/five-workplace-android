@@ -18,16 +18,21 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 
-/** A page or list with nothing in it yet. Give it the space to centre in; it scrolls when the text needs more. */
+/**
+ * A page or list with nothing in it yet. Give it the space to centre in.
+ *
+ * @param scrolls when the text needs more room than that. False inside something that already scrolls.
+ */
 @Composable
 fun WorkplaceEmpty(
     title: String,
     modifier: Modifier = Modifier,
     text: String? = null,
+    scrolls: Boolean = true,
     picture: (@Composable () -> Unit)? = null,
     action: (@Composable () -> Unit)? = null
 ) {
-    CentredMessage(modifier) {
+    CentredMessage(modifier, scrolls) {
         if (picture != null) {
             Box(Modifier.size(Sizes.picture), contentAlignment = Alignment.Center) { picture() }
         }
@@ -39,11 +44,11 @@ fun WorkplaceEmpty(
 }
 
 @Composable
-internal fun CentredMessage(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun CentredMessage(modifier: Modifier, scrolls: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier)
             .padding(horizontal = Spacing.section, vertical = Spacing.section),
         verticalArrangement = Arrangement.spacedBy(Spacing.small, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -11,6 +11,9 @@ data class WorkplaceColours(
     val page: Color,
     val raised: Color,
     val sheet: Color,
+
+    /** A row that stands out on a [sheet]. */
+    val sheetRow: Color,
     val bar: Color,
     val field: Color,
     val fieldStrong: Color,
@@ -50,6 +53,7 @@ val DayColours = WorkplaceColours(
     page = Color(0xFFFBFAF7),
     raised = Color(0xFFFFFFFF),
     sheet = Color(0xFFF5F4F0),
+    sheetRow = Color(0xFFFFFFFF),
     bar = Color(0xFFEFEDE7),
     field = Color(0xFFE9E7E0),
     fieldStrong = Color(0xFFE1DED5),
@@ -87,6 +91,7 @@ val NightColours = WorkplaceColours(
     page = Color(0xFF121211),
     raised = Color(0xFF1B1B19),
     sheet = Color(0xFF1C1C1A),
+    sheetRow = Color(0xFF2C2C29),
     bar = Color(0xFF232321),
     field = Color(0xFF2C2C29),
     fieldStrong = Color(0xFF383834),

@@ -14,7 +14,7 @@ fun WorkplaceTimerButton(
     kind: WorkplaceIconButtonKind = WorkplaceIconButtonKind.Filled
 ) {
     WorkplaceIconButton(
-        icon = if (runs) R.drawable.design_ic_pause_filled else R.drawable.design_ic_play_arrow_filled,
+        icon = if (runs) R.drawable.design_ic_pause_filled else R.drawable.design_ic_play_arrow,
         name = stringResource(if (runs) R.string.design_timer_pause else R.string.design_timer_start, task),
         onClick = { onRun(!runs) },
         modifier = modifier,
