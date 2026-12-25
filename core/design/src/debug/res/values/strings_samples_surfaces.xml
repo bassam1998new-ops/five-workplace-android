@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_sheet_title">Plan the week</string>
+    <string name="design_sample_sheet_subtitle">Choose what comes first</string>
+    <string name="design_sample_sheet_line">The meeting room is free after lunch.</string>
+    <string name="design_sample_sheet_button">Done</string>
+    <string name="design_sample_sheet_open">Open the sheet</string>
+    <string name="design_sample_menu_open">Open the menu</string>
+    <string name="design_sample_menu_share">Share</string>
+    <string name="design_sample_menu_newest">Newest first</string>
+    <string name="design_sample_menu_archive">Move to the archive</string>
+    <string name="design_sample_menu_delete">Delete</string>
+    <string name="design_sample_snack_plain">Copied</string>
+    <string name="design_sample_snack_action">Task added to your list</string>
+    <string name="design_sample_snack_long">The message was moved to the archive of the design team channel</string>
+    <string name="design_sample_snack_undo">Undo</string>
+    <string name="design_sample_empty_title">Nothing here yet</string>
+    <string name="design_sample_empty_text">New tasks appear here when someone gives you one.</string>
+    <string name="design_sample_empty_button">New task</string>
+    <string name="design_sample_problem_title">The list could not be loaded</string>
+    <string name="design_sample_problem_text">Check the connection, then try again.</string>
+    <string name="design_sample_chat_sender">Designer</string>
+    <string name="design_sample_chat_time">10:24</string>
+    <string name="design_sample_chat_question">How does the new page look?</string>
+    <string name="design_sample_chat_answer">The third version is ready. The top part is much calmer now.</string>
+    <string name="design_sample_chat_short">On my way</string>
+    <string name="design_sample_chat_thanks">Thank you</string>
+    <string name="design_sample_chat_thumb">thumbs up</string>
+    <string name="design_sample_chat_party">party popper</string>
+    <string name="design_sample_chat_in_arabic" translatable="false">سأراجعها بعد الغداء وأرسل لك ملاحظاتي.</string>
+    <string name="design_sample_chat_in_english" translatable="false">I will read it after lunch and send notes.</string>
+</resources>
