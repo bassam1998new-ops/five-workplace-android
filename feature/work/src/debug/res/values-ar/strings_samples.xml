@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="work_sample_nour">نور</string>
+    <string name="work_sample_sam">سام</string>
+    <string name="work_sample_lee">لي</string>
+    <string name="work_sample_rana">رنا</string>
+    <string name="work_sample_theo">ثيو</string>
+    <string name="work_sample_scout">سكاوت</string>
+    <string name="work_sample_quill">كويل</string>
+    <string name="work_sample_flowers">الاتصال بمحل الزهور بشأن أمسية الافتتاح</string>
+    <string name="work_sample_guests">مراجعة قائمة الضيوف</string>
+    <string name="work_sample_sign">تجديد لافتة الشارع</string>
+    <string name="work_sample_plates">اختيار الأطباق الجديدة</string>
+    <string name="work_sample_lamps">تعليق المصابيح فوق الطاولة الطويلة</string>
+    <string name="work_sample_cards">طباعة بطاقات القائمة</string>
+    <string name="work_sample_project_one">قاعة الطعام</string>
+    <string name="work_sample_project_two">أمسية الافتتاح</string>
+    <string name="work_sample_project_three">دليل الموظفين</string>
+    <string name="work_sample_project_four">شرفة الحديقة</string>
+    <string name="work_sample_progress_one">5 من 14 طاولة جاهزة</string>
+    <string name="work_sample_progress_two">أكّد 36 من 60 ضيفًا</string>
+    <string name="work_sample_progress_three">كُتب 0 من 9 فصول</string>
+    <string name="work_sample_progress_four">مُلئ 8 من 10 أحواض</string>
+    <string name="work_sample_event_one">جولة المطبخ</string>
+    <string name="work_sample_event_two">توزيع الطاولات</string>
+    <string name="work_sample_event_three">مكالمة المورّد</string>
+    <string name="work_sample_event_all">عطلة الموظفين</string>
+    <string name="work_sample_room">غرفة الحديقة</string>
+    <string name="work_sample_source">طلبها سام في دردشة الافتتاح</string>
+    <string name="work_sample_waits">بانتظار قائمة الضيوف النهائية</string>
+    <string name="work_sample_step_one">الاتفاق على الألوان</string>
+    <string name="work_sample_step_two">السؤال عن السعر</string>
+    <string name="work_sample_step_three">تأكيد الطلب</string>
+    <string name="work_sample_note">أبيض وأخضر، دون رائحة قوية.</string>
+    <string name="work_sample_milestone_one">مخطط القاعة</string>
+    <string name="work_sample_milestone_two">طلاء الجدران</string>
+    <string name="work_sample_milestone_three">العشاء الأول</string>
+    <string name="work_sample_chat">قاعة-الطعام</string>
+    <string name="work_sample_plan_one">نقل العشاء الأول إلى 18 ديسمبر</string>
+    <string name="work_sample_plan_two">يجهّز سام وثيو الطاولات الأخيرة</string>
+    <string name="work_sample_plan_three">يكتب كويل بطاقات الطاولات</string>
+    <string name="work_sample_job_one">مصممة داخلية</string>
+    <string name="work_sample_job_two">رئيس الندل</string>
+    <string name="work_sample_problem">تعذر تحميل الصفحة</string>
+    <string name="work_sample_progress_new">0 من 14 طاولة جاهزة</string>
+</resources>

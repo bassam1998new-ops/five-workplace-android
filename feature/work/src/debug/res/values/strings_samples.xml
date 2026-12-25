@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="work_sample_nour">Nour</string>
+    <string name="work_sample_sam">Sam</string>
+    <string name="work_sample_lee">Lee</string>
+    <string name="work_sample_rana">Rana</string>
+    <string name="work_sample_theo">Theo</string>
+    <string name="work_sample_scout">Scout</string>
+    <string name="work_sample_quill">Quill</string>
+    <string name="work_sample_flowers">Call the flower shop about the opening evening</string>
+    <string name="work_sample_guests">Check the guest list</string>
+    <string name="work_sample_sign">Renew the sign for the street</string>
+    <string name="work_sample_plates">Choose the new plates</string>
+    <string name="work_sample_lamps">Hang the lamps over the long table</string>
+    <string name="work_sample_cards">Print the menu cards</string>
+    <string name="work_sample_project_one">Dining room</string>
+    <string name="work_sample_project_two">Opening evening</string>
+    <string name="work_sample_project_three">Staff handbook</string>
+    <string name="work_sample_project_four">Garden terrace</string>
+    <string name="work_sample_progress_one">5 of 14 tables ready</string>
+    <string name="work_sample_progress_two">36 of 60 guests confirmed</string>
+    <string name="work_sample_progress_three">0 of 9 chapters written</string>
+    <string name="work_sample_progress_four">8 of 10 planters filled</string>
+    <string name="work_sample_event_one">Kitchen round</string>
+    <string name="work_sample_event_two">Table layout</string>
+    <string name="work_sample_event_three">Supplier call</string>
+    <string name="work_sample_event_all">Staff holiday</string>
+    <string name="work_sample_room">Garden room</string>
+    <string name="work_sample_source">Sam asked in opening-evening</string>
+    <string name="work_sample_waits">Waits for the final guest list</string>
+    <string name="work_sample_step_one">Agree on the colours</string>
+    <string name="work_sample_step_two">Ask for the price</string>
+    <string name="work_sample_step_three">Place the order</string>
+    <string name="work_sample_note">White and green, nothing with a strong smell.</string>
+    <string name="work_sample_milestone_one">Floor plan</string>
+    <string name="work_sample_milestone_two">Walls painted</string>
+    <string name="work_sample_milestone_three">First dinner</string>
+    <string name="work_sample_chat">dining-room</string>
+    <string name="work_sample_plan_one">Move the first dinner to Dec 18</string>
+    <string name="work_sample_plan_two">Sam and Theo set up the last tables</string>
+    <string name="work_sample_plan_three">Quill writes the table cards</string>
+    <string name="work_sample_job_one">Interior designer</string>
+    <string name="work_sample_job_two">Head waiter</string>
+    <string name="work_sample_problem">Work could not be loaded</string>
+    <string name="work_sample_progress_new">0 of 14 tables ready</string>
+</resources>
