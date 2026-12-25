@@ -1,9 +1,12 @@
 package space.thefive.workplace.core.design
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +19,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -25,8 +29,10 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -42,6 +48,10 @@ fun rowPlace(index: Int, count: Int): RowPlace = when {
     else -> RowPlace.Middle
 }
 
+/** A small sign after the title of a row. [name] says it to TalkBack. */
+@Immutable
+data class RowMark(@param:DrawableRes val icon: Int, val name: String)
+
 /** What holding a row does, with the words TalkBack offers for it. */
 data class LongPress(val label: String, val action: () -> Unit)
 
@@ -52,7 +62,8 @@ data class LongPress(val label: String, val action: () -> Unit)
  * @param selected null when the row cannot be selected.
  * @param done the title is struck through.
  * @param start less when [leading] brings its own room, such as a check.
- * @param secondContent takes the place of [secondLine] when it is more than words.
+ * @param secondContent takes the place of [secondLine] when it is more than words, see [WorkplaceSecondLine].
+ * @param marks small signs after the title.
  */
 @Composable
 fun WorkplaceListItem(
@@ -69,6 +80,7 @@ fun WorkplaceListItem(
     place: RowPlace = RowPlace.Plain,
     done: Boolean = false,
     secondContent: (@Composable () -> Unit)? = null,
+    marks: List<RowMark> = emptyList(),
     start: Dp = if (place == RowPlace.Plain) Spacing.page else Spacing.large,
     interactionSource: MutableInteractionSource? = null
 ) {
@@ -116,18 +128,20 @@ fun WorkplaceListItem(
         }
     }
     val supporting: (@Composable () -> Unit)? =
-        secondContent ?: secondLine?.let { { SecondLine(it, unread) } }
+        secondContent ?: secondLine?.let { { WorkplaceSecondLine(AnnotatedString(it), unread = unread) } }
     val content: @Composable () -> Unit = {
-        Text(
-            text = title,
-            color = if (done) colours.textQuiet else Color.Unspecified,
-            textDecoration = if (done) TextDecoration.LineThrough else null,
-            style = if (unread) {
-                MaterialTheme.typography.titleMediumEmphasized
-            } else {
-                MaterialTheme.typography.titleMedium
-            }
-        )
+        TitleRow(marks) {
+            Text(
+                text = title,
+                color = if (done) colours.textQuiet else Color.Unspecified,
+                textDecoration = if (done) TextDecoration.LineThrough else null,
+                style = if (unread) {
+                    MaterialTheme.typography.titleMediumEmphasized
+                } else {
+                    MaterialTheme.typography.titleMedium
+                }
+            )
+        }
     }
 
     if (selected == null) {
@@ -201,7 +215,44 @@ private fun SelectedMark() {
 }
 
 @Composable
-private fun SecondLine(text: String, unread: Boolean) {
+private fun TitleRow(marks: List<RowMark>, title: @Composable () -> Unit) {
+    if (marks.isEmpty()) {
+        title()
+    } else {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.weight(1f, fill = false)) { title() }
+            marks.forEach {
+                Icon(painterResource(it.icon), contentDescription = it.name, modifier = Modifier.size(Sizes.iconTiny))
+            }
+        }
+    }
+}
+
+/** The quiet line under a title: one line, until the phone's text is large. */
+@Composable
+fun WorkplaceSecondLine(
+    text: AnnotatedString,
+    modifier: Modifier = Modifier,
+    unread: Boolean = false,
+    @DrawableRes icon: Int? = null
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) {
+            Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(Sizes.iconTiny))
+        }
+        SecondLine(text, unread)
+    }
+}
+
+@Composable
+private fun SecondLine(text: AnnotatedString, unread: Boolean) {
     val whole = LocalDensity.current.fontScale >= LARGE_TEXT
     Text(
         text = text,

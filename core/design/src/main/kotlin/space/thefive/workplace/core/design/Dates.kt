@@ -33,10 +33,11 @@ fun timeText(time: LocalTime): String =
 fun wholeTimeText(time: LocalTime): String =
     formatter(if (DateFormat.is24HourFormat(LocalContext.current)) "H:mm" else "h:mm a").format(time)
 
-/** Today, Tomorrow, or the weekday and the day: Wed 25. A day of another month also names its month. */
+/** Today, Tomorrow, Yesterday, or the weekday and the day: Wed 25. A day of another month also names its month. */
 @Composable
 fun dayText(day: LocalDate, today: LocalDate): String = when {
     day == today -> stringResource(R.string.design_today)
+    day == today.minusDays(1) -> stringResource(R.string.design_yesterday)
     day == today.plusDays(1) -> stringResource(R.string.design_tomorrow)
     YearMonth.from(day) == YearMonth.from(today) -> formatter("EEE d").format(day)
     else -> dateText(day)

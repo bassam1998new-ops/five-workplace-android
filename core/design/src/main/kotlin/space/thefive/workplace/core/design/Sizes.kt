@@ -58,6 +58,13 @@ object Sizes {
     val checkDone: Dp = 30.dp
     val tabLine: Dp = 3.5.dp
     val field: Dp = 56.dp
+    val voiceWave: Dp = 28.dp
+    val voiceWidth: Dp = 136.dp
+    val voiceLine: Dp = 3.dp
+    val slideToCancel: Dp = 120.dp
+    val photoWidth: Dp = 262.dp
+    val photoHeight: Dp = 190.dp
+    val attach: Dp = 72.dp
     val fieldTall: Dp = 92.dp
     val timeColumn: Dp = 52.dp
     val event: Dp = 64.dp

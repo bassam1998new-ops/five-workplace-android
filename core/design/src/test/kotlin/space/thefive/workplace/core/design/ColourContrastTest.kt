@@ -49,6 +49,8 @@ class ColourContrastTest {
             )
         }
         plain + soft + signals + listOf(
+            Triple("name in a message", mention, bar),
+            Triple("name in an own message", mention, lilac),
             Triple("action", onAction, action),
             Triple("urgent", onUrgent, urgent),
             Triple("urgent soft", onUrgentSoft, urgentSoft),

@@ -27,5 +27,6 @@ val partSamples: List<PartSample> = listOf(
     markSample,
     timelineSample,
     fieldSample,
-    monthSample
+    monthSample,
+    composerSample
 ) + surfaceSamples

@@ -10,4 +10,11 @@
         <item quantity="one">%1$s, %2$s reaction</item>
         <item quantity="other">%1$s, %2$s reactions</item>
     </plurals>
+    <string name="design_voice_recording">Recording, %1$s</string>
+    <string name="design_voice_slide">Slide to cancel</string>
+    <string name="design_voice_send">Send voice note</string>
+    <string name="design_voice_record">Record a voice note</string>
+    <string name="design_voice_hold">Hold to record</string>
+    <string name="design_send">Send</string>
+    <string name="design_bubble_typing">%1$s is writing</string>
 </resources>

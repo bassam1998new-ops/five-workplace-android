@@ -51,12 +51,13 @@ import kotlinx.coroutines.launch
 /**
  * What one side of a swipe does.
  *
+ * @param colour fills the place the row leaves free; without one the icon stands on the page.
  * @param goesAway the row leaves the list, as when it is deleted; otherwise it springs back.
  */
 data class SwipeAction(
     @param:DrawableRes val icon: Int,
     val name: String,
-    val colour: SoftColour,
+    val colour: SoftColour?,
     val goesAway: Boolean,
     val onDone: () -> Unit
 )
@@ -186,12 +187,13 @@ internal fun SwipeRowFrame(
         side < 0f -> end
         else -> null
     }
-    Box(modifier.clip(place.shape), propagateMinConstraints = true) {
+    val bare = start?.colour == null && end?.colour == null
+    Box(if (bare) modifier else modifier.clip(place.shape), propagateMinConstraints = true) {
         if (action != null) {
             Box(
                 Modifier
                     .matchParentSize()
-                    .background(action.colour.background)
+                    .background(action.colour?.background ?: Color.Transparent)
                     .padding(horizontal = Spacing.page),
                 contentAlignment = if (side > 0f) Alignment.CenterStart else Alignment.CenterEnd
             ) {
@@ -201,7 +203,7 @@ internal fun SwipeRowFrame(
         Box(
             Modifier
                 .offset { IntOffset(offset().roundToInt(), 0) }
-                .clip(RoundedCornerShape(corner)),
+                .then(if (bare) Modifier else Modifier.clip(RoundedCornerShape(corner))),
             propagateMinConstraints = true
         ) {
             content()
@@ -211,6 +213,9 @@ internal fun SwipeRowFrame(
 
 @Composable
 private fun SwipeIcon(action: SwipeAction, hot: Boolean) {
+    val colours = WorkplaceTheme.colours
+    val strong = action.colour?.content ?: colours.text
+    val behind = action.colour?.background ?: colours.page
     val scale by animateFloatAsState(
         targetValue = if (hot) HOT_SCALE else COLD_SCALE,
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
@@ -222,14 +227,14 @@ private fun SwipeIcon(action: SwipeAction, hot: Boolean) {
             .scale(scale)
             .size(Sizes.swipeIcon)
             .clip(shape)
-            .background(if (hot) action.colour.content else Color.Transparent),
+            .background(if (hot) strong else Color.Transparent),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             painter = painterResource(action.icon),
             contentDescription = null,
             modifier = Modifier.size(Sizes.icon),
-            tint = if (hot) action.colour.background else action.colour.content
+            tint = if (hot) behind else strong
         )
     }
 }

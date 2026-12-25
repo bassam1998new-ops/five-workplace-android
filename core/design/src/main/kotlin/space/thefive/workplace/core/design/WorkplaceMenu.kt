@@ -1,6 +1,7 @@
 package space.thefive.workplace.core.design
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,11 +11,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -34,31 +37,54 @@ data class WorkplaceMenuItem(
 /**
  * A menu at its anchor: put it in the same box as the button that opens it. A line separates the [groups].
  * Picking an item closes the menu.
+ *
+ * @param above floats over the menu, such as quick reactions.
  */
 @Composable
 fun WorkplaceMenu(
     open: Boolean,
     onClose: () -> Unit,
     groups: List<List<WorkplaceMenuItem>>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    above: (@Composable () -> Unit)? = null
 ) {
     val colours = WorkplaceTheme.colours
+    val shape = RoundedCornerShape(Corners.menu)
     DropdownMenu(
         expanded = open,
         onDismissRequest = onClose,
         modifier = modifier,
-        shape = RoundedCornerShape(Corners.menu),
-        containerColor = colours.sheet
+        shape = shape,
+        containerColor = if (above == null) colours.sheet else Color.Transparent,
+        shadowElevation = if (above == null) MenuDefaults.ShadowElevation else Spacing.none
     ) {
-        groups.forEachIndexed { index, items ->
-            if (index > 0) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.tiny),
-                    color = colours.line
-                )
+        if (above == null) {
+            MenuRows(groups, onClose)
+        } else {
+            above()
+            Surface(
+                modifier = Modifier.padding(top = Spacing.small),
+                shape = shape,
+                color = colours.sheet,
+                contentColor = colours.text,
+                shadowElevation = MenuDefaults.ShadowElevation
+            ) {
+                Column(Modifier.padding(vertical = Spacing.small)) { MenuRows(groups, onClose) }
             }
-            items.forEach { MenuRow(it, onClose) }
         }
+    }
+}
+
+@Composable
+private fun MenuRows(groups: List<List<WorkplaceMenuItem>>, onClose: () -> Unit) {
+    groups.forEachIndexed { index, items ->
+        if (index > 0) {
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.tiny),
+                color = WorkplaceTheme.colours.line
+            )
+        }
+        items.forEach { MenuRow(it, onClose) }
     }
 }
 

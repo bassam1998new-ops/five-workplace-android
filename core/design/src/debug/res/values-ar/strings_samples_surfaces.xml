@@ -27,4 +27,8 @@
     <string name="design_sample_chat_thanks">شكرًا</string>
     <string name="design_sample_chat_thumb">إعجاب</string>
     <string name="design_sample_chat_party">احتفال</string>
+    <string name="design_sample_composer_name">اكتب إلى فريق الحديقة</string>
+    <string name="design_sample_composer_add">أضف شيئًا</string>
+    <string name="design_sample_composer_person">أمنية</string>
+    <string name="design_sample_composer_live">يحدث الآن</string>
 </resources>

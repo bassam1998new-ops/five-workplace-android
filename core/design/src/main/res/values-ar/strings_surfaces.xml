@@ -13,4 +13,11 @@
         <item quantity="many">%1$s، %2$s تفاعلًا</item>
         <item quantity="other">%1$s، %2$s تفاعل</item>
     </plurals>
+    <string name="design_voice_recording">جارٍ التسجيل، %1$s</string>
+    <string name="design_voice_slide">اسحب للإلغاء</string>
+    <string name="design_voice_send">إرسال الرسالة الصوتية</string>
+    <string name="design_voice_record">تسجيل رسالة صوتية</string>
+    <string name="design_voice_hold">اضغط مطولًا للتسجيل</string>
+    <string name="design_send">إرسال</string>
+    <string name="design_bubble_typing">%1$s يكتب الآن</string>
 </resources>

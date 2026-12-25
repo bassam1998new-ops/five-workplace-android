@@ -2,6 +2,7 @@
 <resources>
     <string name="design_today">اليوم</string>
     <string name="design_tomorrow">غدًا</string>
+    <string name="design_yesterday">أمس</string>
     <string name="design_minutes">%s د</string>
     <string name="design_hours">%s س</string>
     <string name="design_hours_minutes">%1$s س %2$s د</string>

@@ -29,4 +29,8 @@
     <string name="design_sample_chat_party">party popper</string>
     <string name="design_sample_chat_in_arabic" translatable="false">سأراجعها بعد الغداء وأرسل لك ملاحظاتي.</string>
     <string name="design_sample_chat_in_english" translatable="false">I will read it after lunch and send notes.</string>
+    <string name="design_sample_composer_name">Write to the garden team</string>
+    <string name="design_sample_composer_add">Add something</string>
+    <string name="design_sample_composer_person">Omnia</string>
+    <string name="design_sample_composer_live">Going on now</string>
 </resources>

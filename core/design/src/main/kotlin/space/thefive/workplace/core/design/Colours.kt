@@ -41,6 +41,9 @@ data class WorkplaceColours(
     val cloud: Color,
     val onSoft: Color,
     val onSoftQuiet: Color,
+
+    /** The name of someone who is spoken to in a message. */
+    val mention: Color,
     val snackAction: Color,
     /** Half transparent light on a soft coloured card, for the buttons and labels that sit on it. */
     val veil: Color,
@@ -81,6 +84,7 @@ val DayColours = WorkplaceColours(
     cloud = Color(0xFFE6E5DF),
     onSoft = Color(0xFF1A1A17),
     onSoftQuiet = Color(0xFF4B4A45),
+    mention = Color(0xFF5146C7),
     snackAction = Color(0xFFF6D06A),
     veil = Color(0x80FFFFFF),
     shade = Color(0xFF000000)
@@ -119,6 +123,7 @@ val NightColours = WorkplaceColours(
     cloud = Color(0xFF3B3A35),
     onSoft = Color(0xFFF6F4EC),
     onSoftQuiet = Color(0xFFD9D6CA),
+    mention = Color(0xFFC9C2FF),
     snackAction = Color(0xFF7A5200),
     veil = Color(0x44000000),
     shade = Color(0xFF000000)
