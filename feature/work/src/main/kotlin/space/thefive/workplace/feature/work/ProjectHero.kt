@@ -40,6 +40,7 @@ import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.background
 import space.thefive.workplace.core.design.content
 import space.thefive.workplace.core.design.dateText
+import space.thefive.workplace.core.design.percentText
 import space.thefive.workplace.core.design.rememberMorphingShape
 import space.thefive.workplace.core.shell.PageTitle
 
@@ -83,7 +84,7 @@ private fun Share(project: WorkProject, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
         itemVerticalAlignment = Alignment.Bottom
     ) {
-        WorkplaceBigNumber(percentText(project))
+        WorkplaceBigNumber(percentText(project.share))
         Column(Modifier.padding(bottom = Spacing.small)) {
             Text(project.progress, color = quiet, style = MaterialTheme.typography.titleSmall)
             if (due != null) {

@@ -34,7 +34,6 @@
     <string name="work_new_project">مشروع جديد</string>
     <string name="work_private">خاص</string>
     <string name="work_on_time">في الموعد</string>
-    <string name="work_percent">%1$s%%</string>
     <string name="work_share_done">أُنجز %1$s</string>
     <string name="work_now_is">الآن، %1$s</string>
     <string name="work_weekend">عطلة نهاية الأسبوع</string>

@@ -163,7 +163,7 @@ private fun menuCardsSample() = WorkTask(
 @Composable
 internal fun diningRoomSample() = WorkProject(
     mark = ProjectMark("room", stringResource(R.string.work_sample_project_one), SoftColour.Lilac),
-    share = 0.35f,
+    share = 5f / 14,
     progress = stringResource(R.string.work_sample_progress_one),
     due = LocalDate.of(2026, 12, 9),
     daysBehind = 9
@@ -177,7 +177,7 @@ private fun openingSample() = WorkProject(
         SoftColour.Mint,
         DesignR.drawable.design_ic_event
     ),
-    share = 0.6f,
+    share = 36f / 60,
     progress = stringResource(R.string.work_sample_progress_two),
     due = LocalDate.of(2026, 12, 12),
     daysBehind = 2
@@ -205,7 +205,7 @@ private fun terraceSample() = WorkProject(
         SoftColour.Sky,
         DesignR.drawable.design_ic_map
     ),
-    share = 0.8f,
+    share = 8f / 10,
     progress = stringResource(R.string.work_sample_progress_four)
 )
 

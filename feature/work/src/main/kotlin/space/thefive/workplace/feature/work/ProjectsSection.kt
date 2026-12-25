@@ -24,7 +24,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import kotlin.math.roundToInt
 import space.thefive.workplace.core.design.Corners
 import space.thefive.workplace.core.design.LARGE_TEXT
 import space.thefive.workplace.core.design.R as DesignR
@@ -40,6 +39,7 @@ import space.thefive.workplace.core.design.background
 import space.thefive.workplace.core.design.content
 import space.thefive.workplace.core.design.dateText
 import space.thefive.workplace.core.design.numberText
+import space.thefive.workplace.core.design.percentText
 import space.thefive.workplace.core.shell.PageList
 import space.thefive.workplace.core.shell.PagePicture
 import space.thefive.workplace.core.shell.PageRefresh
@@ -156,12 +156,8 @@ internal fun behindText(days: Int): String = if (days > 0) {
 }
 
 @Composable
-internal fun percentText(project: WorkProject): String =
-    stringResource(R.string.work_percent, numberText((project.share * WHOLE).roundToInt()))
-
-@Composable
-internal fun shareText(project: WorkProject): String = stringResource(R.string.work_share_done, percentText(project))
+internal fun shareText(project: WorkProject): String =
+    stringResource(R.string.work_share_done, percentText(project.share))
 
 /** From here on a project is in trouble, and says so in red. */
 private const val SOME_DAYS = 5
-private const val WHOLE = 100
