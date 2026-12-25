@@ -17,5 +17,6 @@ val partSamples: List<PartSample> = listOf(
     buttonSample,
     iconButtonSample,
     buttonGroupSample,
-    switchSample
+    switchSample,
+    decisionDeckSample
 )

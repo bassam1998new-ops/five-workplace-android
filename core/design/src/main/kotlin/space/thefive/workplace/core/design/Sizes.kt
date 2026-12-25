@@ -34,6 +34,10 @@ object Sizes {
     val line: Dp = 1.5.dp
     val dockLine: Dp = 62.dp
     val choice: Dp = 44.dp
+    val decisionCard: Dp = 376.dp
+
+    /** How much of each card shows under the one before it. */
+    val deckStep: Dp = 12.dp
 }
 
 /** Corner radii. */
