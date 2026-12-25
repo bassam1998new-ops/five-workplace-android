@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shell_tab_now">الآن</string>
+    <string name="shell_tab_office">المكتب</string>
+    <string name="shell_tab_chat">الدردشة</string>
+    <string name="shell_tab_work">العمل</string>
+    <string name="shell_tab_agents">الوكلاء</string>
+    <string name="shell_back">رجوع</string>
+    <string name="shell_offline">غير متصل</string>
+    <string name="shell_call_microphone">الميكروفون</string>
+    <string name="shell_call_leave">مغادرة المكالمة</string>
+    <string name="shell_timer_pause">إيقاف المؤقت مؤقتًا</string>
+    <string name="shell_timer_go_on">متابعة المؤقت</string>
+    <string name="shell_timer_stop">إنهاء المؤقت</string>
+</resources>

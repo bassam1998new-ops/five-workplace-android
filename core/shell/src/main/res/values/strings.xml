@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shell_tab_now">Now</string>
+    <string name="shell_tab_office">Office</string>
+    <string name="shell_tab_chat">Chat</string>
+    <string name="shell_tab_work">Work</string>
+    <string name="shell_tab_agents">Agents</string>
+    <string name="shell_back">Back</string>
+    <string name="shell_offline">Offline</string>
+    <string name="shell_call_microphone">Microphone</string>
+    <string name="shell_call_leave">Leave the call</string>
+    <string name="shell_timer_pause">Pause the timer</string>
+    <string name="shell_timer_go_on">Go on with the timer</string>
+    <string name="shell_timer_stop">Stop the timer</string>
+</resources>
