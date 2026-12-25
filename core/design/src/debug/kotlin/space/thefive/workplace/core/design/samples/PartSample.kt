@@ -12,4 +12,4 @@ class PartSample(val name: String, val opensWindow: Boolean = false, val content
 }
 
 val partSamples: List<PartSample> =
-    listOf(colourSample, textSample, faceSample)
+    listOf(colourSample, textSample, faceSample, listSample)

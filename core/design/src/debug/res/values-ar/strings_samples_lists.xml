@@ -5,4 +5,9 @@
     <string name="design_sample_writer">وكيل الكتابة</string>
     <string name="design_sample_room">غرفة الاجتماعات</string>
     <string name="design_sample_lead">قائد الفريق</string>
+    <string name="design_sample_message">هل يمكنك مراجعة الخطة الجديدة قبل أن يبدأ الاجتماع بعد ظهر اليوم؟</string>
+    <string name="design_sample_short">الشرائح جاهزة</string>
+    <string name="design_sample_long_title">التخطيط الفصلي لمجموعة المنتج والتصميم بأكملها</string>
+    <string name="design_sample_time">١٠:٥٨</string>
+    <string name="design_sample_hold">تحديد</string>
 </resources>

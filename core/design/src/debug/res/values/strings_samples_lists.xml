@@ -5,4 +5,9 @@
     <string name="design_sample_writer">Writing agent</string>
     <string name="design_sample_room">Meeting room</string>
     <string name="design_sample_lead">Team lead</string>
+    <string name="design_sample_message">Can you look at the new plan before the review starts this afternoon?</string>
+    <string name="design_sample_short">The slides are ready</string>
+    <string name="design_sample_long_title">Quarterly planning for the whole product and design group</string>
+    <string name="design_sample_time">10:58</string>
+    <string name="design_sample_hold">Select</string>
 </resources>

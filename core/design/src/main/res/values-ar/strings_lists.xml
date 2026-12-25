@@ -16,4 +16,23 @@
         <item quantity="many">%d آخرًا</item>
         <item quantity="other">%d آخر</item>
     </plurals>
+    <string name="design_row_unread">غير مقروء</string>
+    <string name="design_count">%d</string>
+    <string name="design_count_over">+%d</string>
+    <plurals name="design_count_over_spoken">
+        <item quantity="zero">أكثر من %d جديد</item>
+        <item quantity="one">أكثر من %d جديد</item>
+        <item quantity="two">أكثر من %d جديدين</item>
+        <item quantity="few">أكثر من %d عناصر جديدة</item>
+        <item quantity="many">أكثر من %d عنصرًا جديدًا</item>
+        <item quantity="other">أكثر من %d عنصر جديد</item>
+    </plurals>
+    <plurals name="design_count_spoken">
+        <item quantity="zero">لا جديد</item>
+        <item quantity="one">عنصر جديد واحد</item>
+        <item quantity="two">عنصران جديدان</item>
+        <item quantity="few">%d عناصر جديدة</item>
+        <item quantity="many">%d عنصرًا جديدًا</item>
+        <item quantity="other">%d عنصر جديد</item>
+    </plurals>
 </resources>

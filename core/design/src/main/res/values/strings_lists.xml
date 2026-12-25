@@ -12,4 +12,15 @@
         <item quantity="one">%d more</item>
         <item quantity="other">%d more</item>
     </plurals>
+    <string name="design_row_unread">Unread</string>
+    <string name="design_count">%d</string>
+    <string name="design_count_over">%d+</string>
+    <plurals name="design_count_over_spoken">
+        <item quantity="one">More than %d new</item>
+        <item quantity="other">More than %d new</item>
+    </plurals>
+    <plurals name="design_count_spoken">
+        <item quantity="one">%d new</item>
+        <item quantity="other">%d new</item>
+    </plurals>
 </resources>
