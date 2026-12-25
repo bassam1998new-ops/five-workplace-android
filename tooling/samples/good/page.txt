@@ -1,0 +1,7 @@
+@Composable
+fun Page(onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    // The office server sends the newest first, so the list is not sorted again.
+    WorkplaceButton(text = stringResource(R.string.open), onClick = onOpen, modifier = modifier)
+    Box(Modifier.background(Color.Transparent).padding(WorkplaceTheme.spacing.page))
+}
+@Suppress("LongParameterList") // because the system calls this constructor

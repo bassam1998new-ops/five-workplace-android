@@ -1,0 +1,111 @@
+package space.thefive.workplace.core.design
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+
+/** Every colour of the app by name. Pages read these through [WorkplaceTheme], never as numbers. */
+@Immutable
+data class WorkplaceColours(
+    val isNight: Boolean,
+    val page: Color,
+    val raised: Color,
+    val sheet: Color,
+    val bar: Color,
+    val field: Color,
+    val fieldStrong: Color,
+    val text: Color,
+    val textQuiet: Color,
+    val line: Color,
+    val action: Color,
+    val onAction: Color,
+    val urgent: Color,
+    val onUrgent: Color,
+    val urgentSoft: Color,
+    val onUrgentSoft: Color,
+    val urgentText: Color,
+    val good: Color,
+    val goodText: Color,
+    val onGood: Color,
+    val focus: Color,
+    val lilac: Color,
+    val butter: Color,
+    val mint: Color,
+    val peach: Color,
+    val sky: Color,
+    val lime: Color,
+    val cloud: Color,
+    val onSoft: Color,
+    val onSoftQuiet: Color,
+    val snackAction: Color
+)
+
+val DayColours = WorkplaceColours(
+    isNight = false,
+    page = Color(0xFFFBFAF7),
+    raised = Color(0xFFFFFFFF),
+    sheet = Color(0xFFF5F4F0),
+    bar = Color(0xFFEFEDE7),
+    field = Color(0xFFE9E7E0),
+    fieldStrong = Color(0xFFE1DED5),
+    text = Color(0xFF1A1A17),
+    textQuiet = Color(0xFF5F5E57),
+    line = Color(0xFFDAD7CD),
+    action = Color(0xFF121211),
+    onAction = Color(0xFFFFFFFF),
+    urgent = Color(0xFFD03F34),
+    onUrgent = Color(0xFFFFFFFF),
+    urgentSoft = Color(0xFFFBDDD8),
+    onUrgentSoft = Color(0xFF7A1A12),
+    urgentText = Color(0xFFC4352B),
+    good = Color(0xFF2FA365),
+    goodText = Color(0xFF1F7A49),
+    onGood = Color(0xFFFFFFFF),
+    focus = Color(0xFF8B6FE0),
+    lilac = Color(0xFFD3CDF6),
+    butter = Color(0xFFF6D06A),
+    mint = Color(0xFFCBE9D3),
+    peach = Color(0xFFF5CBB6),
+    sky = Color(0xFFC3D9F1),
+    lime = Color(0xFFD5E39C),
+    cloud = Color(0xFFE6E5DF),
+    onSoft = Color(0xFF1A1A17),
+    onSoftQuiet = Color(0xFF4B4A45),
+    snackAction = Color(0xFFF6D06A)
+)
+
+val NightColours = WorkplaceColours(
+    isNight = true,
+    page = Color(0xFF121211),
+    raised = Color(0xFF1B1B19),
+    sheet = Color(0xFF1C1C1A),
+    bar = Color(0xFF232321),
+    field = Color(0xFF2C2C29),
+    fieldStrong = Color(0xFF383834),
+    text = Color(0xFFF1F0EA),
+    textQuiet = Color(0xFFB1AFA5),
+    line = Color(0xFF3C3B36),
+    action = Color(0xFFF4F3EE),
+    onAction = Color(0xFF121211),
+    urgent = Color(0xFFF0766B),
+    onUrgent = Color(0xFF121211),
+    urgentSoft = Color(0xFF5A2620),
+    onUrgentSoft = Color(0xFFFFDAD4),
+    urgentText = Color(0xFFF0766B),
+    good = Color(0xFF5CCB8E),
+    goodText = Color(0xFF5CCB8E),
+    onGood = Color(0xFF121211),
+    focus = Color(0xFF8B6FE0),
+    lilac = Color(0xFF4B4577),
+    butter = Color(0xFF6A5216),
+    mint = Color(0xFF2B5238),
+    peach = Color(0xFF6B3E2A),
+    sky = Color(0xFF2B4B6B),
+    lime = Color(0xFF4C561F),
+    cloud = Color(0xFF3B3A35),
+    onSoft = Color(0xFFF6F4EC),
+    onSoftQuiet = Color(0xFFD9D6CA),
+    snackAction = Color(0xFF7A5200)
+)
+
+internal val LocalWorkplaceColours = staticCompositionLocalOf { DayColours }

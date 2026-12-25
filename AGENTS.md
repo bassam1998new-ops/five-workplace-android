@@ -1,0 +1,43 @@
+# Rules for agents building the Android app
+
+The rules of [the-five-workplace AGENTS.md](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/AGENTS.md) hold here too, with its [phone plan](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md) and its [Definition of Ready and Done](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/DEFINITION-OF-READY-AND-DONE.md). Issues live in that repo. This page says only what differs.
+
+## What differs
+
+- **The design** is the owner's Android prototype, handed over by the design lead. It is not public: never commit it, pictures of it, or its logo, fonts and artwork. No screen is closed as "matching" before the owner says the Android design is final.
+- **No sample people or data in the app.** Names and texts for tests and the parts screen are made up in the test and debug folders only.
+- **The checks** are Gradle and Python, not pnpm. See the table below.
+- **The commands** run on Java 17 with SDK platform 36. Full tests and phone runs happen on GitHub.
+
+## Where the code goes
+
+| Folder | Holds |
+| --- | --- |
+| `app/` | `MainActivity`, `WorkplaceApp`, the start of the app |
+| `core/design/` | Colours, text styles, sizes, motion and every part. The only place where such a value is typed |
+| `core/shell/` | Tabs, page history, sheets, the line above the bar, the offline sign, links by id |
+| `feature/*/` | One module per tab: views and view models only. A feature never depends on another feature |
+| `build-logic/` | The build rules every module shares |
+| `tooling/` | The source check and its samples |
+
+Resource names start with their module's name, for example `shell_tab_now`.
+
+## Checks
+
+| Check | Command | What fails it |
+| --- | --- | --- |
+| `source` | `python3 tooling/test_source_check.py && python3 tooling/source_check.py` | Unfinished code, skipped tests, hidden warnings, empty catches, comments that say nothing, a colour, size or text style typed outside `core/design` |
+| `ktlint` | `./gradlew ktlintCheck` | Format and Compose rules |
+| `build` | `./gradlew assembleDebug assembleRelease assembleDebugAndroidTest` | Compile errors and compiler warnings |
+| `android-lint` | `./gradlew lintDebug` | Any Android Lint warning, a text missing in English or Arabic, left and right instead of start and end |
+| `unit-tests` | `./gradlew testDebugUnitTest` | A failing test, or a module without tests |
+| `ui-tests` | `./gradlew connectedDebugAndroidTest` | A failing test on the phone |
+| `secret-scan` | GitHub only | A secret in any commit |
+
+`gate` is green only when all of `android-ci` is green. Never merge without it.
+
+## Every part and page
+
+- English and Arabic text, right to left in Arabic.
+- The largest text size cuts nothing. Touch areas are at least 48 dp. Every control has a name for TalkBack.
+- Day and night. Calm motion when the phone asks for less motion.

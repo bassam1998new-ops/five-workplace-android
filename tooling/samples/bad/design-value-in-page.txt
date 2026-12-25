@@ -1,0 +1,5 @@
+Box(Modifier.padding(12.dp))
+val red = Color(0xFFD03F34)
+Text(title, fontSize = size)
+val ink = Color.Black
+val style = TextStyle()

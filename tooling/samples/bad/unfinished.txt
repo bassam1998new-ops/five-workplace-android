@@ -1,0 +1,6 @@
+// TODO: finish
+TODO("later")
+// FIXME
+throw NotImplementedError()
+error("Not implemented")
+val text = "Lorem ipsum"
