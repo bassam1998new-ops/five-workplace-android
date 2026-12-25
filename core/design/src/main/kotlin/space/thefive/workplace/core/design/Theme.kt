@@ -67,6 +67,7 @@ private fun WorkplaceColours.toColorScheme(): ColorScheme {
         onErrorContainer = onUrgentSoft,
         outline = textQuiet,
         outlineVariant = line,
+        scrim = scrim,
         surfaceBright = raised,
         surfaceDim = fieldStrong,
         surfaceContainerLowest = raised,

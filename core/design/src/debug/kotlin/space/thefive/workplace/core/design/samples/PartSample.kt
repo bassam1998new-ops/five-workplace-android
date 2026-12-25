@@ -23,4 +23,4 @@ val partSamples: List<PartSample> = listOf(
     listSample,
     swipeSample,
     progressSample
-)
+) + surfaceSamples

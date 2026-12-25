@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_sheet_title">خطة الأسبوع</string>
+    <string name="design_sample_sheet_subtitle">اختر ما يأتي أولًا</string>
+    <string name="design_sample_sheet_line">قاعة الاجتماعات متاحة بعد الغداء.</string>
+    <string name="design_sample_sheet_button">تم</string>
+    <string name="design_sample_sheet_open">افتح اللوحة</string>
+    <string name="design_sample_menu_open">افتح القائمة</string>
+    <string name="design_sample_menu_share">مشاركة</string>
+    <string name="design_sample_menu_newest">الأحدث أولًا</string>
+    <string name="design_sample_menu_archive">نقل إلى الأرشيف</string>
+    <string name="design_sample_menu_delete">حذف</string>
+    <string name="design_sample_snack_plain">تم النسخ</string>
+    <string name="design_sample_snack_action">أضيفت المهمة إلى قائمتك</string>
+    <string name="design_sample_snack_long">نُقلت الرسالة إلى أرشيف قناة فريق التصميم</string>
+    <string name="design_sample_snack_undo">تراجع</string>
+    <string name="design_sample_empty_title">لا شيء هنا بعد</string>
+    <string name="design_sample_empty_text">تظهر المهام الجديدة هنا عندما يسندها إليك أحد.</string>
+    <string name="design_sample_empty_button">مهمة جديدة</string>
+    <string name="design_sample_problem_title">تعذّر تحميل القائمة</string>
+    <string name="design_sample_problem_text">تحقق من الاتصال ثم حاول مرة أخرى.</string>
+    <string name="design_sample_chat_sender">المصمم</string>
+    <string name="design_sample_chat_time">10:24</string>
+    <string name="design_sample_chat_question">كيف تبدو الصفحة الجديدة؟</string>
+    <string name="design_sample_chat_answer">النسخة الثالثة جاهزة. الجزء العلوي أهدأ بكثير الآن.</string>
+    <string name="design_sample_chat_short">أنا في الطريق</string>
+    <string name="design_sample_chat_thanks">شكرًا</string>
+    <string name="design_sample_chat_thumb">إعجاب</string>
+    <string name="design_sample_chat_party">احتفال</string>
+</resources>

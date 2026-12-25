@@ -1,0 +1,299 @@
+package space.thefive.workplace.core.design
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+
+/** Where a message stands among the messages one person sent in a row. */
+enum class WorkplaceBubbleRun { ONLY, FIRST, MIDDLE, LAST }
+
+enum class WorkplaceDelivery { SENDING, SENT, NOT_SENT }
+
+@Immutable
+data class WorkplaceQuote(val author: String, val text: String)
+
+/**
+ * @param name the reaction in words, for TalkBack ("thumbs up").
+ * @param chosen this person is one of those who reacted with it.
+ */
+@Immutable
+data class WorkplaceReaction(val emoji: String, val name: String, val count: Int, val chosen: Boolean = false)
+
+/**
+ * One message. Own messages sit at the end, others at the start; stack them without any space between.
+ *
+ * @param face the sender's picture beside others' messages, shown at the end of a run.
+ */
+@Composable
+fun WorkplaceChatBubble(
+    text: String,
+    own: Boolean,
+    modifier: Modifier = Modifier,
+    run: WorkplaceBubbleRun = WorkplaceBubbleRun.ONLY,
+    sender: String? = null,
+    time: String? = null,
+    quote: WorkplaceQuote? = null,
+    delivery: WorkplaceDelivery = WorkplaceDelivery.SENT,
+    onRetry: () -> Unit = {},
+    reactions: List<WorkplaceReaction> = emptyList(),
+    onReaction: (WorkplaceReaction) -> Unit = {},
+    onLongPress: (() -> Unit)? = null,
+    face: (@Composable () -> Unit)? = null
+) {
+    val follows = run == WorkplaceBubbleRun.MIDDLE || run == WorkplaceBubbleRun.LAST
+    val side = if (own) Alignment.End else Alignment.Start
+    val indent = if (own || face == null) 0.dp else Sizes.faceSmall + Spacing.medium
+    Column(
+        modifier = modifier.fillMaxWidth().padding(top = if (follows) Spacing.hair else Spacing.medium),
+        horizontalAlignment = side
+    ) {
+        if (sender != null || time != null) Header(sender, time, Modifier.padding(start = indent))
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+            if (!own && face != null) {
+                Box(Modifier.width(Sizes.faceSmall)) {
+                    if (run == WorkplaceBubbleRun.ONLY || run == WorkplaceBubbleRun.LAST) face()
+                }
+            }
+            Box(Modifier.weight(1f), contentAlignment = if (own) Alignment.CenterEnd else Alignment.CenterStart) {
+                Box(
+                    Modifier.fillMaxWidth(WIDEST),
+                    contentAlignment = if (own) Alignment.CenterEnd else Alignment.CenterStart
+                ) {
+                    Bubble(text, own, follows, quote, onLongPress)
+                }
+            }
+            if (own && delivery == WorkplaceDelivery.SENDING) {
+                Icon(
+                    painterResource(R.drawable.design_ic_schedule),
+                    contentDescription = stringResource(R.string.design_bubble_sending),
+                    modifier = Modifier.size(Sizes.iconTiny),
+                    tint = WorkplaceTheme.colours.textQuiet
+                )
+            }
+        }
+        if (own && delivery == WorkplaceDelivery.NOT_SENT) NotSent(onRetry)
+        if (reactions.isNotEmpty()) Reactions(reactions, onReaction, side, Modifier.padding(start = indent))
+    }
+}
+
+@Composable
+private fun Header(sender: String?, time: String?, modifier: Modifier) {
+    Row(
+        modifier = modifier.padding(bottom = Spacing.hair),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small)
+    ) {
+        val colour = WorkplaceTheme.colours.textQuiet
+        if (sender != null) {
+            Text(
+                text = sender,
+                modifier = Modifier.weight(1f, fill = false),
+                color = colour,
+                style = MaterialTheme.typography.bodySmallEmphasized
+            )
+        }
+        if (time != null) Text(text = time, color = colour, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun Bubble(text: String, own: Boolean, follows: Boolean, quote: WorkplaceQuote?, onLongPress: (() -> Unit)?) {
+    val colours = WorkplaceTheme.colours
+    val round = Corners.bubble
+    val joined = Corners.tiny
+    val shape = if (own) {
+        RoundedCornerShape(
+            topStart = round,
+            topEnd = if (follows) joined else round,
+            bottomEnd = joined,
+            bottomStart = round
+        )
+    } else {
+        RoundedCornerShape(
+            topStart = if (follows) joined else round,
+            topEnd = round,
+            bottomEnd = round,
+            bottomStart = joined
+        )
+    }
+    Surface(
+        modifier = Modifier.longPress(onLongPress),
+        shape = shape,
+        color = if (own) colours.lilac else colours.bar,
+        contentColor = if (own) colours.onSoft else colours.text
+    ) {
+        // As wide as the longest line, so a short line of the other direction still starts at its own side.
+        Column(
+            modifier = Modifier
+                .width(IntrinsicSize.Max)
+                .padding(horizontal = Spacing.large, vertical = Spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(Spacing.small)
+        ) {
+            if (quote != null) Quote(quote)
+            Text(
+                text = text,
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodyLarge.ownDirection()
+            )
+        }
+    }
+}
+
+@Composable
+private fun Quote(quote: WorkplaceQuote) {
+    val spoken = AnnotatedString(stringResource(R.string.design_bubble_reply_to, quote.author))
+    Row(
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small)
+    ) {
+        Surface(
+            modifier = Modifier.width(Spacing.hair).fillMaxHeight(),
+            color = LocalContentColor.current,
+            content = {}
+        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = quote.author,
+                modifier = Modifier.semantics { this.text = spoken }.fillMaxWidth(),
+                style = MaterialTheme.typography.bodySmallEmphasized.ownDirection()
+            )
+            Text(
+                text = quote.text,
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodySmall.ownDirection()
+            )
+        }
+    }
+}
+
+@Composable
+private fun NotSent(onRetry: () -> Unit) {
+    TextButton(
+        onClick = onRetry,
+        colors = ButtonDefaults.textButtonColors(contentColor = WorkplaceTheme.colours.urgentText)
+    ) {
+        Icon(
+            painterResource(R.drawable.design_ic_error),
+            contentDescription = null,
+            modifier = Modifier.padding(end = Spacing.small).size(Sizes.iconTiny)
+        )
+        Text(text = stringResource(R.string.design_bubble_not_sent), style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+@Composable
+private fun Reactions(
+    reactions: List<WorkplaceReaction>,
+    onReaction: (WorkplaceReaction) -> Unit,
+    side: Alignment.Horizontal,
+    modifier: Modifier
+) {
+    val colours = WorkplaceTheme.colours
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.tiny, side)
+    ) {
+        reactions.forEach { reaction ->
+            val corner by animateDpAsState(
+                targetValue = if (reaction.chosen) Corners.pressed else Corners.small,
+                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                label = "reaction corner"
+            )
+            val spoken = pluralStringResource(
+                R.plurals.design_bubble_reaction,
+                reaction.count,
+                reaction.name,
+                reaction.count
+            )
+            Surface(
+                selected = reaction.chosen,
+                onClick = { onReaction(reaction) },
+                modifier = Modifier.semantics { contentDescription = spoken },
+                shape = RoundedCornerShape(corner.coerceAtLeast(Corners.tiny)),
+                color = if (reaction.chosen) colours.butter else colours.field,
+                contentColor = if (reaction.chosen) colours.onSoft else colours.text
+            ) {
+                Box(
+                    modifier = Modifier
+                        .widthIn(min = Sizes.buttonSmall)
+                        .heightIn(min = Sizes.pill + Spacing.tiny)
+                        .padding(horizontal = Spacing.medium),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.design_bubble_reaction_chip, reaction.emoji, reaction.count),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodySmallEmphasized
+                    )
+                }
+            }
+        }
+    }
+}
+
+private const val WIDEST = 0.8f
+
+private fun TextStyle.ownDirection(): TextStyle =
+    copy(textDirection = TextDirection.Content, textAlign = TextAlign.Start)
+
+@Composable
+private fun Modifier.longPress(onLongPress: (() -> Unit)?): Modifier {
+    if (onLongPress == null) return semantics(mergeDescendants = true) {}
+    val latest by rememberUpdatedState(onLongPress)
+    val haptics = LocalHapticFeedback.current
+    val label = stringResource(R.string.design_bubble_options)
+    return semantics(mergeDescendants = true) {
+        onLongClick(label) {
+            latest()
+            true
+        }
+    }.pointerInput(Unit) {
+        detectTapGestures(
+            onLongPress = {
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                latest()
+            }
+        )
+    }
+}
