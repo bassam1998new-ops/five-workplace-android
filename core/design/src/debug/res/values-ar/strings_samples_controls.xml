@@ -2,7 +2,7 @@
 <resources>
     <string name="design_sample_controls_save">حفظ</string>
     <string name="design_sample_controls_cancel">ليس الآن</string>
-    <string name="design_sample_controls_remove">إزالة</string>
+    <string name="design_sample_controls_remove">إزالة الصورة</string>
     <string name="design_sample_controls_join">انضم إلى المكالمة</string>
     <string name="design_sample_controls_long">أرسل التقرير الأسبوعي إلى جميع أعضاء فريق التصميم</string>
     <string name="design_sample_controls_search">بحث</string>
