@@ -33,6 +33,9 @@ object Sizes {
     val badge: Dp = 22.dp
     val line: Dp = 1.5.dp
     val dockLine: Dp = 62.dp
+    val dotSmallest: Dp = 11.dp
+    val dotLargest: Dp = 18.dp
+    val dotRim: Dp = 2.5.dp
 }
 
 /** Corner radii. */

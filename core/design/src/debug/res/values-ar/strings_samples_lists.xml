@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_designer">مصمم المنتج</string>
+    <string name="design_sample_engineer">مهندس الهاتف</string>
+    <string name="design_sample_writer">وكيل الكتابة</string>
+    <string name="design_sample_room">غرفة الاجتماعات</string>
+    <string name="design_sample_lead">قائد الفريق</string>
+</resources>

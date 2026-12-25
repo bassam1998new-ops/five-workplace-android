@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_designer">Product designer</string>
+    <string name="design_sample_engineer">Mobile engineer</string>
+    <string name="design_sample_writer">Writing agent</string>
+    <string name="design_sample_room">Meeting room</string>
+    <string name="design_sample_lead">Team lead</string>
+</resources>

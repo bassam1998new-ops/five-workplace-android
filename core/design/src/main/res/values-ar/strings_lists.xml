@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_presence_free">متاح</string>
+    <string name="design_presence_busy">مشغول</string>
+    <string name="design_presence_focusing">في وضع التركيز</string>
+    <string name="design_presence_away">بعيد عن الجهاز</string>
+    <string name="design_presence_out">خارج العمل</string>
+    <string name="design_face_with_presence">%1$s، %2$s</string>
+    <string name="design_list_separator">"، "</string>
+    <string name="design_faces_more_short">+%d</string>
+    <plurals name="design_faces_more">
+        <item quantity="zero">لا أحد آخر</item>
+        <item quantity="one">واحد آخر</item>
+        <item quantity="two">اثنان آخران</item>
+        <item quantity="few">%d آخرين</item>
+        <item quantity="many">%d آخرًا</item>
+        <item quantity="other">%d آخر</item>
+    </plurals>
+</resources>

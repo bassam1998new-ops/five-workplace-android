@@ -11,4 +11,5 @@ class PartSample(val name: String, val opensWindow: Boolean = false, val content
     override fun toString(): String = name
 }
 
-val partSamples: List<PartSample> = listOf(colourSample, textSample)
+val partSamples: List<PartSample> =
+    listOf(colourSample, textSample, faceSample)
