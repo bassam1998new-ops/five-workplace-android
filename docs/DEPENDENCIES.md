@@ -34,3 +34,7 @@ Material 3 1.4.0 is stable but does not have the Expressive parts the design use
 | Robolectric, Roborazzi | Unit tests of screens and picture tests without a phone |
 
 Robolectric runs as Android 15 (`sdk=35`): its Android 16 needs Java 21, and the project builds with Java 17.
+
+## Icons
+
+The `design_ic_*.xml` files are Google's Material Symbols (rounded), used under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). `python3 tooling/fetch_symbols.py name` or `name:fill` fetches one more.

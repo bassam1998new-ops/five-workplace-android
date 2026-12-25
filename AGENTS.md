@@ -31,8 +31,8 @@ Resource names start with their module's name, for example `shell_tab_now`.
 | `ktlint` | `./gradlew ktlintCheck` | Format and Compose rules |
 | `build` | `./gradlew assembleDebug assembleRelease assembleDebugAndroidTest` | Compile errors and compiler warnings |
 | `android-lint` | `./gradlew lintDebug` | Any Android Lint warning, a text missing in English or Arabic, left and right instead of start and end |
-| `unit-tests` | `./gradlew testDebugUnitTest` | A failing test, or a module without tests |
-| `ui-tests` | `./gradlew connectedDebugAndroidTest` | A failing test on the phone |
+| `unit-tests` | `./gradlew testDebugUnitTest verifyRoborazziDebug` | A failing test, or a part or page that no longer looks like its picture. After a wanted change: `recordRoborazziDebug`, then look at every new picture |
+| `ui-tests` | `./gradlew connectedDebugAndroidTest`, then `python3 tooling/cold_start.py` | A failing test on the phone, or a cold start of 2 seconds or more |
 | `secret-scan` | GitHub only | A secret in any commit |
 
 `gate` is green only when all of `android-ci` is green. Never merge without it.
