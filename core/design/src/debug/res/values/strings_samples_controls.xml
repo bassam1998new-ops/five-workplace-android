@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_controls_save">Save</string>
+    <string name="design_sample_controls_cancel">Not now</string>
+    <string name="design_sample_controls_remove">Remove</string>
+    <string name="design_sample_controls_join">Join the call</string>
+    <string name="design_sample_controls_long">Send the weekly report to everyone in the design team</string>
+    <string name="design_sample_controls_search">Search</string>
+    <string name="design_sample_controls_more">More options</string>
+    <string name="design_sample_controls_add">Add</string>
+    <string name="design_sample_controls_mic">Microphone</string>
+    <string name="design_sample_controls_yes">Going</string>
+    <string name="design_sample_controls_maybe">Maybe</string>
+    <string name="design_sample_controls_no">No</string>
+    <string name="design_sample_controls_people">People</string>
+    <string name="design_sample_controls_rooms">Rooms</string>
+    <string name="design_sample_controls_mine">Mine</string>
+    <string name="design_sample_controls_everyone">Everyone</string>
+    <string name="design_sample_controls_late">Late</string>
+    <string name="design_sample_controls_done">Done</string>
+    <string name="design_sample_controls_remind">Remind me</string>
+    <string name="design_sample_controls_ready">Ready to check</string>
+    <string name="design_sample_controls_page_title">Welcome page text, two languages</string>
+    <string name="design_sample_controls_version">Version 3, 420 words</string>
+    <string name="design_sample_controls_approve">Approve</string>
+    <string name="design_sample_controls_send_back">Send back</string>
+    <string name="design_sample_controls_asks">Your assistant asks</string>
+    <string name="design_sample_controls_question">Which price list should the offer use?</string>
+    <string name="design_sample_controls_offer">Offer for the new client</string>
+    <string name="design_sample_controls_this_year">This year</string>
+    <string name="design_sample_controls_last_year">Last year</string>
+    <string name="design_sample_controls_look">Look</string>
+    <string name="design_sample_controls_overdue">2 days late</string>
+    <string name="design_sample_controls_overdue_title">Write the plan for hiring an office administrator and agree the budget with the finance team</string>
+    <string name="design_sample_controls_overdue_detail">It was due on Monday. The team lead is waiting for it.</string>
+    <string name="design_sample_controls_move">Move to Monday</string>
+    <string name="design_sample_controls_ask">Ask for a date</string>
+</resources>

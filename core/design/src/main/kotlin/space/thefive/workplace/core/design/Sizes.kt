@@ -33,6 +33,11 @@ object Sizes {
     val badge: Dp = 22.dp
     val line: Dp = 1.5.dp
     val dockLine: Dp = 62.dp
+    val choice: Dp = 44.dp
+    val decisionCard: Dp = 376.dp
+
+    /** How much of each card shows under the one before it. */
+    val deckStep: Dp = 12.dp
 }
 
 /** Corner radii. */
@@ -40,6 +45,7 @@ object Corners {
     val tiny: Dp = 6.dp
     val small: Dp = 12.dp
     val pressed: Dp = 14.dp
+    val switchedOn: Dp = 16.dp
     val medium: Dp = 18.dp
     val group: Dp = 24.dp
     val card: Dp = 36.dp
