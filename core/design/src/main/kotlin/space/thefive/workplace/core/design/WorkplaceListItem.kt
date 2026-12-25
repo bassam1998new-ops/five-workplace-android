@@ -1,0 +1,205 @@
+package space.thefive.workplace.core.design
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+
+/** Where a row sits. A [Plain] row lies on the page; the others are cards of one group. */
+enum class RowPlace { Plain, Alone, First, Middle, Last }
+
+fun rowPlace(index: Int, count: Int): RowPlace = when {
+    count == 1 -> RowPlace.Alone
+    index == 0 -> RowPlace.First
+    index == count - 1 -> RowPlace.Last
+    else -> RowPlace.Middle
+}
+
+/** What holding a row does, with the words TalkBack offers for it. */
+data class LongPress(val label: String, val action: () -> Unit)
+
+/**
+ * One row of a list. Rows of a group are stacked with [Spacing.hair] between them.
+ *
+ * @param secondLine a preview, shortened to one line until the phone's text is large.
+ * @param selected null when the row cannot be selected.
+ */
+@Composable
+fun WorkplaceListItem(
+    title: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    secondLine: String? = null,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+    unread: Boolean = false,
+    selected: Boolean? = null,
+    enabled: Boolean = true,
+    longPress: LongPress? = null,
+    place: RowPlace = RowPlace.Plain,
+    interactionSource: MutableInteractionSource? = null
+) {
+    val colours = WorkplaceTheme.colours
+    val container = if (place == RowPlace.Plain) colours.page else colours.bar
+    val rowColours = ListItemDefaults.segmentedColors(
+        containerColor = container,
+        contentColor = colours.text,
+        supportingContentColor = if (unread) colours.text else colours.textQuiet,
+        trailingContentColor = colours.textQuiet,
+        disabledContainerColor = container,
+        selectedContainerColor = colours.lilac,
+        selectedContentColor = colours.onSoft,
+        selectedSupportingContentColor = colours.onSoftQuiet,
+        selectedTrailingContentColor = colours.onSoftQuiet
+    )
+    val rest = place.shape
+    val pressed = RoundedCornerShape(Corners.medium)
+    val shapes = ListItemShapes(
+        shape = rest,
+        selectedShape = RoundedCornerShape(Corners.group),
+        pressedShape = pressed,
+        focusedShape = pressed,
+        hoveredShape = rest,
+        draggedShape = pressed
+    )
+    val padding = PaddingValues(
+        horizontal = if (place == RowPlace.Plain) Spacing.page else Spacing.large,
+        vertical = Spacing.small
+    )
+    val unreadWords = stringResource(R.string.design_row_unread)
+    val rowModifier = modifier
+        .heightIn(min = Sizes.row)
+        .semantics { if (unread) stateDescription = unreadWords }
+    val behind = if (selected == true) colours.lilac else container
+    val leadingContent: (@Composable () -> Unit)? = leading?.let {
+        {
+            CompositionLocalProvider(LocalBehindFace provides behind) {
+                Box(Modifier.alpha(if (enabled) 1f else OFF_ALPHA)) {
+                    if (selected == true) SelectedMark() else it()
+                }
+            }
+        }
+    }
+    val supporting: (@Composable () -> Unit)? = secondLine?.let { { SecondLine(it, unread) } }
+    val content: @Composable () -> Unit = {
+        Text(
+            text = title,
+            style = if (unread) {
+                MaterialTheme.typography.titleMediumEmphasized
+            } else {
+                MaterialTheme.typography.titleMedium
+            }
+        )
+    }
+
+    if (selected == null) {
+        SegmentedListItem(
+            onClick = onClick,
+            shapes = shapes,
+            modifier = rowModifier,
+            enabled = enabled,
+            leadingContent = leadingContent,
+            trailingContent = trailing,
+            supportingContent = supporting,
+            verticalAlignment = Alignment.CenterVertically,
+            onLongClick = longPress?.action,
+            onLongClickLabel = longPress?.label,
+            colors = rowColours,
+            contentPadding = padding,
+            interactionSource = interactionSource,
+            content = content
+        )
+    } else {
+        SegmentedListItem(
+            selected = selected,
+            onClick = onClick,
+            shapes = shapes,
+            modifier = rowModifier,
+            enabled = enabled,
+            leadingContent = leadingContent,
+            trailingContent = trailing,
+            supportingContent = supporting,
+            verticalAlignment = Alignment.CenterVertically,
+            onLongClick = longPress?.action,
+            onLongClickLabel = longPress?.label,
+            colors = rowColours,
+            contentPadding = padding,
+            interactionSource = interactionSource,
+            content = content
+        )
+    }
+}
+
+internal val RowPlace.shape: RoundedCornerShape
+    get() {
+        val outer = Corners.group
+        val inner = Corners.tiny
+        return when (this) {
+            RowPlace.Plain -> RoundedCornerShape(0.dp)
+            RowPlace.Alone -> RoundedCornerShape(outer)
+            RowPlace.First -> RoundedCornerShape(outer, outer, inner, inner)
+            RowPlace.Middle -> RoundedCornerShape(inner)
+            RowPlace.Last -> RoundedCornerShape(inner, inner, outer, outer)
+        }
+    }
+
+/** Takes the face's place in a selected row, so that selection does not rest on colour alone. */
+@Composable
+private fun SelectedMark() {
+    Box(
+        Modifier
+            .size(Sizes.face)
+            .clip(rememberMorphingShape(MaterialShapes.Cookie9Sided))
+            .background(WorkplaceTheme.colours.action),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.design_ic_check),
+            contentDescription = null,
+            modifier = Modifier.size(Sizes.icon),
+            tint = WorkplaceTheme.colours.onAction
+        )
+    }
+}
+
+@Composable
+private fun SecondLine(text: String, unread: Boolean) {
+    val whole = LocalDensity.current.fontScale >= LARGE_TEXT
+    Text(
+        text = text,
+        modifier = if (whole) Modifier else Modifier.shortenedText(),
+        style = if (unread) {
+            MaterialTheme.typography.bodySmallEmphasized
+        } else {
+            MaterialTheme.typography.bodySmall
+        },
+        maxLines = if (whole) Int.MAX_VALUE else 1,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
+private const val LARGE_TEXT = 1.3f
+private const val OFF_ALPHA = 0.38f

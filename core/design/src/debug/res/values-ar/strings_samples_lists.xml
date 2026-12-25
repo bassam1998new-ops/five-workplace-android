@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_designer">مصمم المنتج</string>
+    <string name="design_sample_engineer">مهندس الهاتف</string>
+    <string name="design_sample_writer">وكيل الكتابة</string>
+    <string name="design_sample_room">غرفة الاجتماعات</string>
+    <string name="design_sample_lead">قائد الفريق</string>
+    <string name="design_sample_message">هل يمكنك مراجعة الخطة الجديدة قبل أن يبدأ الاجتماع بعد ظهر اليوم؟</string>
+    <string name="design_sample_short">الشرائح جاهزة</string>
+    <string name="design_sample_long_title">التخطيط الفصلي لمجموعة المنتج والتصميم بأكملها</string>
+    <string name="design_sample_time">١٠:٥٨</string>
+    <string name="design_sample_hold">تحديد</string>
+    <string name="design_sample_delete">حذف</string>
+    <string name="design_sample_read">تعليم كمقروء</string>
+    <string name="design_sample_later">لاحقًا</string>
+    <string name="design_sample_done">تم</string>
+    <string name="design_sample_job">كتابة التقرير</string>
+    <string name="design_sample_loading">جارٍ تحميل الرسائل</string>
+</resources>

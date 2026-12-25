@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_presence_free">Free</string>
+    <string name="design_presence_busy">Busy</string>
+    <string name="design_presence_focusing">Focusing</string>
+    <string name="design_presence_away">Away</string>
+    <string name="design_presence_out">Out</string>
+    <string name="design_face_with_presence">%1$s, %2$s</string>
+    <string name="design_list_separator">", "</string>
+    <string name="design_faces_more_short">+%d</string>
+    <plurals name="design_faces_more">
+        <item quantity="one">%d more</item>
+        <item quantity="other">%d more</item>
+    </plurals>
+    <string name="design_row_unread">Unread</string>
+    <string name="design_count">%d</string>
+    <string name="design_count_over">%d+</string>
+    <plurals name="design_count_over_spoken">
+        <item quantity="one">More than %d new</item>
+        <item quantity="other">More than %d new</item>
+    </plurals>
+    <plurals name="design_count_spoken">
+        <item quantity="one">%d new</item>
+        <item quantity="other">%d new</item>
+    </plurals>
+</resources>
