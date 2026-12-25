@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_problem_retry">حاول مرة أخرى</string>
-    <string name="design_problem_trying">تجري المحاولة</string>
     <string name="design_bubble_sending">جارٍ الإرسال</string>
     <string name="design_bubble_not_sent">لم تُرسل. حاول مرة أخرى</string>
     <string name="design_bubble_options">خيارات الرسالة</string>

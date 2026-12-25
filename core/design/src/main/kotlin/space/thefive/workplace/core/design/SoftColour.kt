@@ -3,7 +3,7 @@ package space.thefive.workplace.core.design
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-/** The soft colours behind faces and swipe actions. [Urgent] is for actions that take something away. */
+/** The soft colours behind faces, decision cards and swipe actions. [Urgent] is for actions that take something away. */
 enum class SoftColour { Butter, Lilac, Mint, Peach, Sky, Lime, Cloud, Urgent }
 
 internal val SoftColour.background: Color

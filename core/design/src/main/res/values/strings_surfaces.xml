@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_problem_retry">Try again</string>
-    <string name="design_problem_trying">Trying again</string>
     <string name="design_bubble_sending">Sending</string>
     <string name="design_bubble_not_sent">Not sent. Try again</string>
     <string name="design_bubble_options">Message options</string>

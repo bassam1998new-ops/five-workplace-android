@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +21,7 @@ import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SnackbarBar
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceBubbleRun
+import space.thefive.workplace.core.design.WorkplaceButton
 import space.thefive.workplace.core.design.WorkplaceChatBubble
 import space.thefive.workplace.core.design.WorkplaceDelivery
 import space.thefive.workplace.core.design.WorkplaceEmpty
@@ -33,16 +33,19 @@ import space.thefive.workplace.core.design.WorkplaceReaction
 import space.thefive.workplace.core.design.WorkplaceSheet
 import space.thefive.workplace.core.design.WorkplaceSheetHeight
 
-private val sheetSample = PartSample("sheet", opensWindow = true) { SheetExample(WorkplaceSheetHeight.CONTENT) }
+private val sheetSample = PartSample("sheet", opensWindow = true) { SheetExample(WorkplaceSheetHeight.Content) }
 
-private val tallSheetSample = PartSample("sheet-tall", opensWindow = true) { SheetExample(WorkplaceSheetHeight.TALL) }
+private val tallSheetSample = PartSample("sheet-tall", opensWindow = true) { SheetExample(WorkplaceSheetHeight.Tall) }
 
 private val menuSample = PartSample("menu", opensWindow = true) {
     var open by remember { mutableStateOf(true) }
     // Fills the screen so that the picture shows the menu over the page.
     Box(Modifier.fillMaxSize()) {
         Box {
-            Button(onClick = { open = true }) { Text(stringResource(R.string.design_sample_menu_open)) }
+            WorkplaceButton(
+                text = stringResource(R.string.design_sample_menu_open),
+                onClick = { open = true }
+            )
             WorkplaceMenu(
                 open = open,
                 onClose = { open = false },
@@ -112,7 +115,12 @@ private val emptySample = PartSample("empty") {
                     modifier = Modifier.size(Sizes.faceLarge)
                 )
             },
-            action = { Button(onClick = {}) { Text(stringResource(R.string.design_sample_empty_button)) } }
+            action = {
+                WorkplaceButton(
+                    text = stringResource(R.string.design_sample_empty_button),
+                    onClick = {}
+                )
+            }
         )
     }
 }
@@ -151,16 +159,16 @@ private val chatBubbleSample = PartSample("chat-bubble") {
         WorkplaceChatBubble(
             answer,
             own = false,
-            run = WorkplaceBubbleRun.FIRST,
+            run = WorkplaceBubbleRun.First,
             sender = sender,
             time = time,
             face = face
         )
-        WorkplaceChatBubble(question, own = false, run = WorkplaceBubbleRun.MIDDLE, face = face)
-        WorkplaceChatBubble(short, own = false, run = WorkplaceBubbleRun.LAST, reactions = reactions, face = face)
-        WorkplaceChatBubble(question, own = true, run = WorkplaceBubbleRun.FIRST)
-        WorkplaceChatBubble(answer, own = true, run = WorkplaceBubbleRun.MIDDLE)
-        WorkplaceChatBubble(short, own = true, run = WorkplaceBubbleRun.LAST, reactions = reactions)
+        WorkplaceChatBubble(question, own = false, run = WorkplaceBubbleRun.Middle, face = face)
+        WorkplaceChatBubble(short, own = false, run = WorkplaceBubbleRun.Last, reactions = reactions, face = face)
+        WorkplaceChatBubble(question, own = true, run = WorkplaceBubbleRun.First)
+        WorkplaceChatBubble(answer, own = true, run = WorkplaceBubbleRun.Middle)
+        WorkplaceChatBubble(short, own = true, run = WorkplaceBubbleRun.Last, reactions = reactions)
         WorkplaceChatBubble(
             stringResource(R.string.design_sample_chat_thanks),
             own = false,
@@ -168,8 +176,8 @@ private val chatBubbleSample = PartSample("chat-bubble") {
         )
         WorkplaceChatBubble(stringResource(R.string.design_sample_chat_in_arabic), own = false)
         WorkplaceChatBubble(stringResource(R.string.design_sample_chat_in_english), own = true)
-        WorkplaceChatBubble(short, own = true, delivery = WorkplaceDelivery.SENDING)
-        WorkplaceChatBubble(short, own = true, delivery = WorkplaceDelivery.NOT_SENT)
+        WorkplaceChatBubble(short, own = true, delivery = WorkplaceDelivery.Sending)
+        WorkplaceChatBubble(short, own = true, delivery = WorkplaceDelivery.NotSent)
     }
 }
 
@@ -181,7 +189,10 @@ private fun SheetExample(height: WorkplaceSheetHeight) {
     var open by remember { mutableStateOf(true) }
     // Fills the screen so that the picture shows the sheet over the page.
     Box(Modifier.fillMaxSize()) {
-        Button(onClick = { open = true }) { Text(stringResource(R.string.design_sample_sheet_open)) }
+        WorkplaceButton(
+            text = stringResource(R.string.design_sample_sheet_open),
+            onClick = { open = true }
+        )
     }
     WorkplaceSheet(
         open = open,
@@ -192,9 +203,11 @@ private fun SheetExample(height: WorkplaceSheetHeight) {
     ) {
         Column(Modifier.padding(horizontal = Spacing.page)) {
             Text(stringResource(R.string.design_sample_sheet_line))
-            Button(onClick = { open = false }, modifier = Modifier.fillMaxWidth().padding(top = Spacing.medium)) {
-                Text(stringResource(R.string.design_sample_sheet_button))
-            }
+            WorkplaceButton(
+                text = stringResource(R.string.design_sample_sheet_button),
+                onClick = { open = false },
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.medium)
+            )
         }
     }
 }

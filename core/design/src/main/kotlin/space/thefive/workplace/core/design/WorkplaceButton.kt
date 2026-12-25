@@ -38,6 +38,7 @@ enum class WorkplaceButtonSize(internal val height: Dp, internal val pressedCorn
     Large(Sizes.buttonLarge, Corners.medium, Spacing.page)
 }
 
+/** How much is left of the colours of something that is off. */
 internal const val OFF_ALPHA = 0.4f
 
 /** While [loading] the button keeps its size, shows that it is working and cannot be pressed. */

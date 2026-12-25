@@ -200,6 +200,3 @@ private fun SecondLine(text: String, unread: Boolean) {
         overflow = TextOverflow.Ellipsis
     )
 }
-
-private const val LARGE_TEXT = 1.3f
-private const val OFF_ALPHA = 0.38f

@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
@@ -14,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class ProblemTest {
+class WorkplaceProblemTest {
     @get:Rule
     val compose = createComposeRule()
 
@@ -36,7 +37,7 @@ class ProblemTest {
         }
 
         compose.onNodeWithText("Try again").performClick()
-        compose.onNodeWithText("Trying again").assertIsNotEnabled().performClick()
+        compose.onNodeWithContentDescription("Try again").assertIsNotEnabled().performClick()
 
         assertThat(tries).isEqualTo(1)
     }

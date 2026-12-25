@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class ChatBubbleTest {
+class WorkplaceChatBubbleTest {
     @get:Rule
     val compose = createComposeRule()
 
@@ -29,7 +29,7 @@ class ChatBubbleTest {
                 WorkplaceChatBubble(
                     text = "Hello",
                     own = true,
-                    delivery = WorkplaceDelivery.NOT_SENT,
+                    delivery = WorkplaceDelivery.NotSent,
                     onRetry = { events += "retry" },
                     reactions = listOf(WorkplaceReaction("👍", "thumbs up", count = 2, chosen = true)),
                     onReaction = { events += it.name },

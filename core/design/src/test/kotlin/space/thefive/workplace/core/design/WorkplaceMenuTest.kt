@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class MenuTest {
+class WorkplaceMenuTest {
     @get:Rule
     val compose = createComposeRule()
 

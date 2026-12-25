@@ -36,7 +36,7 @@ class DecisionDeckTest {
 
     private fun decision(key: String, title: String) = WorkplaceDecision(
         key = key,
-        tone = WorkplaceTone.Peach,
+        tone = SoftColour.Peach,
         label = "Ready",
         icon = R.drawable.design_ic_visibility,
         title = title,

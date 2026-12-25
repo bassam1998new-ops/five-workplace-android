@@ -47,9 +47,9 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 
 /** Where a message stands among the messages one person sent in a row. */
-enum class WorkplaceBubbleRun { ONLY, FIRST, MIDDLE, LAST }
+enum class WorkplaceBubbleRun { Only, First, Middle, Last }
 
-enum class WorkplaceDelivery { SENDING, SENT, NOT_SENT }
+enum class WorkplaceDelivery { Sending, Sent, NotSent }
 
 @Immutable
 data class WorkplaceQuote(val author: String, val text: String)
@@ -71,18 +71,18 @@ fun WorkplaceChatBubble(
     text: String,
     own: Boolean,
     modifier: Modifier = Modifier,
-    run: WorkplaceBubbleRun = WorkplaceBubbleRun.ONLY,
+    run: WorkplaceBubbleRun = WorkplaceBubbleRun.Only,
     sender: String? = null,
     time: String? = null,
     quote: WorkplaceQuote? = null,
-    delivery: WorkplaceDelivery = WorkplaceDelivery.SENT,
+    delivery: WorkplaceDelivery = WorkplaceDelivery.Sent,
     onRetry: () -> Unit = {},
     reactions: List<WorkplaceReaction> = emptyList(),
     onReaction: (WorkplaceReaction) -> Unit = {},
     onLongPress: (() -> Unit)? = null,
     face: (@Composable () -> Unit)? = null
 ) {
-    val follows = run == WorkplaceBubbleRun.MIDDLE || run == WorkplaceBubbleRun.LAST
+    val follows = run == WorkplaceBubbleRun.Middle || run == WorkplaceBubbleRun.Last
     val side = if (own) Alignment.End else Alignment.Start
     val indent = if (own || face == null) 0.dp else Sizes.faceSmall + Spacing.medium
     Column(
@@ -93,7 +93,7 @@ fun WorkplaceChatBubble(
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             if (!own && face != null) {
                 Box(Modifier.width(Sizes.faceSmall)) {
-                    if (run == WorkplaceBubbleRun.ONLY || run == WorkplaceBubbleRun.LAST) face()
+                    if (run == WorkplaceBubbleRun.Only || run == WorkplaceBubbleRun.Last) face()
                 }
             }
             Box(Modifier.weight(1f), contentAlignment = if (own) Alignment.CenterEnd else Alignment.CenterStart) {
@@ -104,7 +104,7 @@ fun WorkplaceChatBubble(
                     Bubble(text, own, follows, quote, onLongPress)
                 }
             }
-            if (own && delivery == WorkplaceDelivery.SENDING) {
+            if (own && delivery == WorkplaceDelivery.Sending) {
                 Icon(
                     painterResource(R.drawable.design_ic_schedule),
                     contentDescription = stringResource(R.string.design_bubble_sending),
@@ -113,7 +113,7 @@ fun WorkplaceChatBubble(
                 )
             }
         }
-        if (own && delivery == WorkplaceDelivery.NOT_SENT) NotSent(onRetry)
+        if (own && delivery == WorkplaceDelivery.NotSent) NotSent(onRetry)
         if (reactions.isNotEmpty()) Reactions(reactions, onReaction, side, Modifier.padding(start = indent))
     }
 }

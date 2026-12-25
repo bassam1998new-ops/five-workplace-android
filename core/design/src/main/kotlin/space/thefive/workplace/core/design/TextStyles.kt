@@ -74,3 +74,6 @@ internal val WorkplaceTypography = Typography(
     labelMediumEmphasized = labelMedium(emphasized = true),
     labelSmallEmphasized = labelSmall(emphasized = true)
 )
+
+/** From this text scale on, words get the whole width and are never shortened. */
+internal const val LARGE_TEXT = 1.3f

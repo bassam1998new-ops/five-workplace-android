@@ -23,17 +23,17 @@ import androidx.compose.ui.res.stringResource
 import space.thefive.workplace.core.design.Corners
 import space.thefive.workplace.core.design.R
 import space.thefive.workplace.core.design.Sizes
+import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceDecision
 import space.thefive.workplace.core.design.WorkplaceDecisionChoice
 import space.thefive.workplace.core.design.WorkplaceDecisionDeck
 import space.thefive.workplace.core.design.WorkplaceTheme
-import space.thefive.workplace.core.design.WorkplaceTone
 
 internal val decisionDeckSample = PartSample("decision-deck") {
     val ready = WorkplaceDecision(
         key = "ready",
-        tone = WorkplaceTone.Peach,
+        tone = SoftColour.Peach,
         label = stringResource(R.string.design_sample_controls_ready),
         icon = R.drawable.design_ic_visibility,
         title = stringResource(R.string.design_sample_controls_page_title),
@@ -42,7 +42,7 @@ internal val decisionDeckSample = PartSample("decision-deck") {
     )
     val question = WorkplaceDecision(
         key = "question",
-        tone = WorkplaceTone.Mint,
+        tone = SoftColour.Mint,
         label = stringResource(R.string.design_sample_controls_asks),
         icon = R.drawable.design_ic_help,
         title = stringResource(R.string.design_sample_controls_question),
@@ -55,7 +55,7 @@ internal val decisionDeckSample = PartSample("decision-deck") {
     )
     val late = WorkplaceDecision(
         key = "late",
-        tone = WorkplaceTone.Sky,
+        tone = SoftColour.Sky,
         label = stringResource(R.string.design_sample_controls_overdue),
         icon = R.drawable.design_ic_schedule,
         title = stringResource(R.string.design_sample_controls_overdue_title),

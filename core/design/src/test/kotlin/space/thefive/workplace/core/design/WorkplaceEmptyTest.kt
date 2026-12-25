@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class EmptyTest {
+class WorkplaceEmptyTest {
     @get:Rule
     val compose = createComposeRule()
 

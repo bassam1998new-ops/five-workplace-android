@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -31,19 +30,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-
-/** The soft colour of a card. */
-enum class WorkplaceTone { Lilac, Butter, Mint, Peach, Sky, Lime, Cloud }
-
-internal fun WorkplaceColours.soft(tone: WorkplaceTone): Color = when (tone) {
-    WorkplaceTone.Lilac -> lilac
-    WorkplaceTone.Butter -> butter
-    WorkplaceTone.Mint -> mint
-    WorkplaceTone.Peach -> peach
-    WorkplaceTone.Sky -> sky
-    WorkplaceTone.Lime -> lime
-    WorkplaceTone.Cloud -> cloud
-}
 
 /**
  * One thing that waits for a person's answer.
@@ -56,7 +42,7 @@ internal fun WorkplaceColours.soft(tone: WorkplaceTone): Color = when (tone) {
 @Immutable
 data class WorkplaceDecision(
     val key: String,
-    val tone: WorkplaceTone,
+    val tone: SoftColour,
     val label: String,
     @param:DrawableRes val icon: Int,
     val title: String,
@@ -78,7 +64,6 @@ sealed interface WorkplaceDecisionChoice {
 }
 
 private const val LONG_TITLE = 46
-private const val LARGE_FONT_SCALE = 1.3f
 
 /** A decision on its soft card. It is as tall as its words need. */
 @Composable
@@ -102,12 +87,11 @@ internal fun DecisionCardFace(
     picture: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit = {}
 ) {
-    val colours = WorkplaceTheme.colours
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(Corners.card),
-        color = colours.soft(decision.tone),
-        contentColor = colours.onSoft
+        color = decision.tone.background,
+        contentColor = decision.tone.content
     ) {
         Column(
             modifier = Modifier
@@ -192,7 +176,7 @@ private fun Label(text: String, @DrawableRes icon: Int) {
 private fun ContentBesidePicture(picture: (@Composable () -> Unit)?, content: @Composable () -> Unit) {
     if (picture == null) {
         content()
-    } else if (LocalDensity.current.fontScale > LARGE_FONT_SCALE) {
+    } else if (LocalDensity.current.fontScale >= LARGE_TEXT) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
             content()
             Box(Modifier.align(Alignment.End)) { picture() }

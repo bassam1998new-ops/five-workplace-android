@@ -20,7 +20,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 
 @RunWith(RobolectricTestRunner::class)
-class SnackbarTest {
+class WorkplaceSnackbarTest {
     @get:Rule
     val compose = createComposeRule()
 

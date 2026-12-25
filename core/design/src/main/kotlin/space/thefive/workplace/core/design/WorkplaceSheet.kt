@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
@@ -29,10 +28,10 @@ import androidx.compose.ui.semantics.semantics
 
 enum class WorkplaceSheetHeight {
     /** As tall as what is in it. */
-    CONTENT,
+    Content,
 
     /** Tall: opens partly and can be pulled up to the whole screen. */
-    TALL
+    Tall
 }
 
 /**
@@ -40,13 +39,12 @@ enum class WorkplaceSheetHeight {
  *
  * @param onClose the person closed it (swipe, back, outside, handle); called once, the caller then sets [open] false.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WorkplaceSheet(
     open: Boolean,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
-    height: WorkplaceSheetHeight = WorkplaceSheetHeight.CONTENT,
+    height: WorkplaceSheetHeight = WorkplaceSheetHeight.Content,
     title: String? = null,
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
@@ -55,7 +53,7 @@ fun WorkplaceSheet(
     if (open) shown = true
     if (!shown) return
 
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = height == WorkplaceSheetHeight.CONTENT)
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = height == WorkplaceSheetHeight.Content)
     var told by remember { mutableStateOf(false) }
     LaunchedEffect(open) {
         if (!open) {
@@ -94,7 +92,7 @@ fun WorkplaceSheet(
         Column(
             Modifier
                 .fillMaxWidth()
-                .then(if (height == WorkplaceSheetHeight.TALL) Modifier.fillMaxHeight() else Modifier)
+                .then(if (height == WorkplaceSheetHeight.Tall) Modifier.fillMaxHeight() else Modifier)
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = Spacing.large)
         ) {

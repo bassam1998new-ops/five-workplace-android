@@ -18,14 +18,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class SheetTest {
+class WorkplaceSheetTest {
     @get:Rule
     val compose = createComposeRule()
 
     private var open by mutableStateOf(true)
     private var closed = 0
 
-    private fun show(height: WorkplaceSheetHeight = WorkplaceSheetHeight.CONTENT) {
+    private fun show(height: WorkplaceSheetHeight = WorkplaceSheetHeight.Content) {
         compose.setContent {
             WorkplaceTheme {
                 WorkplaceSheet(
@@ -78,7 +78,7 @@ class SheetTest {
 
     @Test
     fun `a tall sheet can be expanded and collapsed from the handle`() {
-        show(WorkplaceSheetHeight.TALL)
+        show(WorkplaceSheetHeight.Tall)
 
         has(SemanticsActions.Expand).performSemanticsAction(SemanticsActions.Expand)
         compose.waitForIdle()

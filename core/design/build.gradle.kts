@@ -9,4 +9,6 @@ android {
 
 dependencies {
     implementation(libs.graphics.shapes)
+
+    debugImplementation(libs.activity.compose)
 }

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_sample_line">Team lunch at noon</string>
+    <string name="design_samples_title">Parts</string>
 </resources>

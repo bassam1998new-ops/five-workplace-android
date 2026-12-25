@@ -140,7 +140,7 @@ private fun BoxScope.PiledCard(
                 .matchParentSize()
                 .then(pushedBack)
                 .background(
-                    lerp(colours.soft(decision.tone), colours.shade, SHADE_PER_CARD * depth),
+                    lerp(decision.tone.background, colours.shade, SHADE_PER_CARD * depth),
                     RoundedCornerShape(Corners.card)
                 )
         )
