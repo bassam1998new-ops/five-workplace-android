@@ -10,4 +10,8 @@
     <string name="design_sample_long_title">Quarterly planning for the whole product and design group</string>
     <string name="design_sample_time">10:58</string>
     <string name="design_sample_hold">Select</string>
+    <string name="design_sample_delete">Delete</string>
+    <string name="design_sample_read">Mark as read</string>
+    <string name="design_sample_later">Later</string>
+    <string name="design_sample_done">Done</string>
 </resources>

@@ -36,6 +36,9 @@ object Sizes {
     val dotSmallest: Dp = 11.dp
     val dotLargest: Dp = 18.dp
     val dotRim: Dp = 2.5.dp
+    val swipeIcon: Dp = 44.dp
+    val swipeThreshold: Dp = 92.dp
+    val flingDistance: Dp = 40.dp
 }
 
 /** Corner radii. */

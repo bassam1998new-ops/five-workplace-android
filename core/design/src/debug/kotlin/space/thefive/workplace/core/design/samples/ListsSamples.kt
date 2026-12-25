@@ -13,7 +13,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.painter.BrushPainter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import space.thefive.workplace.core.design.Face
 import space.thefive.workplace.core.design.FaceLook
 import space.thefive.workplace.core.design.FaceShape
@@ -24,6 +27,8 @@ import space.thefive.workplace.core.design.RowPlace
 import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
+import space.thefive.workplace.core.design.SwipeAction
+import space.thefive.workplace.core.design.SwipeRowFrame
 import space.thefive.workplace.core.design.WorkplaceBadge
 import space.thefive.workplace.core.design.WorkplaceFace
 import space.thefive.workplace.core.design.WorkplaceFaceStack
@@ -92,6 +97,37 @@ internal val listSample = PartSample("list") {
     }
 }
 
+internal val swipeSample = PartSample("swipe") {
+    val read = SwipeAction(
+        icon = R.drawable.design_ic_mark_chat_read,
+        name = stringResource(R.string.design_sample_read),
+        colour = SoftColour.Mint,
+        goesAway = false,
+        onDone = {}
+    )
+    val later = SwipeAction(
+        icon = R.drawable.design_ic_schedule,
+        name = stringResource(R.string.design_sample_later),
+        colour = SoftColour.Butter,
+        goesAway = false,
+        onDone = {}
+    )
+    val delete = SwipeAction(
+        icon = R.drawable.design_ic_delete,
+        name = stringResource(R.string.design_sample_delete),
+        colour = SoftColour.Urgent,
+        goesAway = true,
+        onDone = {}
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        SwipedRow(by = 0.dp, start = read, end = delete)
+        SwipedRow(by = 72.dp, start = read, end = delete)
+        SwipedRow(by = 120.dp, start = read, end = delete)
+        SwipedRow(by = (-72).dp, start = read, end = later)
+        SwipedRow(by = (-120).dp, start = read, end = delete)
+    }
+}
+
 @Composable
 private fun person(look: FaceLook): Face = Face(stringResource(R.string.design_sample_designer), look)
 
@@ -141,6 +177,21 @@ private fun SampleRow(
     )
     if (pressed) {
         LaunchedEffect(source) { source.emit(PressInteraction.Press(Offset.Zero)) }
+    }
+}
+
+/** A row held part way through a swipe: [by] towards the end, or towards the start when negative. */
+@Composable
+private fun SwipedRow(by: Dp, start: SwipeAction, end: SwipeAction) {
+    val pixels = with(LocalDensity.current) { by.toPx() }
+    val past = by > Sizes.swipeThreshold || by < -Sizes.swipeThreshold
+    SwipeRowFrame(offset = { pixels }, hot = past, start = start, end = end, place = RowPlace.Plain) {
+        WorkplaceListItem(
+            title = stringResource(R.string.design_sample_engineer),
+            onClick = {},
+            secondLine = stringResource(R.string.design_sample_short),
+            leading = { WorkplaceFace(room()) }
+        )
     }
 }
 

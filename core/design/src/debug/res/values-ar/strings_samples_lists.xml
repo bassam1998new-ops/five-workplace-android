@@ -10,4 +10,8 @@
     <string name="design_sample_long_title">التخطيط الفصلي لمجموعة المنتج والتصميم بأكملها</string>
     <string name="design_sample_time">١٠:٥٨</string>
     <string name="design_sample_hold">تحديد</string>
+    <string name="design_sample_delete">حذف</string>
+    <string name="design_sample_read">تعليم كمقروء</string>
+    <string name="design_sample_later">لاحقًا</string>
+    <string name="design_sample_done">تم</string>
 </resources>
