@@ -39,7 +39,7 @@ fun WorkplaceFaceStack(faces: List<Face>, modifier: Modifier = Modifier, size: D
                 Modifier.size(size).background(SoftColour.Cloud.background, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                FaceLetters(
+                FaceCount(
                     stringResource(R.string.design_faces_more_short, numberText(more)),
                     size,
                     SoftColour.Cloud.content

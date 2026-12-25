@@ -44,7 +44,8 @@ enum class FaceShape { Circle, Square, Cookie4, Cookie6, Cookie7, Cookie9, Clove
 data class FaceLook(val shape: FaceShape, val colour: SoftColour)
 
 /**
- * Who or what a face shows: the [picture], or else the [icon] (rooms), or else the initials of the [name].
+ * Who or what a face shows: the [picture], or else the [icon]. Without either it is a person who has no photo, and
+ * shows a person, never letters. The [name] is what TalkBack says.
  */
 @Immutable
 data class Face(
@@ -125,24 +126,22 @@ internal fun FaceArt(face: Face, size: Dp, modifier: Modifier = Modifier) {
                 contentScale = ContentScale.Crop
             )
 
-            face.icon != null -> Icon(
-                painter = painterResource(face.icon),
+            else -> Icon(
+                painter = painterResource(face.icon ?: R.drawable.design_ic_person_filled),
                 contentDescription = null,
                 modifier = Modifier.size(size * ICON_SHARE),
                 tint = face.look.colour.content
             )
-
-            else -> FaceLetters(initials(face.name), size, face.look.colour.content)
         }
     }
 }
 
-/** Letters that grow with the face, not with the phone's text size: the face has a fixed size. */
+/** A count that grows with the face, not with the phone's text size: the face has a fixed size. */
 @Composable
-internal fun FaceLetters(letters: String, size: Dp, colour: Color) {
+internal fun FaceCount(count: String, size: Dp, colour: Color) {
     val textSize = with(LocalDensity.current) { (size * LETTERS_SHARE).toSp() }
     Text(
-        text = letters,
+        text = count,
         color = colour,
         style = MaterialTheme.typography.titleMedium.copy(fontSize = textSize, lineHeight = textSize)
     )
@@ -168,13 +167,6 @@ private fun PresenceDot(presence: Presence, rim: Color, size: Dp, modifier: Modi
     )
 }
 
-/** The first letter of the first two words, kept apart so Arabic letters do not join into a new word. */
-internal fun initials(name: String): String = name
-    .split(' ')
-    .filter { it.isNotBlank() }
-    .take(2)
-    .joinToString(NO_JOIN) { it.substring(0, it.offsetByCodePoints(0, 1)).uppercase() }
-
 private val FaceShape.polygon: RoundedPolygon
     get() = when (this) {
         FaceShape.Circle -> MaterialShapes.Circle
@@ -190,7 +182,6 @@ private val FaceShape.polygon: RoundedPolygon
         FaceShape.Gem -> MaterialShapes.Gem
     }
 
-private const val NO_JOIN = "\u200C"
 private const val DOT_SHARE = 0.3f
 private const val ICON_SHARE = 0.52f
 private const val LETTERS_SHARE = 0.36f

@@ -1,7 +1,10 @@
 package space.thefive.workplace.core.design
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher.Companion.keyIsDefined
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onChildAt
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -46,8 +49,10 @@ class WorkplaceFaceTest {
     }
 
     @Test
-    fun `initials are the first letters of two words and do not join`() {
-        assertThat(initials("design  lead of everything")).isEqualTo("D\u200CL")
-        assertThat(initials("مصمم")).isEqualTo("م")
+    fun `a person without a photo is named to TalkBack and shows no letters`() {
+        compose.setContent { WorkplaceTheme { WorkplaceFace(Face("Design lead", look), presence = Presence.Free) } }
+
+        compose.onNodeWithContentDescription("Design lead, Free").assertExists()
+        compose.onAllNodes(keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).assertCountEquals(0)
     }
 }
