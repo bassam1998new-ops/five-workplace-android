@@ -33,6 +33,11 @@ object Sizes {
     val badge: Dp = 22.dp
     val line: Dp = 1.5.dp
     val dockLine: Dp = 62.dp
+    val handleWidth: Dp = 36.dp
+    val handleHeight: Dp = 4.5.dp
+    val menuRow: Dp = 50.dp
+    val menuWidth: Dp = 210.dp
+    val picture: Dp = 180.dp
 }
 
 /** Corner radii. */
@@ -42,6 +47,9 @@ object Corners {
     val pressed: Dp = 14.dp
     val medium: Dp = 18.dp
     val group: Dp = 24.dp
+    val snack: Dp = 16.dp
+    val menu: Dp = 20.dp
+    val bubble: Dp = 22.dp
     val card: Dp = 36.dp
     val sheet: Dp = 32.dp
 }
