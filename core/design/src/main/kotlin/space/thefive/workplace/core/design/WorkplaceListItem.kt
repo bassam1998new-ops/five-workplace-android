@@ -20,11 +20,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -46,6 +48,8 @@ data class LongPress(val label: String, val action: () -> Unit)
  *
  * @param secondLine a preview, shortened to one line until the phone's text is large.
  * @param selected null when the row cannot be selected.
+ * @param done the title is struck through.
+ * @param secondContent takes the place of [secondLine] when it is more than words.
  */
 @Composable
 fun WorkplaceListItem(
@@ -60,6 +64,8 @@ fun WorkplaceListItem(
     enabled: Boolean = true,
     longPress: LongPress? = null,
     place: RowPlace = RowPlace.Plain,
+    done: Boolean = false,
+    secondContent: (@Composable () -> Unit)? = null,
     interactionSource: MutableInteractionSource? = null
 ) {
     val colours = WorkplaceTheme.colours
@@ -103,10 +109,13 @@ fun WorkplaceListItem(
             }
         }
     }
-    val supporting: (@Composable () -> Unit)? = secondLine?.let { { SecondLine(it, unread) } }
+    val supporting: (@Composable () -> Unit)? =
+        secondContent ?: secondLine?.let { { SecondLine(it, unread) } }
     val content: @Composable () -> Unit = {
         Text(
             text = title,
+            color = if (done) colours.textQuiet else Color.Unspecified,
+            textDecoration = if (done) TextDecoration.LineThrough else null,
             style = if (unread) {
                 MaterialTheme.typography.titleMediumEmphasized
             } else {

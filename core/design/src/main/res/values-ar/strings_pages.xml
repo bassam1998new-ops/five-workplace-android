@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_today">اليوم</string>
+    <string name="design_tomorrow">غدًا</string>
+    <string name="design_minutes">%s د</string>
+    <string name="design_hours">%s س</string>
+    <string name="design_hours_minutes">%1$s س %2$s د</string>
+    <string name="design_month_before">الشهر السابق</string>
+    <string name="design_month_after">الشهر التالي</string>
+    <string name="design_close">إغلاق</string>
+    <string name="design_loading">جارٍ التحميل</string>
+</resources>

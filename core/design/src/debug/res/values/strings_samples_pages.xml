@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_person">Sample Person</string>
+    <string name="design_sample_mine">Mine</string>
+    <string name="design_sample_project">Website</string>
+    <string name="design_sample_going">Going</string>
+    <string name="design_sample_late">11 days behind</string>
+    <string name="design_sample_person_short">Lee</string>
+    <string name="design_sample_tab_tasks">Tasks</string>
+    <string name="design_sample_tab_projects">Projects</string>
+    <string name="design_sample_tab_calendar">Calendar</string>
+    <string name="design_sample_event">Design review</string>
+    <string name="design_sample_event_detail">2:00 to 2:30, Meeting room</string>
+    <string name="design_sample_field">Name</string>
+    <string name="design_sample_more">More ways</string>
+    <string name="design_sample_due">Due</string>
+</resources>

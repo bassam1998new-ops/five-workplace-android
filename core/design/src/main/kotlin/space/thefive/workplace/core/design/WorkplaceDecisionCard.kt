@@ -2,6 +2,7 @@ package space.thefive.workplace.core.design
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,11 +24,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 
@@ -56,6 +59,9 @@ sealed interface WorkplaceDecisionChoice {
     data object Main : WorkplaceDecisionChoice
 
     data object Other : WorkplaceDecisionChoice
+
+    /** See all of it: a press on its words. */
+    data object Open : WorkplaceDecisionChoice
 
     /** Put off for now: a drag towards the start. */
     data object Later : WorkplaceDecisionChoice
@@ -122,6 +128,8 @@ private fun Words(decision: WorkplaceDecision, onChoose: (WorkplaceDecisionChoic
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(Corners.medium))
+            .clickable(role = Role.Button) { onChoose(WorkplaceDecisionChoice.Open) }
             .semantics(mergeDescendants = true) {
                 customActions = listOf(
                     CustomAccessibilityAction(decision.mainAction) {

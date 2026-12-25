@@ -28,6 +28,7 @@ object Sizes {
     val row: Dp = 68.dp
     val faceSmall: Dp = 34.dp
     val face: Dp = 50.dp
+    val faceTiny: Dp = 28.dp
     val faceLarge: Dp = 132.dp
     val pill: Dp = 26.dp
     val badge: Dp = 22.dp
@@ -50,6 +51,38 @@ object Sizes {
     val menuRow: Dp = 50.dp
     val menuWidth: Dp = 210.dp
     val picture: Dp = 180.dp
+    val dot: Dp = 10.dp
+    val chip: Dp = 36.dp
+    val check: Dp = 26.dp
+    val checkDone: Dp = 30.dp
+    val tabLine: Dp = 3.5.dp
+    val field: Dp = 56.dp
+    val fieldTall: Dp = 92.dp
+    val timeColumn: Dp = 52.dp
+    val event: Dp = 64.dp
+    val live: Dp = 62.dp
+    val count: Dp = 74.dp
+    val document: Dp = 196.dp
+    val chart: Dp = 112.dp
+    val chartTall: Dp = 216.dp
+    val bar: Dp = 26.dp
+    val firstStep: Dp = 76.dp
+    val weekDayWidth: Dp = 51.dp
+    val weekDayHeight: Dp = 78.dp
+    val weekDot: Dp = 5.dp
+    val nowLine: Dp = 3.dp
+    val timerCard: Dp = 84.dp
+    val timerButton: Dp = 58.dp
+    val milestone: Dp = 28.dp
+    val milestoneRow: Dp = 52.dp
+    val planStep: Dp = 66.dp
+    val faceChip: Dp = 26.dp
+    val facePick: Dp = 56.dp
+    val pickWidth: Dp = 68.dp
+    val dialog: Dp = 372.dp
+
+    /** Room at the end of a page, so its last row can be scrolled clear of the main action. */
+    val pageEnd: Dp = 96.dp
 }
 
 /** Corner radii. */

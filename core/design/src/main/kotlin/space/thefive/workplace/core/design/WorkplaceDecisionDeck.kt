@@ -157,7 +157,8 @@ private fun BoxScope.PiledCard(
                     when {
                         pressed != null -> Unit
 
-                        choice == WorkplaceDecisionChoice.Other -> report(choice)
+                        choice == WorkplaceDecisionChoice.Other || choice == WorkplaceDecisionChoice.Open ->
+                            report(choice)
 
                         else -> {
                             pressed = choice

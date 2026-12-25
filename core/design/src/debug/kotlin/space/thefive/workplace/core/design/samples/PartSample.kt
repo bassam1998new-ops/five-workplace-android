@@ -22,5 +22,10 @@ val partSamples: List<PartSample> = listOf(
     faceSample,
     listSample,
     swipeSample,
-    progressSample
+    progressSample,
+    chipSample,
+    markSample,
+    timelineSample,
+    fieldSample,
+    monthSample
 ) + surfaceSamples

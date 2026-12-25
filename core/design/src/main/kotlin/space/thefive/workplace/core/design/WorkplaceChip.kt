@@ -1,0 +1,109 @@
+package space.thefive.workplace.core.design
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+
+/** What stands before the words of a chip. */
+@Immutable
+data class ChipMark(@param:DrawableRes val icon: Int? = null, val face: Face? = null)
+
+/**
+ * A small button in a row of them. With [selected] set it is one choice of the row, otherwise it does something.
+ *
+ * @param colour fills the chip, to tie it to something of that colour.
+ */
+@Composable
+fun WorkplaceChip(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    selected: Boolean? = null,
+    mark: ChipMark? = null,
+    colour: SoftColour? = null
+) {
+    val colours = WorkplaceTheme.colours
+    val on = selected == true
+    val container = when {
+        on -> colours.action
+        colour != null -> colour.background
+        else -> Color.Transparent
+    }
+    val content = when {
+        on -> colours.onAction
+        colour != null -> colour.content
+        else -> colours.text
+    }
+    val press = if (selected == null) {
+        Modifier.clickable(role = Role.Button, onClick = onClick)
+    } else {
+        Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+    }
+    val shape = RoundedCornerShape(if (mark?.face != null) Corners.medium else Corners.small)
+    Row(
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .heightIn(min = Sizes.chip)
+            .clip(shape)
+            .background(container)
+            .then(
+                if (on || colour != null) Modifier else Modifier.border(BorderStroke(Sizes.line, colours.line), shape)
+            )
+            .then(press)
+            .padding(
+                start = if (mark?.face != null) Spacing.tiny else Spacing.medium,
+                end = Spacing.medium,
+                top = Spacing.tiny,
+                bottom = Spacing.tiny
+            ),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        val icon = mark?.icon ?: R.drawable.design_ic_check.takeIf { on && mark == null }
+        if (icon != null) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                modifier = Modifier.size(Sizes.iconSmall),
+                tint = content
+            )
+        }
+        if (mark?.face != null) FaceArt(mark.face, Sizes.faceChip)
+        Text(text = text, color = content, style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+/** Chips or faces side by side, scrolled sideways when they need more room than the page has. */
+@Composable
+fun WorkplaceScrollRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Row(
+        modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = Spacing.page),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+        verticalAlignment = Alignment.CenterVertically
+    ) { content() }
+}

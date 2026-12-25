@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_person">شخص للعينة</string>
+    <string name="design_sample_mine">مهامي</string>
+    <string name="design_sample_project">الموقع</string>
+    <string name="design_sample_going">سأحضر</string>
+    <string name="design_sample_late">متأخر 11 يومًا</string>
+    <string name="design_sample_person_short">لي</string>
+    <string name="design_sample_tab_tasks">المهام</string>
+    <string name="design_sample_tab_projects">المشاريع</string>
+    <string name="design_sample_tab_calendar">التقويم</string>
+    <string name="design_sample_event">مراجعة التصميم</string>
+    <string name="design_sample_event_detail">2:00 إلى 2:30، غرفة الاجتماعات</string>
+    <string name="design_sample_field">الاسم</string>
+    <string name="design_sample_more">طرق أخرى</string>
+    <string name="design_sample_due">الاستحقاق</string>
+</resources>

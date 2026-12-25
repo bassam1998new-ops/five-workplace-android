@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_today">Today</string>
+    <string name="design_tomorrow">Tomorrow</string>
+    <string name="design_minutes">%s min</string>
+    <string name="design_hours">%sh</string>
+    <string name="design_hours_minutes">%1$sh %2$sm</string>
+    <string name="design_month_before">Month before</string>
+    <string name="design_month_after">Next month</string>
+    <string name="design_close">Close</string>
+    <string name="design_loading">Loading</string>
+</resources>

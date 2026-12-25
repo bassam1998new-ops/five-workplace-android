@@ -14,7 +14,7 @@ import space.thefive.workplace.core.design.ShortenedText
 
 private val TOUCH = 48.dp
 
-/** No text on the screen is cut, except what is marked as shortened on purpose. */
+/** No text on the screen is cut, except what is marked as shortened on purpose. Scrolled out of sight is not cut. */
 fun ComposeTestRule.assertNoTextIsCut() {
     val mustFit = SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult) and
         SemanticsMatcher.keyNotDefined(ShortenedText)
@@ -23,28 +23,39 @@ fun ComposeTestRule.assertNoTextIsCut() {
         val asked = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         assertWithMessage("layout of a text").that(asked).isTrue()
         layouts.forEach { assertWithMessage("cut text: ${it.layoutInput.text}").that(it.isCut()).isFalse() }
-        assertWithMessage("text cut by its box: ${layouts.first().layoutInput.text}")
-            .that(node.boundsInRoot.height)
-            .isAtLeast(node.size.height - 1f)
+        if (!node.isInScroller()) {
+            assertWithMessage("text cut by its box: ${layouts.first().layoutInput.text}")
+                .that(node.boundsInRoot.height)
+                .isAtLeast(node.size.height - 1f)
+        }
     }
 }
 
-/** Every control has a name for TalkBack and is large enough to touch. */
+/** Every control has a name for TalkBack and is large enough to touch. One half scrolled away is not measured. */
 fun ComposeTestRule.assertControlsAreLargeAndNamed() {
     val least = with(density) { TOUCH.toPx() } - 1f
     nodes(hasClickAction()).forEach { node ->
         val name = node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } +
             node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
         assertWithMessage("name of a control").that(name.filter { it.isNotBlank() }).isNotEmpty()
+        val whole = node.boundsInRoot.width >= node.size.width - 1f && node.boundsInRoot.height >= node.size.height - 1f
+        if (!whole && node.isInScroller()) return@forEach
         assertWithMessage("touch width of $name").that(node.touchBoundsInRoot.width).isAtLeast(least)
         assertWithMessage("touch height of $name").that(node.touchBoundsInRoot.height).isAtLeast(least)
     }
 }
 
+private fun SemanticsNode.isInScroller(): Boolean = generateSequence(parent) { it.parent }.any {
+    SemanticsProperties.HorizontalScrollAxisRange in it.config ||
+        SemanticsProperties.VerticalScrollAxisRange in it.config
+}
+
 private fun TextLayoutResult.isCut(): Boolean = multiParagraph.didExceedMaxLines ||
     multiParagraph.height > size.height + 1f ||
     (0 until lineCount).any { line ->
-        isLineEllipsized(line) || getLineRight(line) - getLineLeft(line) > size.width + 1f
+        isLineEllipsized(line) ||
+            // A text free to be as wide as it likes, such as in a scrolled row, always fits.
+            (layoutInput.constraints.hasBoundedWidth && getLineRight(line) - getLineLeft(line) > size.width + 1f)
     }
 
 private fun ComposeTestRule.nodes(matcher: SemanticsMatcher, eachText: Boolean = false): List<SemanticsNode> =
