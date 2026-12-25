@@ -12,4 +12,6 @@
     <string name="shell_timer_pause">إيقاف المؤقت مؤقتًا</string>
     <string name="shell_timer_go_on">متابعة المؤقت</string>
     <string name="shell_timer_stop">إنهاء المؤقت</string>
+    <string name="shell_no_access">ليس لديك إذن بالوصول</string>
+    <string name="shell_coming_soon">قريبًا</string>
 </resources>

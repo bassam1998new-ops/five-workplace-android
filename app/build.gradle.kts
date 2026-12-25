@@ -34,11 +34,6 @@ android {
 dependencies {
     implementation(project(":core:design"))
     implementation(project(":core:shell"))
-    implementation(project(":feature:agents"))
-    implementation(project(":feature:chat"))
-    implementation(project(":feature:now"))
-    implementation(project(":feature:office"))
-    implementation(project(":feature:work"))
     implementation(libs.activity.compose)
     implementation(libs.core.splashscreen)
     implementation(libs.lifecycle.runtime.compose)

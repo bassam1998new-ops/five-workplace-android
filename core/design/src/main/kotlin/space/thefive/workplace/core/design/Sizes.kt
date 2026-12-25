@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 
 /** Distances between things. */
 object Spacing {
+    val none: Dp = 0.dp
     val hair: Dp = 3.dp
     val tiny: Dp = 4.dp
     val small: Dp = 8.dp
@@ -82,6 +83,7 @@ object Sizes {
     val dialog: Dp = 372.dp
 
     /** Room at the end of a page, so its last row can be scrolled clear of the main action. */
+    val topBar: Dp = 64.dp
     val pageEnd: Dp = 96.dp
 }
 

@@ -5,7 +5,8 @@ The rules of [the-five-workplace AGENTS.md](https://github.com/bassam1998new-ops
 ## What differs
 
 - **The design** is the owner's Android prototype, handed over by the design lead. It is not public: never commit it, pictures of it, or its logo, fonts and artwork. No screen is closed as "matching" before the owner says the Android design is final.
-- **No sample people or data in the app.** Names and texts for tests and the parts screen are made up in the test and debug folders only.
+- **No sample people or data in the app.** Names and texts for tests, previews and the parts screen are made up in the test and debug folders only. The release app is searched for them.
+- **A page takes plain values** in a `PageState` and gives back what the person did. It never loads or invents anything. The app opens a page only once it can load what the page shows; until then `ComingSoonPage` stands in its place.
 - **The checks** are Gradle and Python, not pnpm. See the table below.
 - **The commands** run on Java 17 with SDK platform 36. Full tests and phone runs happen on GitHub.
 
@@ -19,7 +20,7 @@ The rules of [the-five-workplace AGENTS.md](https://github.com/bassam1998new-ops
 | `core/testing/` | The looks and checks that tests of parts and pages share |
 | `feature/*/` | One module per tab: views and view models only. A feature never depends on another feature |
 | `build-logic/` | The build rules every module shares |
-| `tooling/` | The source check and its samples |
+| `tooling/` | The checks that are not Gradle |
 
 Resource names start with their module's name, for example `shell_tab_now`.
 
@@ -29,7 +30,7 @@ Resource names start with their module's name, for example `shell_tab_now`.
 | --- | --- | --- |
 | `source` | `python3 tooling/test_source_check.py && python3 tooling/source_check.py` | Unfinished code, skipped tests, hidden warnings, empty catches, comments that say nothing, a colour, size or text style typed outside `core/design` |
 | `ktlint` | `./gradlew ktlintCheck` | Format and Compose rules |
-| `build` | `./gradlew assembleDebug assembleRelease assembleDebugAndroidTest` | Compile errors and compiler warnings |
+| `build` | `./gradlew assembleDebug assembleRelease assembleDebugAndroidTest`, then `python3 tooling/release_check.py app/build/outputs/apk/release/*.apk` | Compile errors, compiler warnings, a sample in the release app |
 | `android-lint` | `./gradlew lintDebug` | Any Android Lint warning, a text missing in English or Arabic, left and right instead of start and end |
 | `unit-tests` | `./gradlew testDebugUnitTest verifyRoborazziDebug` | A failing test, or a part or page that no longer looks like its picture. After a wanted change: `recordRoborazziDebug`, then look at every new picture |
 | `ui-tests` | `./gradlew connectedDebugAndroidTest`, then `python3 tooling/cold_start.py` | A failing test on the phone, or a cold start of 2 seconds or more |

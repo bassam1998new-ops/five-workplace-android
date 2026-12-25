@@ -9,6 +9,7 @@ import androidx.activity.ComponentDialog
 import androidx.annotation.StringRes
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -32,16 +33,12 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import space.thefive.workplace.core.shell.ItemKind
+import space.thefive.workplace.core.shell.R as ShellR
 import space.thefive.workplace.core.shell.Tab
 import space.thefive.workplace.core.testing.Look
 import space.thefive.workplace.core.testing.PhoneRule
 import space.thefive.workplace.core.testing.assertControlsAreLargeAndNamed
 import space.thefive.workplace.core.testing.assertNoTextIsCut
-import space.thefive.workplace.feature.agents.R as AgentsR
-import space.thefive.workplace.feature.chat.R as ChatR
-import space.thefive.workplace.feature.now.R as NowR
-import space.thefive.workplace.feature.office.R as OfficeR
-import space.thefive.workplace.feature.work.R as WorkR
 
 /** The whole app as it is installed, in both languages and at the largest text size. */
 @RunWith(ParameterizedRobolectricTestRunner::class)
@@ -62,56 +59,30 @@ class WorkplaceTest(private val look: Look) {
     }
 
     @Test
-    fun `every tab has one main action, whose sheet closes with back`() = inApp {
-        val sheets = mapOf(
-            Tab.Now to (NowR.string.now_ask_dina to NowR.string.now_dina),
-            Tab.Office to (OfficeR.string.office_book_room to OfficeR.string.office_book_room),
-            Tab.Chat to (ChatR.string.chat_new_chat to ChatR.string.chat_new_chat),
-            Tab.Agents to (AgentsR.string.agents_give_task to AgentsR.string.agents_give_task)
-        )
-        sheets.forEach { (tab, words) ->
-            val (action, title) = words
+    fun `a tab whose data the app cannot load yet says so and offers nothing to press`() = inApp {
+        Tab.entries.forEach { tab ->
             tab(tab).performClick()
-            assertPageIsReadable()
-            press(action)
-            assertSheetThenBack(title)
-            tab(tab).assertIsSelected()
+            heading(tab.label).assertIsDisplayed()
+            assertComingSoon(controls = Tab.entries.map { context.getString(it.label) })
         }
     }
 
     @Test
-    fun `New in Work offers four things, each with its own sheet`() = inApp {
-        val things = mapOf(
-            WorkR.string.work_task to WorkR.string.work_new_task,
-            WorkR.string.work_project to WorkR.string.work_new_project,
-            WorkR.string.work_event to WorkR.string.work_new_event,
-            WorkR.string.work_timer to WorkR.string.work_start_timer
-        )
-        tab(Tab.Work).performClick()
-        things.forEach { (thing, title) ->
-            press(WorkR.string.work_new)
-            assertPageIsReadable()
-            press(thing)
-            assertSheetThenBack(title)
-        }
-    }
-
-    @Test
-    fun `a link of every kind opens its page, and back leads to the first page of its tab`() = inApp { app ->
+    fun `a link of every kind opens its place, and back leads to the first page of its tab`() = inApp { app ->
         val titles = mapOf(
-            ItemKind.Chat to ChatR.string.chat_chat,
-            ItemKind.Task to WorkR.string.work_task,
-            ItemKind.Project to WorkR.string.work_project,
-            ItemKind.Report to WorkR.string.work_report,
-            ItemKind.Person to OfficeR.string.office_person,
-            ItemKind.Room to OfficeR.string.office_room,
-            ItemKind.Agent to AgentsR.string.agents_agent
+            ItemKind.Chat to R.string.item_chat,
+            ItemKind.Task to R.string.item_task,
+            ItemKind.Project to R.string.item_project,
+            ItemKind.Report to R.string.item_report,
+            ItemKind.Person to R.string.item_person,
+            ItemKind.Room to R.string.item_room,
+            ItemKind.Agent to R.string.item_agent
         )
         assertThat(titles.keys).containsExactlyElementsIn(ItemKind.entries)
         titles.forEach { (kind, title) ->
             open(Link(kind.word, ID), app)
             heading(title).assertIsDisplayed()
-            assertPageIsReadable()
+            assertComingSoon(controls = listOf(context.getString(ShellR.string.shell_back)))
             back(app)
             tab(kind.tab).assertIsSelected()
         }
@@ -132,7 +103,7 @@ class WorkplaceTest(private val look: Look) {
     fun `starts from a link once, and not again from the recent apps`() {
         val link = Link(ItemKind.Task.word, ID).intent(context)
         ActivityScenario.launch<MainActivity>(link).use { app ->
-            heading(WorkR.string.work_task).assertIsDisplayed()
+            heading(R.string.item_task).assertIsDisplayed()
             back(app)
             app.recreate()
             tab(Tab.Work).assertIsSelected()
@@ -146,7 +117,7 @@ class WorkplaceTest(private val look: Look) {
     fun `the offline sign follows the connection of the phone`() {
         internet(works = true)
         inApp {
-            val sign = context.getString(space.thefive.workplace.core.shell.R.string.shell_offline)
+            val sign = context.getString(ShellR.string.shell_offline)
             compose.onNodeWithText(sign).assertDoesNotExist()
 
             internet(works = false)
@@ -185,25 +156,20 @@ class WorkplaceTest(private val look: Look) {
         compose.waitForIdle()
     }
 
-    /** A sheet is a window of its own, and the back of the phone goes to the window in front. */
-    private fun assertSheetThenBack(@StringRes title: Int) {
-        heading(title).assertIsDisplayed()
-        assertPageIsReadable()
-        compose.runOnIdle {
-            (ShadowDialog.getLatestDialog() as ComponentDialog).onBackPressedDispatcher.onBackPressed()
+    /** Nothing on the page can be pressed but [controls], so there is no way to a page without data. */
+    private fun assertComingSoon(controls: List<String>) {
+        compose.onNodeWithText(context.getString(ShellR.string.shell_coming_soon)).assertIsDisplayed()
+        val names = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().map { node ->
+            node.config.getOrNull(SemanticsProperties.ContentDescription)?.single()
+                ?: node.config[SemanticsProperties.Text].single().text
         }
-        compose.waitForIdle()
-        heading(title).assertDoesNotExist()
+        assertThat(names).containsExactlyElementsIn(controls)
+        assertPageIsReadable()
     }
 
     private fun assertPageIsReadable() {
         compose.assertNoTextIsCut()
         compose.assertControlsAreLargeAndNamed()
-    }
-
-    private fun press(@StringRes text: Int) {
-        val words = context.getString(text)
-        compose.onNode((hasText(words) or hasContentDescription(words)) and hasClickAction()).performClick()
     }
 
     private fun heading(@StringRes text: Int) = compose.onNode(hasText(context.getString(text)) and isHeading())

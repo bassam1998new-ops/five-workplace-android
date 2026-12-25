@@ -4,4 +4,11 @@
     <string name="link">Link</string>
     <string name="link_unknown">This link does not open</string>
     <string name="link_unknown_why">It may be old or incomplete.</string>
+    <string name="item_chat">Chat</string>
+    <string name="item_task">Task</string>
+    <string name="item_project">Project</string>
+    <string name="item_report">Report</string>
+    <string name="item_person">Person</string>
+    <string name="item_room">Room</string>
+    <string name="item_agent">Agent</string>
 </resources>

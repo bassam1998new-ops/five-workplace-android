@@ -1,194 +1,237 @@
 package space.thefive.workplace.core.shell
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import space.thefive.workplace.core.design.Corners
-import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.Sizes
+import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
-import space.thefive.workplace.core.design.WorkplaceIconButton
-import space.thefive.workplace.core.design.WorkplaceProblem
 import space.thefive.workplace.core.design.WorkplaceTheme
+import space.thefive.workplace.core.design.background
+import space.thefive.workplace.core.design.content
 
 internal val LocalOffline = compositionLocalOf { false }
 
-/** The one thing a tab is mostly opened for. */
+/**
+ * The one thing a page is mostly opened for.
+ *
+ * @param colour makes it a soft square with only its icon, instead of the black button with words.
+ */
 @Immutable
-data class MainAction(val text: String, @param:DrawableRes val icon: Int, val onClick: () -> Unit)
-
-/** Shown in place of the page until trying again works. */
-@Immutable
-data class PageProblem(
-    val title: String,
-    val onRetry: () -> Unit,
-    val text: String? = null,
-    val retrying: Boolean = false
+data class MainAction(
+    val text: String,
+    @param:DrawableRes val icon: Int,
+    val colour: SoftColour? = null,
+    val onClick: () -> Unit
 )
 
 /**
- * The first page of a tab. Its title and its main action shrink as the page scrolls.
+ * The first page of a tab.
  *
- * @param menu sits at the main action, for one that offers a choice.
- * @param content takes the padding that keeps it clear of the title and the main action.
+ * @param tools the buttons at the end of the bar.
+ * @param below stays under the bar while the page scrolls, such as tabs.
+ * @param selection takes the place of the bar while things on the page are selected.
+ * @param menu sits at the main action, for one that offers a choice. [dimmed] pushes the page back behind it.
+ * @param content takes the padding that keeps it clear of the bar and the main action.
  */
 @Composable
 fun TabPage(
-    tab: Tab,
-    action: MainAction,
+    title: String,
     modifier: Modifier = Modifier,
-    problem: PageProblem? = null,
+    action: MainAction? = null,
+    dimmed: Boolean = false,
+    tools: @Composable () -> Unit = {},
+    below: (@Composable () -> Unit)? = null,
+    selection: (@Composable () -> Unit)? = null,
     menu: @Composable () -> Unit = {},
-    content: @Composable (PaddingValues) -> Unit = {}
+    content: @Composable (PaddingValues) -> Unit
 ) {
+    val scroll = remember { PageScroll() }
     PageFrame(
-        title = stringResource(tab.label),
-        problem = problem,
+        scroll = scroll,
         modifier = modifier,
-        action = { shrunk ->
-            Box {
-                ActionButton(action, shrunk)
-                menu()
+        bar = {
+            Column {
+                if (selection == null) {
+                    Bar(
+                        title = {
+                            Text(
+                                text = title,
+                                modifier = Modifier.padding(start = Spacing.small).semantics { heading() },
+                                style = MaterialTheme.typography.headlineLargeEmphasized
+                            )
+                        },
+                        tools = tools,
+                        offline = below == null
+                    )
+                } else {
+                    selection()
+                }
+                if (below != null) {
+                    below()
+                    if (LocalOffline.current) OfflineLine()
+                }
             }
         },
+        action = action,
+        menu = menu,
+        dimmed = dimmed,
         content = content
     )
 }
 
-/** A page inside a tab, with a way back. */
+/**
+ * A page inside a tab, with a way back.
+ *
+ * @param title shows in the bar once the large [PageTitle] of the page has scrolled away.
+ * @param tone colours the bar like the top of the page below it.
+ * @param bottom stays at the lower edge, such as the main buttons of a task.
+ */
 @Composable
 fun InnerPage(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    problem: PageProblem? = null,
-    content: @Composable (PaddingValues) -> Unit = {}
-) {
-    PageFrame(title = title, problem = problem, modifier = modifier, onBack = onBack, content = content)
-}
-
-@Composable
-private fun PageFrame(
-    title: String,
-    problem: PageProblem?,
-    modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null,
-    action: @Composable (shrunk: Boolean) -> Unit = {},
+    tone: SoftColour? = null,
+    action: MainAction? = null,
+    tools: @Composable () -> Unit = {},
+    bottom: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
 ) {
-    val colours = WorkplaceTheme.colours
-    val scrolling = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val shrunk by remember(scrolling) { derivedStateOf { scrolling.state.collapsedFraction > HALF } }
-    Scaffold(
-        modifier = modifier.fillMaxSize().nestedScroll(scrolling.nestedScrollConnection),
-        topBar = {
-            MediumFlexibleTopAppBar(
-                title = { Text(title, Modifier.semantics { heading() }) },
-                navigationIcon = {
-                    if (onBack != null) {
-                        WorkplaceIconButton(
-                            icon = DesignR.drawable.design_ic_arrow_back,
-                            name = stringResource(R.string.shell_back),
-                            onClick = onBack
-                        )
-                    }
-                },
-                actions = { if (LocalOffline.current) OfflineSign(Modifier.padding(end = Spacing.medium)) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = colours.page,
-                    scrolledContainerColor = colours.bar
-                ),
-                scrollBehavior = scrolling
+    val scroll = remember { PageScroll() }
+    PageFrame(
+        scroll = scroll,
+        modifier = modifier,
+        tone = tone,
+        bar = {
+            Bar(
+                title = { BarTitle(title, shown = scroll.titleInBar, large = scroll.list != null) },
+                onBack = onBack,
+                tools = tools,
+                offline = true
             )
         },
-        floatingActionButton = { action(shrunk) },
-        containerColor = colours.page,
-        contentColor = colours.text
-    ) { padding ->
-        if (problem == null) {
-            content(padding)
-        } else {
-            WorkplaceProblem(
-                title = problem.title,
-                onRetry = problem.onRetry,
-                modifier = Modifier.fillMaxSize().padding(padding),
-                text = problem.text,
-                retrying = problem.retrying
-            )
-        }
-    }
-}
-
-@Composable
-private fun ActionButton(action: MainAction, shrunk: Boolean) {
-    ExtendedFloatingActionButton(
-        text = { Text(action.text, style = MaterialTheme.typography.titleMedium) },
-        icon = {
-            // Material keeps the text beside it from TalkBack, so the icon says it.
-            Icon(
-                painterResource(action.icon),
-                contentDescription = action.text,
-                modifier = Modifier.size(Sizes.icon)
-            )
-        },
-        onClick = action.onClick,
-        expanded = !shrunk,
-        shape = RoundedCornerShape(Corners.menu),
-        containerColor = WorkplaceTheme.colours.action,
-        contentColor = WorkplaceTheme.colours.onAction
+        action = action,
+        bottom = bottom,
+        content = content
     )
 }
 
 @Composable
-private fun OfflineSign(modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-        shape = RoundedCornerShape(Corners.small),
-        color = WorkplaceTheme.colours.cloud,
-        contentColor = WorkplaceTheme.colours.onSoft
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = Spacing.small, vertical = Spacing.tiny),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                painterResource(DesignR.drawable.design_ic_cloud_off),
-                contentDescription = null,
-                modifier = Modifier.size(Sizes.iconTiny)
-            )
-            Text(stringResource(R.string.shell_offline), style = MaterialTheme.typography.labelMedium)
+private fun PageFrame(
+    scroll: PageScroll,
+    modifier: Modifier = Modifier,
+    tone: SoftColour? = null,
+    action: MainAction? = null,
+    dimmed: Boolean = false,
+    bar: @Composable () -> Unit = {},
+    bottom: @Composable () -> Unit = {},
+    menu: @Composable () -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit
+) {
+    val colours = WorkplaceTheme.colours
+    val barColour by animateColorAsState(
+        targetValue = if (scroll.moved) colours.bar else tone?.background ?: colours.page,
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        label = "bar"
+    )
+    CompositionLocalProvider(LocalPageScroll provides scroll) {
+        Box(modifier.fillMaxSize()) {
+            Scaffold(
+                topBar = {
+                    Surface(
+                        color = barColour,
+                        contentColor = if (scroll.moved) colours.text else tone?.content ?: colours.text
+                    ) { bar() }
+                },
+                bottomBar = bottom,
+                floatingActionButton = {
+                    if (action != null) {
+                        Box {
+                            // Out of sight behind its choices, but still in its place, which they open from.
+                            Box(if (dimmed) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier) {
+                                ActionButton(action, shrunk = scroll.moved)
+                            }
+                            menu()
+                        }
+                    }
+                },
+                containerColor = colours.page,
+                contentColor = colours.text
+            ) { padding ->
+                content(if (action == null) padding else padding.withRoomForAction())
+            }
+            if (dimmed) Box(Modifier.fillMaxSize().background(colours.scrim))
         }
     }
 }
 
-private const val HALF = 0.5f
+/** The last row can be scrolled clear of the main action. */
+@Composable
+private fun PaddingValues.withRoomForAction(): PaddingValues {
+    val side = LocalLayoutDirection.current
+    return PaddingValues(
+        start = calculateStartPadding(side),
+        top = calculateTopPadding(),
+        end = calculateEndPadding(side),
+        bottom = calculateBottomPadding() + Sizes.pageEnd
+    )
+}
+
+@Composable
+private fun ActionButton(action: MainAction, shrunk: Boolean) {
+    val icon = @Composable {
+        // Material keeps the text beside it from TalkBack, so the icon says it.
+        Icon(painterResource(action.icon), contentDescription = action.text, modifier = Modifier.size(Sizes.icon))
+    }
+    if (action.colour != null) {
+        FloatingActionButton(
+            onClick = action.onClick,
+            modifier = Modifier.size(Sizes.buttonLarge),
+            shape = RoundedCornerShape(Corners.menu),
+            containerColor = action.colour.background,
+            contentColor = action.colour.content
+        ) { icon() }
+    } else {
+        ExtendedFloatingActionButton(
+            text = { Text(action.text, style = MaterialTheme.typography.titleMedium) },
+            icon = icon,
+            onClick = action.onClick,
+            expanded = !shrunk,
+            shape = RoundedCornerShape(Corners.menu),
+            containerColor = WorkplaceTheme.colours.action,
+            contentColor = WorkplaceTheme.colours.onAction
+        )
+    }
+}

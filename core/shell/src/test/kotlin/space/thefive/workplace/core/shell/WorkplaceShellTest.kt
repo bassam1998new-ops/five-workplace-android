@@ -1,11 +1,7 @@
 package space.thefive.workplace.core.shell
 
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,15 +16,18 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
 import androidx.navigation3.runtime.NavKey
 import com.google.common.truth.Truth.assertThat
@@ -48,13 +47,14 @@ class WorkplaceShellTest {
     private var offline by mutableStateOf(false)
     private var call by mutableStateOf<RunningCall?>(null)
     private var timer by mutableStateOf<RunningTimer?>(null)
+    private var waiting by mutableStateOf(emptyMap<Tab, Int>())
     private val did = mutableListOf<String>()
 
     @Test
     fun `a tab keeps its page and its place while another tab is open`() {
         show()
         press("Chat")
-        compose.onNodeWithText("Chat line 60").performScrollTo()
+        compose.onNodeWithTag("list").performScrollToNode(hasText("Chat line 60"))
         press("Office")
         press("Chat")
         compose.onNodeWithText("Chat line 60").assertIsDisplayed()
@@ -190,20 +190,58 @@ class WorkplaceShellTest {
     }
 
     @Test
-    fun `a problem takes the place of the page and can be tried again`() {
+    fun `the bar shows the title of a page once its large title has scrolled away`() {
+        show()
+        go { open(TASK) }
+        compose.onNode(hasText("Page of Task") and isHeading()).assertIsDisplayed()
+        compose.onNode(hasText("Task") and isHeading()).assertDoesNotExist()
+        assertThat(navigator.page).isEqualTo(TASK)
+    }
+
+    @Test
+    fun `pulling the list down asks for the page again`() {
         compose.setContent {
             WorkplaceTheme(calmMotion = true) {
-                InnerPage(
-                    title = "Task",
-                    onBack = {},
-                    problem = PageProblem("The task could not be loaded", onRetry = { did += "retry" })
-                ) { Text("The task") }
+                TabPage("Chat") { padding ->
+                    PageList(padding, Modifier.testTag("list"), refresh = PageRefresh(false) { did += "refresh" }) {
+                        items(LINES) { Text("Line $it") }
+                    }
+                }
             }
         }
+        compose.onNodeWithTag("list").performTouchInput { swipeDown(startY = height / 3f) }
 
-        compose.onNodeWithText("The task").assertDoesNotExist()
+        assertThat(did).containsExactly("refresh")
+    }
+
+    @Test
+    fun `a tab shows how many things wait in it`() {
+        waiting = mapOf(Tab.Chat to 3)
+        show()
+
+        compose.onNodeWithText("3", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `a page shows its content only when it is there and allowed`() {
+        var state by mutableStateOf<PageState<String>>(PageState.Loading)
+        compose.setContent {
+            WorkplaceTheme(calmMotion = true) {
+                InnerPage("Task", onBack = {}) { padding -> PageContent(state, padding) { Text(it) } }
+            }
+        }
+        compose.onNodeWithContentDescription("Loading").assertIsDisplayed()
+        compose.onNode(hasText("Task") and isHeading()).assertIsDisplayed()
+
+        state = PageState.NotAllowed
+        compose.onNodeWithText("You don't have access").assertIsDisplayed()
+
+        state = PageState.Problem("The task could not be loaded", onRetry = { did += "retry" })
         compose.onNodeWithText("Try again").performClick()
         assertThat(did).containsExactly("retry")
+
+        state = PageState.Ready("The task")
+        compose.onNodeWithText("The task").assertIsDisplayed()
     }
 
     private fun show() = compose.setContent { Shell() }
@@ -212,7 +250,7 @@ class WorkplaceShellTest {
     private fun Shell() {
         navigator = rememberNavigator()
         WorkplaceTheme(calmMotion = true) {
-            WorkplaceShell(navigator, offline, call = call, timer = timer) { TestPage(it) }
+            WorkplaceShell(navigator, offline, call = call, timer = timer, waiting = waiting) { TestPage(it) }
         }
     }
 
@@ -220,15 +258,20 @@ class WorkplaceShellTest {
     private fun TestPage(page: NavKey) {
         when (page) {
             is HomePage -> TabPage(
-                tab = page.tab,
-                action = MainAction("Do it", DesignR.drawable.design_ic_add, { did += "action" })
+                title = "Page ${page.tab}",
+                action = MainAction("Do it", DesignR.drawable.design_ic_add) { did += "action" }
             ) { padding ->
-                Column(
-                    Modifier.testTag("list").fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)
-                ) { repeat(LINES) { Text("${page.tab} line $it") } }
+                PageList(padding, Modifier.testTag("list")) {
+                    items(LINES) { Text("${page.tab} line $it", Modifier.heightIn(min = 48.dp)) }
+                }
             }
 
-            is ItemPage -> InnerPage(page.kind.name, onBack = navigator::back) { Text("Page of ${page.kind}") }
+            is ItemPage -> InnerPage(page.kind.name, onBack = navigator::back) { padding ->
+                PageList(padding, Modifier.testTag("list")) {
+                    item { PageTitle("Page of ${page.kind}") }
+                    items(LINES) { Text("Line $it", Modifier.heightIn(min = 48.dp)) }
+                }
+            }
         }
     }
 

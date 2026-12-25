@@ -13,6 +13,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -42,7 +43,7 @@ class AppOpensTest {
         language = "en",
         layoutDirection = View.LAYOUT_DIRECTION_LTR,
         tabs = listOf("Now", "Office", "Chat", "Work", "Agents"),
-        lastAction = "Give a task"
+        comingSoon = "Coming soon"
     )
 
     @Test
@@ -50,10 +51,10 @@ class AppOpensTest {
         language = "ar",
         layoutDirection = View.LAYOUT_DIRECTION_RTL,
         tabs = listOf("الآن", "المكتب", "الدردشة", "العمل", "الوكلاء"),
-        lastAction = "إسناد مهمة"
+        comingSoon = "قريبًا"
     )
 
-    private fun walkThrough(language: String, layoutDirection: Int, tabs: List<String>, lastAction: String) {
+    private fun walkThrough(language: String, layoutDirection: Int, tabs: List<String>, comingSoon: String) {
         locales.applicationLocales = LocaleList.forLanguageTags(language)
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
@@ -63,13 +64,8 @@ class AppOpensTest {
                 tab(name).performClick()
                 tab(name).assertIsSelected()
                 heading(name).assertIsDisplayed()
+                compose.onNodeWithText(comingSoon).assertIsDisplayed()
             }
-
-            compose.onNode(hasContentDescription(lastAction)).performClick()
-            heading(lastAction).assertIsDisplayed()
-            pressBack()
-            heading(lastAction).assertDoesNotExist()
-            tab(tabs.last()).assertIsSelected()
 
             pressBack()
             tab(tabs.first()).assertIsSelected()

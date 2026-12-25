@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,11 +34,13 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
 import space.thefive.workplace.core.design.Spacing
+import space.thefive.workplace.core.design.WorkplaceBadge
 import space.thefive.workplace.core.design.WorkplaceTheme
 
 /**
  * The frame around every page: the tabs, the line of a running call or timer, and moving between pages.
  *
+ * @param waiting how many things wait for the person in a tab, shown on it.
  * @param page draws a page. It is asked again whenever one opens.
  */
 @Composable
@@ -47,6 +50,7 @@ fun WorkplaceShell(
     modifier: Modifier = Modifier,
     call: RunningCall? = null,
     timer: RunningTimer? = null,
+    waiting: Map<Tab, Int> = emptyMap(),
     page: @Composable (NavKey) -> Unit
 ) {
     Scaffold(
@@ -63,7 +67,7 @@ fun WorkplaceShell(
                         timer = timer,
                         modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.small)
                     )
-                    Tabs(open = navigator.tab, onOpen = navigator::openTab)
+                    Tabs(open = navigator.tab, waiting = waiting, onOpen = navigator::openTab)
                 }
             }
         },
@@ -77,17 +81,24 @@ fun WorkplaceShell(
 }
 
 @Composable
-private fun Tabs(open: Tab, onOpen: (Tab) -> Unit, modifier: Modifier = Modifier) {
+private fun Tabs(open: Tab, waiting: Map<Tab, Int>, onOpen: (Tab) -> Unit, modifier: Modifier = Modifier) {
     ShortNavigationBar(modifier = modifier, containerColor = WorkplaceTheme.colours.bar) {
         Tab.entries.forEach { tab ->
             val selected = tab == open
             ShortNavigationBarItem(
                 selected = selected,
                 onClick = { onOpen(tab) },
-                icon = { Icon(painterResource(if (selected) tab.openIcon else tab.icon), contentDescription = null) },
+                icon = { TabIcon(tab, selected, waiting[tab] ?: 0) },
                 label = { Text(stringResource(tab.label)) }
             )
         }
+    }
+}
+
+@Composable
+private fun TabIcon(tab: Tab, selected: Boolean, waiting: Int) {
+    BadgedBox(badge = { if (waiting > 0) WorkplaceBadge(waiting) }) {
+        Icon(painterResource(if (selected) tab.openIcon else tab.icon), contentDescription = null)
     }
 }
 

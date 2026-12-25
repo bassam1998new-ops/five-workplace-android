@@ -4,4 +4,11 @@
     <string name="link">رابط</string>
     <string name="link_unknown">هذا الرابط لا يفتح</string>
     <string name="link_unknown_why">قد يكون قديمًا أو غير مكتمل.</string>
+    <string name="item_chat">الدردشة</string>
+    <string name="item_task">المهمة</string>
+    <string name="item_project">المشروع</string>
+    <string name="item_report">التقرير</string>
+    <string name="item_person">الشخص</string>
+    <string name="item_room">الغرفة</string>
+    <string name="item_agent">الوكيل</string>
 </resources>
