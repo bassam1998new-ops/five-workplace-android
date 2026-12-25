@@ -65,7 +65,8 @@ class NowPicturesTest(private val state: String, private val look: Look) {
 
         @Composable
         private fun Now(state: PageState<NowValues>, offline: Boolean = false) {
-            WorkplaceShell(rememberNavigator(), offline, waiting = mapOf(Tab.Now to 4)) {
+            val waiting = (state as? PageState.Ready)?.value?.waiting ?: 0
+            WorkplaceShell(rememberNavigator(), offline, waiting = mapOf(Tab.Now to waiting)) {
                 NowPage(state, onAction = {})
             }
         }

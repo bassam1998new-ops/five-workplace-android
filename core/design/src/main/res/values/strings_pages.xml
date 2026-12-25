@@ -11,4 +11,12 @@
     <string name="design_loading">Loading</string>
     <string name="design_time_span">%1$s to %2$s</string>
     <string name="design_time_span_in">%1$s to %2$s, %3$s</string>
+    <string name="design_all_day">All day</string>
+    <string name="design_going">Going</string>
+    <string name="design_maybe">Maybe</string>
+    <string name="design_declined">Declined</string>
+    <string name="design_decline">Decline</string>
+    <string name="design_accept">Accept</string>
+    <string name="design_timer_start">Start the timer for %1$s</string>
+    <string name="design_timer_pause">Pause the timer for %1$s</string>
 </resources>

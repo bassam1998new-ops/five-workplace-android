@@ -15,4 +15,10 @@
     <string name="shell_no_access">You don\'t have access</string>
     <string name="shell_coming_soon">Coming soon</string>
     <string name="shell_your_account">Your account</string>
+    <string name="shell_gone">This is no longer here</string>
+    <string name="shell_end_selection">End the selection</string>
+    <plurals name="shell_selected">
+        <item quantity="one">%1$s selected</item>
+        <item quantity="other">%1$s selected</item>
+    </plurals>
 </resources>

@@ -24,13 +24,6 @@
     <string name="now_nothing_else">لا شيء آخر اليوم</string>
     <string name="now_next_today">التالي اليوم</string>
     <string name="now_done">تم: %1$s</string>
-    <string name="now_start_timer">بدء المؤقت لمهمة %1$s</string>
-    <string name="now_pause_timer">إيقاف المؤقت لمهمة %1$s مؤقتًا</string>
-    <string name="now_all_day">طوال اليوم</string>
-    <string name="now_going">سأحضر</string>
-    <string name="now_declined">معتذر</string>
-    <string name="now_decline">اعتذار</string>
-    <string name="now_accept">قبول</string>
     <string name="now_welcome">مرحبًا، %1$s</string>
     <string name="now_first_day_at">يومك الأول في %1$s</string>
     <string name="now_you_are_set">أنت جاهز</string>

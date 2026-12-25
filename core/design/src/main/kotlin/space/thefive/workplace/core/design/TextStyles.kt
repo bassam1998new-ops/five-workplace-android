@@ -42,6 +42,9 @@ private fun labelLarge(emphasized: Boolean) = style(15.5.sp, 20.sp, FontWeight.S
 private fun labelMedium(emphasized: Boolean) = style(12.5.sp, 16.sp, FontWeight.SemiBold, emphasized = emphasized)
 private fun labelSmall(emphasized: Boolean) = style(12.sp, 16.sp, FontWeight.SemiBold, emphasized = emphasized)
 
+/** The largest text there is, for [WorkplaceBigNumber]. */
+internal val BigNumberStyle = style(72.sp, 72.sp, FontWeight.Bold, (-3).sp, emphasized = true)
+
 internal val WorkplaceTypography = Typography(
     displayLarge = displayLarge(emphasized = false),
     displayMedium = displayMedium(emphasized = false),

@@ -11,4 +11,12 @@
     <string name="design_loading">جارٍ التحميل</string>
     <string name="design_time_span">%1$s إلى %2$s</string>
     <string name="design_time_span_in">%1$s إلى %2$s، %3$s</string>
+    <string name="design_all_day">طوال اليوم</string>
+    <string name="design_going">سأحضر</string>
+    <string name="design_maybe">ربما</string>
+    <string name="design_declined">معتذر</string>
+    <string name="design_decline">اعتذار</string>
+    <string name="design_accept">قبول</string>
+    <string name="design_timer_start">بدء المؤقت لمهمة %1$s</string>
+    <string name="design_timer_pause">إيقاف المؤقت لمهمة %1$s مؤقتًا</string>
 </resources>

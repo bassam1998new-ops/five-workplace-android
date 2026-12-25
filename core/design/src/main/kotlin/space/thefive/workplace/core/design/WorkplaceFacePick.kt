@@ -23,20 +23,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 
-/** A face with its name under it. [selected] is null when pressing opens the person instead of picking them. */
+/**
+ * A face with its name under it. [selected] is null when pressing opens the person instead of
+ * picking them, and [onClick] when there is nothing to open.
+ */
 @Composable
 fun WorkplaceFacePick(
     face: Face,
     name: String,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     selected: Boolean? = null,
     presence: Presence? = null
 ) {
-    val press = if (selected == null) {
-        Modifier.clickable(role = Role.Button, onClick = onClick)
-    } else {
-        Modifier.toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() })
+    val press = when {
+        onClick == null -> Modifier
+        selected == null -> Modifier.clickable(role = Role.Button, onClick = onClick)
+        else -> Modifier.toggleable(value = selected, role = Role.Checkbox, onValueChange = { onClick() })
     }
     Column(
         modifier = modifier

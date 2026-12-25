@@ -33,15 +33,19 @@ sealed interface PageState<out T> {
     /** The person may not see it. */
     data object NotAllowed : PageState<Nothing>
 
+    /** It was deleted, or never was there. */
+    data object Gone : PageState<Nothing>
+
     data class Ready<T>(val value: T, val refreshing: Boolean = false) : PageState<T>
 }
 
-/** What is there, or in its place why it is not. */
+/** What is there, or in its place why it is not. [gone] says it when it was deleted. */
 @Composable
 fun <T> PageContent(
     state: PageState<T>,
     padding: PaddingValues,
     modifier: Modifier = Modifier,
+    gone: String = stringResource(R.string.shell_gone),
     notAllowed: @Composable (Modifier) -> Unit = { NoAccess(it) },
     content: @Composable (T) -> Unit
 ) {
@@ -50,6 +54,12 @@ fun <T> PageContent(
         PageState.Loading -> WorkplaceSkeleton(rows = LOADING_ROWS, modifier = whole)
 
         PageState.NotAllowed -> notAllowed(whole)
+
+        PageState.Gone -> WorkplaceEmpty(
+            title = gone,
+            modifier = whole,
+            picture = { PagePicture(DesignR.drawable.design_ic_search) }
+        )
 
         is PageState.Problem -> WorkplaceProblem(
             title = state.title,

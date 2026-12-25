@@ -99,6 +99,8 @@ object Corners {
     val menu: Dp = 20.dp
     val bubble: Dp = 22.dp
     val card: Dp = 36.dp
+    val project: Dp = 28.dp
+    val hero: Dp = 40.dp
     val sheet: Dp = 32.dp
 }
 

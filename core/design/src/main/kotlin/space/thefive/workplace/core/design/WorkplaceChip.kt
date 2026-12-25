@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /** What stands before the words of a chip. */
 @Immutable
@@ -36,12 +37,13 @@ data class ChipMark(@param:DrawableRes val icon: Int? = null, val face: Face? = 
 /**
  * A small button in a row of them. With [selected] set it is one choice of the row, otherwise it does something.
  *
+ * @param onClick is null when the chip only tells something.
  * @param colour fills the chip, to tie it to something of that colour.
  */
 @Composable
 fun WorkplaceChip(
     text: String,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     selected: Boolean? = null,
     mark: ChipMark? = null,
@@ -59,10 +61,10 @@ fun WorkplaceChip(
         colour != null -> colour.content
         else -> colours.text
     }
-    val press = if (selected == null) {
-        Modifier.clickable(role = Role.Button, onClick = onClick)
-    } else {
-        Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+    val press = when {
+        onClick == null -> Modifier.semantics(mergeDescendants = true) {}
+        selected == null -> Modifier.clickable(role = Role.Button, onClick = onClick)
+        else -> Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     }
     val shape = RoundedCornerShape(if (mark?.face != null) Corners.medium else Corners.small)
     Row(

@@ -29,6 +29,7 @@ import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
+import space.thefive.workplace.core.design.WorkplaceEvent
 import space.thefive.workplace.core.design.WorkplaceSectionTitle
 import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.numberText
@@ -89,7 +90,7 @@ private fun LazyListScope.today(now: NowValues, onAction: (NowAction) -> Unit) {
     if (now.decisions.isEmpty()) {
         item(key = "clear") { AllClear(now.events.firstOrNull { !it.past && it.start != null }) }
     } else {
-        item(key = "count") { NeedYou(now.decisions.size) }
+        item(key = "count") { NeedYou(now.waiting) }
         item(key = "deck") { Decisions(now.decisions, onAction, Modifier.padding(horizontal = Spacing.large)) }
     }
     if (now.tasks.isNotEmpty() || now.events.isNotEmpty()) {
@@ -153,13 +154,14 @@ private val CountShapes = listOf(
 )
 
 @Composable
-private fun AllClear(next: NowEvent?, modifier: Modifier = Modifier) {
+private fun AllClear(next: WorkplaceEvent?, modifier: Modifier = Modifier) {
+    val start = next?.start
     Greeting(
         title = stringResource(R.string.now_all_clear),
-        text = if (next?.start == null) {
+        text = if (next == null || start == null) {
             stringResource(R.string.now_nothing_else)
         } else {
-            stringResource(R.string.now_next_is, next.title, timeText(next.start))
+            stringResource(R.string.now_next_is, next.title, timeText(start))
         },
         icon = DesignR.drawable.design_ic_check,
         colour = SoftColour.Mint,

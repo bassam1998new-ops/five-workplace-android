@@ -2,10 +2,9 @@ package space.thefive.workplace.feature.now
 
 import androidx.compose.runtime.Immutable
 import java.time.DayOfWeek
-import java.time.LocalTime
 import space.thefive.workplace.core.design.Face
 import space.thefive.workplace.core.design.Presence
-import space.thefive.workplace.core.design.SoftColour
+import space.thefive.workplace.core.design.WorkplaceEvent
 
 /**
  * What Now shows.
@@ -22,9 +21,12 @@ data class NowValues(
     val live: LiveMeeting? = null,
     val decisions: List<Decision> = emptyList(),
     val tasks: List<NowTask> = emptyList(),
-    val events: List<NowEvent> = emptyList(),
+    val events: List<WorkplaceEvent> = emptyList(),
     val firstDay: FirstDay? = null
-)
+) {
+    /** What the page counts in its heading and the tab of Now shows in its badge. */
+    val waiting: Int get() = if (firstDay == null) decisions.size else 0
+}
 
 @Immutable
 data class LiveMeeting(val id: String, val title: String, val people: List<Face>, val minutes: Int)
@@ -71,25 +73,6 @@ data class DayHours(val day: DayOfWeek, val minutes: Int)
 
 @Immutable
 data class NowTask(val id: String, val title: String, val project: String?, val timerRuns: Boolean = false)
-
-/**
- * @param start is null for something that lasts all day; [end] too.
- * @param answer is null when nobody invited the person.
- */
-@Immutable
-data class NowEvent(
-    val id: String,
-    val title: String,
-    val colour: SoftColour,
-    val start: LocalTime? = null,
-    val end: LocalTime? = null,
-    val place: String? = null,
-    val people: List<Face> = emptyList(),
-    val answer: InviteAnswer? = null,
-    val past: Boolean = false
-)
-
-enum class InviteAnswer { Open, Going, Declined }
 
 @Immutable
 data class FirstDay(val name: String, val company: String, val done: Set<FirstStep> = emptySet())

@@ -9,17 +9,17 @@ import java.time.LocalTime
 import space.thefive.workplace.core.design.Face
 import space.thefive.workplace.core.design.FaceLook
 import space.thefive.workplace.core.design.FaceShape
+import space.thefive.workplace.core.design.InviteAnswer
 import space.thefive.workplace.core.design.Presence
 import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.SoftColour
+import space.thefive.workplace.core.design.WorkplaceEvent
 import space.thefive.workplace.feature.now.DayHours
 import space.thefive.workplace.feature.now.Decision
 import space.thefive.workplace.feature.now.FirstDay
 import space.thefive.workplace.feature.now.FirstStep
 import space.thefive.workplace.feature.now.HoursValues
-import space.thefive.workplace.feature.now.InviteAnswer
 import space.thefive.workplace.feature.now.LiveMeeting
-import space.thefive.workplace.feature.now.NowEvent
 import space.thefive.workplace.feature.now.NowTask
 import space.thefive.workplace.feature.now.NowValues
 import space.thefive.workplace.feature.now.ProjectHours
@@ -34,7 +34,7 @@ internal fun nowSample(): NowValues = NowValues(
     decisions = listOf(readySample(), questionSample(), lateSample(), hoursSample()),
     tasks = listOf(taskSample()),
     events = listOf(
-        NowEvent(
+        WorkplaceEvent(
             id = "layout",
             title = stringResource(R.string.now_sample_event_two),
             colour = SoftColour.Lilac,
@@ -43,7 +43,7 @@ internal fun nowSample(): NowValues = NowValues(
             place = stringResource(R.string.now_sample_room),
             answer = InviteAnswer.Open
         ),
-        NowEvent(
+        WorkplaceEvent(
             id = "supplier",
             title = stringResource(R.string.now_sample_event_three),
             colour = SoftColour.Mint,
@@ -59,7 +59,7 @@ internal fun nowSample(): NowValues = NowValues(
 @Composable
 internal fun busyNowSample(): NowValues {
     val usual = nowSample()
-    val round = NowEvent(
+    val round = WorkplaceEvent(
         id = "round",
         title = stringResource(R.string.now_sample_event_one),
         colour = SoftColour.Sky,
@@ -79,7 +79,7 @@ internal fun busyNowSample(): NowValues {
             )
         ),
         events = listOf(
-            NowEvent("holiday", stringResource(R.string.now_sample_event_all), SoftColour.Butter),
+            WorkplaceEvent("holiday", stringResource(R.string.now_sample_event_all), SoftColour.Butter),
             round,
             usual.events[0].copy(id = "going", answer = InviteAnswer.Going),
             usual.events[1].copy(id = "declined", answer = InviteAnswer.Declined)

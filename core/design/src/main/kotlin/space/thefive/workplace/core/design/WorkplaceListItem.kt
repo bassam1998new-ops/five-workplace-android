@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** Where a row sits. A [Plain] row lies on the page; the others are cards of one group. */
@@ -49,6 +51,7 @@ data class LongPress(val label: String, val action: () -> Unit)
  * @param secondLine a preview, shortened to one line until the phone's text is large.
  * @param selected null when the row cannot be selected.
  * @param done the title is struck through.
+ * @param start less when [leading] brings its own room, such as a check.
  * @param secondContent takes the place of [secondLine] when it is more than words.
  */
 @Composable
@@ -66,10 +69,11 @@ fun WorkplaceListItem(
     place: RowPlace = RowPlace.Plain,
     done: Boolean = false,
     secondContent: (@Composable () -> Unit)? = null,
+    start: Dp = if (place == RowPlace.Plain) Spacing.page else Spacing.large,
     interactionSource: MutableInteractionSource? = null
 ) {
     val colours = WorkplaceTheme.colours
-    val container = if (place == RowPlace.Plain) colours.page else colours.bar
+    val container = if (place == RowPlace.Plain) LocalBehindFace.current.takeOrElse { colours.page } else colours.bar
     val rowColours = ListItemDefaults.segmentedColors(
         containerColor = container,
         contentColor = colours.text,
@@ -92,8 +96,10 @@ fun WorkplaceListItem(
         draggedShape = pressed
     )
     val padding = PaddingValues(
-        horizontal = if (place == RowPlace.Plain) Spacing.page else Spacing.large,
-        vertical = Spacing.small
+        start = start,
+        end = if (place == RowPlace.Plain) Spacing.page else Spacing.large,
+        top = Spacing.small,
+        bottom = Spacing.small
     )
     val unreadWords = stringResource(R.string.design_row_unread)
     val rowModifier = modifier

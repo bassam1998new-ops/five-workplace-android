@@ -15,4 +15,14 @@
     <string name="shell_no_access">ليس لديك إذن بالوصول</string>
     <string name="shell_coming_soon">قريبًا</string>
     <string name="shell_your_account">حسابك</string>
+    <string name="shell_gone">لم يعد هذا موجودًا</string>
+    <string name="shell_end_selection">إنهاء التحديد</string>
+    <plurals name="shell_selected">
+        <item quantity="zero">المحدد: %1$s</item>
+        <item quantity="one">المحدد: %1$s</item>
+        <item quantity="two">المحدد: %1$s</item>
+        <item quantity="few">المحدد: %1$s</item>
+        <item quantity="many">المحدد: %1$s</item>
+        <item quantity="other">المحدد: %1$s</item>
+    </plurals>
 </resources>

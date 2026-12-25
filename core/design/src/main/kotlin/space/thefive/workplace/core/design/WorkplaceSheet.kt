@@ -1,7 +1,9 @@
 package space.thefive.workplace.core.design
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,11 +18,13 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -47,6 +51,8 @@ fun WorkplaceSheet(
     height: WorkplaceSheetHeight = WorkplaceSheetHeight.Content,
     title: String? = null,
     subtitle: String? = null,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     var shown by remember { mutableStateOf(open) }
@@ -96,31 +102,44 @@ fun WorkplaceSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = Spacing.large)
         ) {
-            if (title != null || subtitle != null) SheetHeader(title, subtitle)
-            content()
+            if (title != null || subtitle != null) SheetHeader(title, subtitle, leading, trailing)
+            CompositionLocalProvider(LocalBehindFace provides colours.sheet) { content() }
         }
     }
 }
 
 @Composable
-private fun SheetHeader(title: String?, subtitle: String?) {
-    Column(
-        Modifier.padding(start = Spacing.page, end = Spacing.page, top = Spacing.tiny, bottom = Spacing.medium)
+private fun SheetHeader(
+    title: String?,
+    subtitle: String?,
+    leading: (@Composable () -> Unit)?,
+    trailing: (@Composable () -> Unit)?
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = Spacing.page, end = Spacing.page, top = Spacing.tiny, bottom = Spacing.medium),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        if (title != null) {
-            Text(
-                text = title,
-                modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMediumEmphasized
-            )
+        leading?.invoke()
+        Column(Modifier.weight(1f)) {
+            if (title != null) {
+                Text(
+                    text = title,
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMediumEmphasized
+                )
+            }
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    color = WorkplaceTheme.colours.textQuiet,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
         }
-        if (subtitle != null) {
-            Text(
-                text = subtitle,
-                color = WorkplaceTheme.colours.textQuiet,
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
+        trailing?.invoke()
     }
 }
 

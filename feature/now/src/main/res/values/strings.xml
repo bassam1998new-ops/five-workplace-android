@@ -24,13 +24,6 @@
     <string name="now_nothing_else">Nothing else today</string>
     <string name="now_next_today">Next today</string>
     <string name="now_done">Done: %1$s</string>
-    <string name="now_start_timer">Start the timer for %1$s</string>
-    <string name="now_pause_timer">Pause the timer for %1$s</string>
-    <string name="now_all_day">All day</string>
-    <string name="now_going">Going</string>
-    <string name="now_declined">Declined</string>
-    <string name="now_decline">Decline</string>
-    <string name="now_accept">Accept</string>
     <string name="now_welcome">Welcome, %1$s</string>
     <string name="now_first_day_at">Your first day at %1$s</string>
     <string name="now_you_are_set">You are set</string>
