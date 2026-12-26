@@ -37,11 +37,14 @@ Settled by the frozen design, so do not ask again: Reports, making a meeting, bo
 
 Resource names start with their module's name, for example `shell_tab_now`.
 
+**Skills.** The step lists for daily work are in the plan's repo: [start a story](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/start-story/SKILL.md), [compare a screen with its design](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/compare-screen/SKILL.md), [land a pull request](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/.claude/skills/land-pull-request/SKILL.md).
+
 ## Checks
 
 | Check | Command | What fails it |
 | --- | --- | --- |
 | `source` | `python3 tooling/test_source_check.py && python3 tooling/source_check.py` | Unfinished code, skipped tests, hidden warnings, empty catches, comments that say nothing, a colour, size or text style typed outside `core/design` |
+| `source` | `python3 tooling/test_shared_colours_check.py && python3 tooling/shared_colours_check.py` | One of the seven soft brand colours differs from [the one all apps share](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md#one-set-of-brand-colours) |
 | `ktlint` | `./gradlew ktlintCheck` | Format and Compose rules |
 | `build` | `./gradlew assembleDebug assembleRelease assembleDebugAndroidTest`, then `python3 tooling/release_check.py app/build/outputs/apk/release/*.apk` | Compile errors, compiler warnings, a sample in the release app |
 | `android-lint` | `./gradlew lintDebug` | Any Android Lint warning, a text missing in English or Arabic, left and right instead of start and end |
