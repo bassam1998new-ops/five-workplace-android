@@ -22,4 +22,6 @@ python3 tooling/source_check.py
 
 Picture tests: `./gradlew verifyRoborazziDebug` compares, `./gradlew recordRoborazziDebug` records again after a wanted change.
 
+The plan, the issues and the design are in [the-five-workplace](https://github.com/bassam1998new-ops/the-five-workplace); only the app's code is here. The design: [online](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ), [every screen](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/prototype/android/SCREENS.md).
+
 Rules for builders: [AGENTS.md](AGENTS.md). Versions and why each one is here: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
