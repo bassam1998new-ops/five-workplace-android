@@ -4,7 +4,10 @@ The rules of [the-five-workplace AGENTS.md](https://github.com/bassam1998new-ops
 
 ## What differs
 
-- **The design** is the owner's Android prototype, handed over by the design lead. It is not public: never commit it, pictures of it, or its logo, fonts and artwork. No screen is closed as "matching" before the owner says the Android design is final.
+- **The design** is the owner's Android prototype, **frozen** on 26 Dec 2026: [prototype/android](https://github.com/bassam1998new-ops/the-five-workplace/tree/main/prototype/android) in the plan repo, with [every screen and state and its picture](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/prototype/android/SCREENS.md).
+- **Hard rule:** build and wire it exactly the same: layout, parts, words, every state, movement, and every action with its real work behind it. No redesign. Only the owner changes the design; ask on the issue when something is missing. The state list beside the phone and the sample people never reach the app. [The full rule](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/AGENTS.md#hard-rule-build-the-prototype-as-it-is).
+- **Which screens:** your issue lists them under "Frozen design" ([all stories](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/ISSUE-SCREENS.md#frozen-screens-per-story)). Put your screen beside its picture in every state before the pull request. No match, no merge.
+- The office picture there is drawn by code. In the app the same rooms, sizes and places use the real office models.
 - **No sample people or data in the app.** Names and texts for tests, previews and the parts screen are made up in the test and debug folders only. The release app is searched for them.
 - **A page takes plain values** in a `PageState` and gives back what the person did. It never loads or invents anything. The app opens a page only once it can load what the page shows; until then `ComingSoonPage` stands in its place.
 - **The checks** are Gradle and Python, not pnpm. See the table below.
