@@ -2,6 +2,16 @@
 
 The rules of [the-five-workplace AGENTS.md](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/AGENTS.md) hold here too, with its [phone plan](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md) and its [Definition of Ready and Done](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/DEFINITION-OF-READY-AND-DONE.md). Issues live in that repo. This page says only what differs.
 
+## Start here
+
+1. Read this page and the [phone plan](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md). It has the order of the stories and what each one waits for.
+2. Open your issue. Its last comment says what is done and what is left. The Android stories: [app:android](https://github.com/bassam1998new-ops/the-five-workplace/issues?q=is%3Aopen+label%3Aapp%3Aandroid).
+3. Clone the plan repo beside this one and run `node prototype/serve.mjs` in it. The design opens in the browser. Open one state with `android/index.html#<number>:<state>`, for example `#1.11:ask`. [What each part does and why](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/prototype/android/BUILD-NOTES.md).
+4. Pull the plan repo before each screen, and again before you compare. Its `main` is always the current design.
+5. Finish by writing on the issue what is done, what is left, and the links that prove it.
+
+Settled by the frozen design, so do not ask again: Reports, making a meeting, booking a room, giving an agent a task, and the logo, font and pictures. Take those files from `prototype/android/assets`. Still the owner's decision: [paying inside the app](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md#one-open-point-paying-inside-the-phone-apps). Build those screens as drawn and connect no payment.
+
 ## What differs
 
 - **The design** is the owner's Android prototype, **frozen** on 26 Dec 2026: [prototype/android](https://github.com/bassam1998new-ops/the-five-workplace/tree/main/prototype/android) in the plan repo, [open it online](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ), with [every screen and state and its picture](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/prototype/android/SCREENS.md).
