@@ -23,6 +23,12 @@ Settled by the frozen design, so do not ask again: Reports, making a meeting, bo
 - **The checks** are Gradle and Python, not pnpm. See the table below.
 - **The commands** run on Java 17 with SDK platform 36. Full tests and phone runs happen on GitHub.
 
+## Closing your work
+
+- **Small work stays quick.** A fix needs green checks. A story needs its "Proof of done", with the merge in this repo and a green `android-ci` run on `main`.
+- **A big part (`wp:type-epic`) or a risky task (`needs-recording`) also needs a video of it working on an emulator against the beta and a second agent who tries it again.** A big part also needs the owner's yes. GitHub reopens the issue when one is missing and says which.
+- **You are never stuck.** Cannot do a step? Write it under `Not possible` with the reason, ask the owner, and take the next story. Never fake a proof. [How to do it, step by step](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/DEFINITION-OF-READY-AND-DONE.md#recorded-proof-a-big-part-or-a-risky-task).
+
 ## Where the code goes
 
 | Folder | Holds |
