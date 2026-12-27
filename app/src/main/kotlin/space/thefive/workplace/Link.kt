@@ -2,13 +2,21 @@ package space.thefive.workplace
 
 import android.content.Context
 import android.content.Intent
+import androidx.core.net.toUri
 
-/** What an alert or a widget asks the app to open. */
-internal data class Link(val kind: String?, val id: String?) {
-    fun intent(context: Context): Intent = Intent(context, MainActivity::class.java)
-        .setAction(ACTION)
-        .putExtra(KIND, kind)
-        .putExtra(ID, id)
+/** What an alert, widget or web link asks the app to open. */
+internal sealed interface Link {
+    data class Item(val kind: String?, val id: String?) : Link {
+        fun intent(context: Context): Intent = Intent(context, MainActivity::class.java)
+            .setAction(ACTION)
+            .putExtra(KIND, kind)
+            .putExtra(ID, id)
+    }
+
+    data class Web(val url: String?) : Link {
+        fun intent(context: Context): Intent = Intent(Intent.ACTION_VIEW, url?.toUri())
+            .setClass(context, MainActivity::class.java)
+    }
 
     companion object {
         private const val ACTION = "space.thefive.workplace.action.OPEN"
@@ -18,8 +26,16 @@ internal data class Link(val kind: String?, val id: String?) {
         /** Null when the app was opened in any other way, or again from the list of recent apps. */
         fun from(intent: Intent): Link? {
             val again = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-            if (again || intent.action != ACTION) return null
-            return Link(intent.getStringExtra(KIND), intent.getStringExtra(ID))
+            if (again) return null
+            return when (intent.action) {
+                ACTION -> runCatching { Item(intent.getStringExtra(KIND), intent.getStringExtra(ID)) }
+                    .getOrDefault(Item(null, null))
+
+                Intent.ACTION_VIEW -> runCatching { Web(intent.dataString) }
+                    .getOrDefault(Web(null))
+
+                else -> null
+            }
         }
     }
 }

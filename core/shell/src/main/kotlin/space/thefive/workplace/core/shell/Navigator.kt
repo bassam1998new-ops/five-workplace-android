@@ -40,16 +40,41 @@ class Navigator internal constructor(
         if (page != this.page) history.add(page)
     }
 
-    /** Opens what a link names, in its own tab and right above that tab's first page. */
-    fun openLink(kind: String?, id: String?) {
-        val target = pageOfLink(kind, id)
-        tab = if (target is ItemPage) target.kind.tab else Tab.Now
+    /** Opens what an internal link names, in its own tab and right above that tab's first page. */
+    fun openLink(kind: String?, id: String?) = openLinkTarget(pageOfLink(kind, id))
+
+    /** Opens what a web link names, or [UnknownLinkPage] above Now when the link is unknown or broken. */
+    fun openUrl(url: String?) = openLinkTarget(pageOfUrl(url))
+
+    /** Goes straight to Now's first page, leaving nothing stacked above it. */
+    fun goToHome() {
+        tab = Tab.Now
         goHome()
-        open(target)
     }
 
     fun back() {
         if (atHome) tab = Tab.Now else history.removeAt(history.lastIndex)
+    }
+
+    private fun openLinkTarget(target: NavKey) {
+        when (target) {
+            is HomePage -> {
+                tab = target.tab
+                goHome()
+            }
+
+            is ItemPage -> {
+                tab = target.kind.tab
+                goHome()
+                open(target)
+            }
+
+            else -> {
+                tab = Tab.Now
+                goHome()
+                open(target)
+            }
+        }
     }
 
     private fun goHome() {

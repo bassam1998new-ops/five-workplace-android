@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="design_brand_name">The Five</string>
     <string name="design_today">Today</string>
     <string name="design_tomorrow">Tomorrow</string>
     <string name="design_yesterday">Yesterday</string>

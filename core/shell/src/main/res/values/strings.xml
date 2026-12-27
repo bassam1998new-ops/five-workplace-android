@@ -21,4 +21,29 @@
         <item quantity="one">%1$s selected</item>
         <item quantity="other">%1$s selected</item>
     </plurals>
+    <string name="shell_links_open_with">Open with</string>
+    <string name="shell_links_just_once">Just once</string>
+    <string name="shell_links_always">Always</string>
+    <string name="shell_links_open_here_now">Workplace links open here now.</string>
+    <string name="shell_this_phone">This phone</string>
+    <string name="shell_links_open_in_app">Open links in the app</string>
+    <string name="shell_links_open_in_browser">Workplace links open in the browser.</string>
+    <string name="shell_links_turn_on">Turn on</string>
+    <string name="shell_links_other_company">This link is for %1$s</string>
+    <string name="shell_links_stay_here">Stay here</string>
+    <string name="shell_links_switch_company">Switch company</string>
+    <string name="shell_not_found_title">We can\'t find this page.</string>
+    <string name="shell_not_found_text">It may have moved, been deleted, or be private.</string>
+    <string name="shell_search">Search</string>
+    <string name="shell_go_home">Go to Home</string>
+    <string name="shell_sign_in">Sign in</string>
+    <string name="shell_down_title">Workplace is not working right now.</string>
+    <string name="shell_down_text">We are on it. Your work is safe.</string>
+    <string name="shell_planned_title">Workplace is taking a short break</string>
+    <string name="shell_planned_text">Back at about %1$s. Your work is safe.</string>
+    <string name="shell_planned_text_plain">Your work is safe.</string>
+    <string name="shell_try_again">Try again</string>
+    <string name="shell_next_try_and_check">Next try in %1$s · last check %2$s</string>
+    <string name="shell_next_try">Next try in %1$s</string>
+    <string name="shell_last_check">Last check %1$s</string>
 </resources>

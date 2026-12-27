@@ -25,4 +25,29 @@
         <item quantity="many">المحدد: %1$s</item>
         <item quantity="other">المحدد: %1$s</item>
     </plurals>
+    <string name="shell_links_open_with">الفتح باستخدام</string>
+    <string name="shell_links_just_once">مرة واحدة فقط</string>
+    <string name="shell_links_always">دائمًا</string>
+    <string name="shell_links_open_here_now">تُفتح روابط Workplace هنا الآن.</string>
+    <string name="shell_this_phone">هذا الهاتف</string>
+    <string name="shell_links_open_in_app">فتح الروابط في التطبيق</string>
+    <string name="shell_links_open_in_browser">تُفتح روابط Workplace في المتصفح.</string>
+    <string name="shell_links_turn_on">تشغيل</string>
+    <string name="shell_links_other_company">هذا الرابط خاص بـ %1$s</string>
+    <string name="shell_links_stay_here">البقاء هنا</string>
+    <string name="shell_links_switch_company">تبديل الشركة</string>
+    <string name="shell_not_found_title">لا يمكننا العثور على هذه الصفحة.</string>
+    <string name="shell_not_found_text">قد تكون نُقلت أو حُذفت أو أصبحت خاصة.</string>
+    <string name="shell_search">بحث</string>
+    <string name="shell_go_home">الانتقال إلى الرئيسية</string>
+    <string name="shell_sign_in">تسجيل الدخول</string>
+    <string name="shell_down_title">Workplace لا يعمل حاليًا.</string>
+    <string name="shell_down_text">نعمل على إصلاحه. عملك بأمان.</string>
+    <string name="shell_planned_title">Workplace في استراحة قصيرة</string>
+    <string name="shell_planned_text">نعود حوالي %1$s. عملك بأمان.</string>
+    <string name="shell_planned_text_plain">عملك بأمان.</string>
+    <string name="shell_try_again">حاول مرة أخرى</string>
+    <string name="shell_next_try_and_check">المحاولة التالية خلال %1$s · آخر فحص %2$s</string>
+    <string name="shell_next_try">المحاولة التالية خلال %1$s</string>
+    <string name="shell_last_check">آخر فحص %1$s</string>
 </resources>

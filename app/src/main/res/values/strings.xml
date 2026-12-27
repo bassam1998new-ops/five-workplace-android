@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">The Five</string>
-    <string name="link">Link</string>
-    <string name="link_unknown">This link does not open</string>
-    <string name="link_unknown_why">It may be old or incomplete.</string>
     <string name="item_chat">Chat</string>
     <string name="item_task">Task</string>
     <string name="item_project">Project</string>
@@ -11,4 +8,5 @@
     <string name="item_person">Person</string>
     <string name="item_room">Room</string>
     <string name="item_agent">Agent</string>
+    <string name="item_search">Search</string>
 </resources>
