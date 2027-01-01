@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="design_sample_active">Active</string>
+    <string name="design_sample_invited">Invite sent</string>
     <string name="design_sample_waiting">Waiting</string>
     <string name="design_sample_overdue">Late</string>
     <string name="design_sample_drop">Can drop here</string>

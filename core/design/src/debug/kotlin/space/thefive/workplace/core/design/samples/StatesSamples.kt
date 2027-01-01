@@ -18,11 +18,11 @@ internal val tagSample = PartSample("tag") {
         horizontalArrangement = Arrangement.spacedBy(Spacing.small),
         verticalArrangement = Arrangement.spacedBy(Spacing.small)
     ) {
-        WorkplaceTag(stringResource(R.string.design_sample_active), tone = TagTone.Good)
+        WorkplaceTag(stringResource(R.string.design_sample_invited), tone = TagTone.Good)
         WorkplaceTag(stringResource(R.string.design_sample_waiting), tone = TagTone.Waiting)
         WorkplaceTag(stringResource(R.string.design_sample_overdue), tone = TagTone.Problem)
         WorkplaceTag(stringResource(R.string.design_sample_waiting))
-        WorkplaceTag(stringResource(R.string.design_sample_active), tone = TagTone.Strong)
+        WorkplaceTag(stringResource(R.string.design_sample_invited), tone = TagTone.Strong)
     }
 }
 
