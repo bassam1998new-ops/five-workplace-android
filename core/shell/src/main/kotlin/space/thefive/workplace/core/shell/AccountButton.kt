@@ -30,5 +30,5 @@ fun AccountButton(face: Face, presence: Presence, onClick: () -> Unit, modifier:
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = name },
         contentAlignment = Alignment.Center
-    ) { WorkplaceFace(face, Modifier.clearAndSetSemantics {}, size = Sizes.iconButton, presence = presence) }
+    ) { WorkplaceFace(face, Modifier.clearAndSetSemantics {}, size = Sizes.faceBar, presence = presence) }
 }

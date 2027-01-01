@@ -52,7 +52,7 @@ fun WorkplaceTopBanner(
     }
 }
 
-/** An in-page notice card with an optional full-width action pill below its text. */
+/** A notice on a page. Its action lies under the words, over the whole card or, when not [wide], only as wide as its word. */
 @Composable
 fun WorkplaceNoticeCard(
     text: String,
@@ -60,7 +60,8 @@ fun WorkplaceNoticeCard(
     modifier: Modifier = Modifier,
     colour: SoftColour = SoftColour.Butter,
     actionText: String? = null,
-    onAction: (() -> Unit)? = null
+    onAction: (() -> Unit)? = null,
+    wide: Boolean = true
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -91,8 +92,9 @@ fun WorkplaceNoticeCard(
                 WorkplaceButton(
                     text = actionText,
                     onClick = onAction,
-                    modifier = Modifier.fillMaxWidth(),
-                    kind = WorkplaceButtonKind.OnSoft
+                    modifier = if (wide) Modifier.fillMaxWidth() else Modifier,
+                    kind = WorkplaceButtonKind.OnSoft,
+                    size = if (wide) WorkplaceButtonSize.OnPage else WorkplaceButtonSize.Small
                 )
             }
         }

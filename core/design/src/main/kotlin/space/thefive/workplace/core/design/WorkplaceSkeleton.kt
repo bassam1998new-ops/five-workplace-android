@@ -1,6 +1,7 @@
 package space.thefive.workplace.core.design
 
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.StartOffset
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -28,24 +29,47 @@ import androidx.compose.ui.semantics.contentDescription
 @Composable
 fun WorkplaceSkeleton(rows: Int, modifier: Modifier = Modifier) {
     val loading = stringResource(R.string.design_loading)
-    val breath = if (WorkplaceTheme.calmMotion) {
-        1f
-    } else {
-        rememberInfiniteTransition(label = "loading").animateFloat(
-            initialValue = 1f,
-            targetValue = FAINTEST,
-            animationSpec = infiniteRepeatable(tween(BREATH_MS), RepeatMode.Reverse),
-            label = "breath"
-        ).value
-    }
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clearAndSetSemantics { contentDescription = loading }
             .padding(horizontal = Spacing.page, vertical = Spacing.small)
-            .alpha(breath),
+            .alpha(breath()),
         verticalArrangement = Arrangement.spacedBy(Spacing.page)
     ) { repeat(rows) { SkeletonRow() } }
+}
+
+/** Grey lines where words will be, each as wide as its share of the page in [shares]. */
+@Composable
+fun WorkplaceSkeletonLines(modifier: Modifier = Modifier, shares: List<Float> = WordShares) {
+    val loading = stringResource(R.string.design_loading)
+    val breaths = listOf(breath(), breath(delay = BREATH_DELAY_MS))
+    Column(
+        modifier = modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = loading },
+        verticalArrangement = Arrangement.spacedBy(Spacing.pill)
+    ) {
+        shares.forEachIndexed { index, share ->
+            Box(
+                Modifier
+                    .fillMaxWidth(share)
+                    .height(Sizes.skeletonLine)
+                    .alpha(breaths[index % breaths.size])
+                    .background(WorkplaceTheme.colours.fieldStrong, CircleShape)
+            )
+        }
+    }
+}
+
+@Composable
+private fun breath(delay: Int = 0): Float = if (WorkplaceTheme.calmMotion) {
+    1f
+} else {
+    rememberInfiniteTransition(label = "loading").animateFloat(
+        initialValue = 1f,
+        targetValue = FAINTEST,
+        animationSpec = infiniteRepeatable(tween(BREATH_MS), RepeatMode.Reverse, StartOffset(delay)),
+        label = "breath"
+    ).value
 }
 
 @Composable
@@ -63,7 +87,9 @@ private fun SkeletonRow() {
     }
 }
 
+private val WordShares = listOf(1f, 0.86f, 0.94f, 0.7f, 0.9f, 1f)
 private const val BREATH_MS = 1_100
+private const val BREATH_DELAY_MS = 180
 private const val FAINTEST = 0.45f
 private const val TITLE_SHARE = 0.46f
 private const val LINE_SHARE = 0.8f

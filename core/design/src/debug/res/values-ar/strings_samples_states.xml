@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_invited">أُرسلت الدعوة</string>
+    <string name="design_sample_waiting">قيد الانتظار</string>
+    <string name="design_sample_overdue">متأخرة</string>
+    <string name="design_sample_drop">يمكن الإفلات هنا</string>
+    <string name="design_sample_no_drop">لا يمكن الإفلات هنا</string>
+    <string name="design_sample_not_saved">تعذّر الحفظ.</string>
+</resources>

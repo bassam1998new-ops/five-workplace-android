@@ -36,7 +36,10 @@ import space.thefive.workplace.core.design.WorkplaceIconButton
 import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.shortenedText
 
-/** The top of a page. It grows with large text instead of cutting it. */
+/**
+ * The top of a page. It grows with large text instead of cutting it. The space at its sides counts the part of an
+ * icon button that can be touched but not seen.
+ */
 @Composable
 internal fun Bar(
     title: @Composable () -> Unit,
@@ -50,8 +53,7 @@ internal fun Bar(
             .fillMaxWidth()
             .windowInsetsPadding(TopAppBarDefaults.windowInsets)
             .heightIn(min = Sizes.topBar)
-            .padding(horizontal = if (onBack == null) Spacing.medium else Spacing.small),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
+            .padding(start = if (onBack == null) Spacing.small else Spacing.tiny, end = Spacing.tiny),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onBack != null) {
