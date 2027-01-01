@@ -161,7 +161,7 @@ private fun OpenLinksRow(on: Boolean, onChange: (Boolean) -> Unit, host: String)
         ) {
             WorkplaceRoundedTile(DesignR.drawable.design_ic_link, SoftColour.Sky)
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-                Text(text = label, style = MaterialTheme.typography.titleMedium)
+                Text(text = label, style = MaterialTheme.typography.titleSmall)
                 if (!largeText) {
                     Text(
                         text = displayHost,

@@ -62,7 +62,7 @@ internal fun MessageText(title: String, text: String?) {
         text = title,
         modifier = Modifier.semantics { heading() },
         textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.headlineMediumEmphasized
+        style = MaterialTheme.typography.titleLargeEmphasized
     )
     if (text != null) {
         Text(

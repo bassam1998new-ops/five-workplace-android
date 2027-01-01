@@ -143,7 +143,7 @@ internal fun FaceCount(count: String, size: Dp, colour: Color) {
     Text(
         text = count,
         color = colour,
-        style = MaterialTheme.typography.titleMedium.copy(fontSize = textSize, lineHeight = textSize)
+        style = MaterialTheme.typography.titleSmall.copy(fontSize = textSize, lineHeight = textSize)
     )
 }
 

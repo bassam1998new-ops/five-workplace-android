@@ -70,7 +70,7 @@ fun WorkplaceOptionRow(
         ) {
             leading?.invoke()
             Column(Modifier.weight(1f)) {
-                Text(text = title, style = MaterialTheme.typography.titleMedium)
+                Text(text = title, style = MaterialTheme.typography.titleSmall)
                 if (secondLine != null) {
                     Text(text = secondLine, color = quietColour, style = MaterialTheme.typography.bodySmall)
                 }

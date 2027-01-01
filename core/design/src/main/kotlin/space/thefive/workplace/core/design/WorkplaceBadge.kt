@@ -2,7 +2,6 @@ package space.thefive.workplace.core.design
 
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.material3.Badge
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -35,7 +34,7 @@ fun WorkplaceBadge(count: Int, modifier: Modifier = Modifier) {
         containerColor = WorkplaceTheme.colours.urgent,
         contentColor = WorkplaceTheme.colours.onUrgent
     ) {
-        Text(shown, style = MaterialTheme.typography.labelMediumEmphasized)
+        Text(shown, style = BadgeStyle)
     }
 }
 

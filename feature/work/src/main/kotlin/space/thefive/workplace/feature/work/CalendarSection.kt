@@ -170,7 +170,7 @@ private fun Day(day: LocalDate, planned: Int, isToday: Boolean, chosen: Boolean,
             text = weekdayLetter(day.dayOfWeek),
             modifier = Modifier.clearAndSetSemantics {},
             color = quiet,
-            style = MaterialTheme.typography.labelMedium
+            style = MaterialTheme.typography.labelSmall
         )
         Text(
             text = numberText(day.dayOfMonth),
@@ -199,7 +199,7 @@ private fun NowLine(now: LocalTime) {
             text = timeText(now),
             modifier = Modifier.widthIn(min = Sizes.timeColumn).padding(horizontal = Spacing.tiny),
             color = WorkplaceTheme.colours.urgentText,
-            style = MaterialTheme.typography.labelMediumEmphasized
+            style = MaterialTheme.typography.labelSmallEmphasized
         )
         Box(Modifier.weight(1f).height(Sizes.nowLine).background(WorkplaceTheme.colours.urgent, CircleShape))
     }

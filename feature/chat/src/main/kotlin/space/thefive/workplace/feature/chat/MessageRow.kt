@@ -152,7 +152,7 @@ private fun Marks(message: Message) {
             Text(
                 text = stringResource(R.string.chat_only_you),
                 color = quiet(message),
-                style = MaterialTheme.typography.labelMediumEmphasized
+                style = MaterialTheme.typography.labelSmallEmphasized
             )
         }
     }

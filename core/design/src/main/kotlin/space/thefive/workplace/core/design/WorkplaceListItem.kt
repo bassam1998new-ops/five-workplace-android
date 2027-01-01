@@ -190,9 +190,9 @@ private fun Title(text: String, unread: Boolean, done: Boolean) {
         color = if (done) WorkplaceTheme.colours.textQuiet else Color.Unspecified,
         textDecoration = if (done) TextDecoration.LineThrough else null,
         style = if (unread) {
-            MaterialTheme.typography.titleMediumEmphasized
+            MaterialTheme.typography.titleSmallEmphasized
         } else {
-            MaterialTheme.typography.titleMedium
+            MaterialTheme.typography.titleSmall
         }
     )
 }

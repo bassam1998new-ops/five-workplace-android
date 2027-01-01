@@ -226,7 +226,7 @@ private fun Words(text: String, mentions: List<String>) {
             }
         }
     }
-    Text(text = words, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge.ownDirection())
+    Text(text = words, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium.ownDirection())
 }
 
 @Composable
@@ -267,7 +267,7 @@ private fun NotSent(onRetry: () -> Unit) {
             contentDescription = null,
             modifier = Modifier.padding(end = Spacing.small).size(Sizes.iconTiny)
         )
-        Text(text = stringResource(R.string.design_bubble_not_sent), style = MaterialTheme.typography.labelMedium)
+        Text(text = stringResource(R.string.design_bubble_not_sent), style = MaterialTheme.typography.labelSmall)
     }
 }
 

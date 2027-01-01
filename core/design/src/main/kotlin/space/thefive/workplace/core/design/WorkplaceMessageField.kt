@@ -40,7 +40,7 @@ fun WorkplaceMessageField(
     BasicTextField(
         state = message,
         modifier = modifier.semantics { contentDescription = name },
-        textStyle = MaterialTheme.typography.bodyLarge.copy(
+        textStyle = MaterialTheme.typography.bodyMedium.copy(
             color = colours.text,
             textDirection = TextDirection.Content
         ),
@@ -65,7 +65,7 @@ fun WorkplaceMessageField(
                             text = name,
                             modifier = Modifier.clearAndSetSemantics {},
                             color = colours.textQuiet,
-                            style = MaterialTheme.typography.bodyLarge
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     }
                     field()

@@ -179,7 +179,7 @@ private fun SwitchRow(@DrawableRes icon: Int, title: String, on: Boolean, shape:
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(Sizes.icon))
-            Text(title, Modifier.weight(1f).clearAndSetSemantics {}, style = MaterialTheme.typography.titleMedium)
+            Text(title, Modifier.weight(1f).clearAndSetSemantics {}, style = MaterialTheme.typography.titleSmall)
             WorkplaceSwitch(checked = on, onCheckedChange = onSwitch, name = title)
         }
     }
@@ -241,7 +241,7 @@ private fun AttachButton(what: Attachment, modifier: Modifier = Modifier, onClic
         Text(
             text = stringResource(what.title),
             textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.labelMediumEmphasized
+            style = MaterialTheme.typography.labelSmallEmphasized
         )
     }
 }

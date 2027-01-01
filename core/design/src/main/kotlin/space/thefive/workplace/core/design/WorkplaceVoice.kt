@@ -123,7 +123,7 @@ internal fun RecordingBar(recording: VoiceRecording, onCancel: () -> Unit, modif
             Text(
                 text = elapsedText(recording.seconds),
                 modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleSmall
             )
             WorkplaceVoiceWave(recording.levels.takeLast(SHOWN_LEVELS), Modifier.weight(1f))
             TextButton(
@@ -137,7 +137,7 @@ internal fun RecordingBar(recording: VoiceRecording, onCancel: () -> Unit, modif
                 )
                 Text(
                     text = stringResource(R.string.design_voice_slide),
-                    style = MaterialTheme.typography.labelMediumEmphasized
+                    style = MaterialTheme.typography.labelSmallEmphasized
                 )
             }
         }

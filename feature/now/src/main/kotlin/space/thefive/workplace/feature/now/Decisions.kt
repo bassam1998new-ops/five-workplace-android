@@ -146,7 +146,7 @@ private fun Draft(ready: Decision.Ready) {
                 Text(
                     text = words,
                     modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.titleMediumEmphasized
+                    style = MaterialTheme.typography.titleSmallEmphasized
                         .copy(textDirection = TextDirection.ContentOrLtr)
                 )
             }

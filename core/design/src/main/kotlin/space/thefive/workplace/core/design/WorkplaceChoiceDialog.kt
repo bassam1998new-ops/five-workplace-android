@@ -62,7 +62,7 @@ fun WorkplaceChoiceDialog(
                     text = title,
                     modifier = Modifier.semantics { heading() },
                     textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.headlineSmallEmphasized
+                    style = MaterialTheme.typography.headlineSmall
                 )
                 if (text != null) {
                     Text(

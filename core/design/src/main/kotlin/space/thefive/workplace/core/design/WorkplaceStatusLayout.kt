@@ -65,7 +65,7 @@ fun WorkplaceStatusLayout(
             text = text,
             color = WorkplaceTheme.colours.textQuiet,
             textAlign = TextAlign.Center,
-            style = typography.bodyLarge
+            style = LeadStyle
         )
         actions()
         if (caption != null) {

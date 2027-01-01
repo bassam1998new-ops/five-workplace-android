@@ -97,7 +97,7 @@ private fun StepButton(step: FirstStep, done: Boolean, onClick: () -> Unit, modi
                     FirstStep.LookAround -> stringResource(R.string.now_look_around)
                 },
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleSmall
             )
             Icon(
                 painterResource(DesignR.drawable.design_ic_arrow_forward),

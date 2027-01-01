@@ -52,7 +52,7 @@ internal fun HoursOfCard(days: List<DayHours>, modifier: Modifier = Modifier) {
                     verticalArrangement = Arrangement.spacedBy(Spacing.tiny)
                 ) {
                     Bar(day, days, Sizes.chart, Modifier.width(Sizes.bar))
-                    Text(weekdayLetter(day.day), style = MaterialTheme.typography.labelMediumEmphasized)
+                    Text(weekdayLetter(day.day), style = MaterialTheme.typography.labelSmallEmphasized)
                 }
             }
         }
@@ -84,13 +84,13 @@ internal fun HoursOfWeek(days: List<DayHours>, modifier: Modifier = Modifier) {
                     Text(
                         text = hoursText(day),
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.labelMediumEmphasized
+                        style = MaterialTheme.typography.labelSmallEmphasized
                     )
                     Text(
                         text = if (large) weekdayLetter(day.day) else weekdayShort(day.day),
                         color = WorkplaceTheme.colours.onSoftQuiet,
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.labelMedium
+                        style = MaterialTheme.typography.labelSmall
                     )
                 }
             }

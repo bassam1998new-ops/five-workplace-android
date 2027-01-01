@@ -43,12 +43,12 @@ fun WorkplaceTextField(
             .fillMaxWidth()
             .heightIn(min = if (tall) Sizes.fieldTall else Sizes.field)
             .semantics { contentDescription = name },
-        textStyle = MaterialTheme.typography.bodyLarge,
+        textStyle = MaterialTheme.typography.bodyMedium,
         placeholder = {
             Text(
                 text = name,
                 modifier = Modifier.clearAndSetSemantics {},
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyMedium
             )
         },
         singleLine = !tall,

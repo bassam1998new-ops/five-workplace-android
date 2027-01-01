@@ -50,6 +50,6 @@ fun WorkplacePill(
                 tint = content
             )
         }
-        Text(text = text, color = content, style = MaterialTheme.typography.labelMediumEmphasized)
+        Text(text = text, color = content, style = MaterialTheme.typography.labelSmallEmphasized)
     }
 }

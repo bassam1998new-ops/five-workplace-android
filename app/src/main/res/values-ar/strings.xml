@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">The Five</string>
-    <string name="item_chat">الدردشة</string>
-    <string name="item_task">المهمة</string>
+    <string name="item_chat">المحادثات</string>
+    <string name="item_task">مهمة</string>
     <string name="item_project">المشروع</string>
-    <string name="item_report">التقرير</string>
+    <string name="item_report">تقرير</string>
     <string name="item_person">الشخص</string>
     <string name="item_room">الغرفة</string>
-    <string name="item_agent">الوكيل</string>
+    <string name="item_agent">مساعد</string>
     <string name="item_search">بحث</string>
 </resources>

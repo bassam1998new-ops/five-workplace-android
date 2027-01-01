@@ -51,7 +51,7 @@ fun WorkplaceSplitButton(
             colors = buttonColours,
             elevation = null
         ) {
-            ButtonLabel(text, icon, Modifier.weight(1f, fill = false), MaterialTheme.typography.titleMedium)
+            ButtonLabel(text, icon, Modifier.weight(1f, fill = false), MaterialTheme.typography.titleSmall)
         }
         Box {
             SplitButtonDefaults.TrailingButton(
