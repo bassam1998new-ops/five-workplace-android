@@ -24,11 +24,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 
-/** What will happen, one line each, before the person says yes to something big. */
+/**
+ * What will happen, one line each, before the person says yes to something big.
+ *
+ * @param wide over the whole width, or only as wide as the longest line.
+ */
 @Composable
-fun WorkplacePoints(points: List<String>, modifier: Modifier = Modifier) {
+fun WorkplacePoints(points: List<String>, modifier: Modifier = Modifier, wide: Boolean = true) {
     val colours = WorkplaceTheme.colours
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.rowGap)) {
+    Column(
+        modifier = if (wide) modifier.fillMaxWidth() else modifier,
+        verticalArrangement = Arrangement.spacedBy(Spacing.rowGap)
+    ) {
         points.forEach { point ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                 Box(Modifier.size(Sizes.icon).background(colours.mint, CircleShape), Alignment.Center) {

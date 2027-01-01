@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shell_offline_title">لا يوجد اتصال بالإنترنت.</string>
+    <string name="shell_offline_text">تُرسل التغييرات عند عودة الاتصال.</string>
+    <string name="shell_checking">جارٍ التحقق…</string>
+    <string name="shell_back_online">عاد الاتصال</string>
+    <string name="shell_see_them">عرضها</string>
+    <string name="shell_restart">إعادة التشغيل</string>
+    <string name="shell_update">تحديث</string>
+    <string name="shell_update_now">التحديث الآن</string>
+    <string name="shell_later">لاحقًا</string>
+    <string name="shell_hide">إخفاء</string>
+    <string name="shell_ok">حسنًا</string>
+    <string name="shell_version">الإصدار %1$s</string>
+    <string name="shell_percent">%1$s%%</string>
+    <string name="shell_update_looking">جارٍ البحث عن تحديثات…</string>
+    <string name="shell_update_found">يتوفر إصدار جديد</string>
+    <string name="shell_update_size">%1$s · %2$s م.ب</string>
+    <string name="shell_update_downloading">جارٍ تنزيل التحديث</string>
+    <string name="shell_update_part">%1$s%% من %2$s م.ب</string>
+    <string name="shell_update_ready">التحديث جاهز.</string>
+    <string name="shell_update_after_call">التحديث جاهز، ويُثبَّت بعد انتهاء المكالمة.</string>
+    <string name="shell_update_failed">تعذّر التحديث. يمكنك إعادة المحاولة.</string>
+    <string name="shell_update_no_room">لا توجد مساحة كافية على هذا الهاتف</string>
+    <string name="shell_update_room_needed">التحديث يحتاج إلى %1$s م.ب.</string>
+    <string name="shell_update_free_room">إخلاء مساحة</string>
+    <string name="shell_update_offline">نبحث عن التحديثات عند عودة الاتصال.</string>
+    <string name="shell_update_newest">لديك أحدث إصدار</string>
+    <string name="shell_update_installed">لديك أحدث نسخة من Workplace</string>
+    <string name="shell_update_needed">يلزم تحديث Workplace</string>
+    <string name="shell_update_needed_text">هذا الإصدار لم يعد يعمل.</string>
+    <plurals name="shell_unsent">
+        <item quantity="zero">لا تغييرات تنتظر الإرسال</item>
+        <item quantity="one">تغيير واحد ينتظر الإرسال</item>
+        <item quantity="two">تغييران ينتظران الإرسال</item>
+        <item quantity="few">%1$s تغييرات تنتظر الإرسال</item>
+        <item quantity="many">%1$s تغييرًا ينتظر الإرسال</item>
+        <item quantity="other">%1$s تغيير ينتظر الإرسال</item>
+    </plurals>
+</resources>

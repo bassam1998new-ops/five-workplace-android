@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -93,7 +94,7 @@ fun WorkplaceButton(
         WorkplaceButtonKind.OnSoft -> colours.veil to LocalContentColor.current
     }
     val border = if (kind == WorkplaceButtonKind.Outlined) {
-        BorderStroke(Sizes.line, if (active) colours.line else colours.line.faded())
+        BorderStroke(Sizes.line, colours.line)
     } else {
         null
     }
@@ -106,6 +107,7 @@ fun WorkplaceButton(
         ),
         modifier = modifier
             .heightIn(min = size.height)
+            .alpha(if (active) 1f else OFF_ALPHA)
             .semantics {
                 if (working != null) stateDescription = busy
             },
@@ -113,8 +115,8 @@ fun WorkplaceButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = container,
             contentColor = content,
-            disabledContainerColor = container.faded(),
-            disabledContentColor = content.faded()
+            disabledContainerColor = container,
+            disabledContentColor = content
         ),
         elevation = null,
         border = border,

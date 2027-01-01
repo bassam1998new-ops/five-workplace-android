@@ -24,6 +24,9 @@ object Spacing {
     val large: Dp = 16.dp
     val fieldSide: Dp = 17.dp
     val page: Dp = 16.dp
+
+    /** Beside a message that fills the screen. */
+    val message: Dp = 22.dp
     val window: Dp = 24.dp
     val section: Dp = 28.dp
 }
@@ -122,6 +125,10 @@ object Sizes {
     val iconTileSmall: Dp = 36.dp
     val logo: Dp = 24.dp
     val illustration: Dp = 250.dp
+    val illustrationSmall: Dp = 158.dp
+
+    /** The moving shape in the middle of a sheet that waits. */
+    val loading: Dp = 56.dp
     val illustrationLarge: Dp = 290.dp
 
     /** Free room under a full-page status, which holds its words a little above the middle. */

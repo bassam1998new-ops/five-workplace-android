@@ -42,7 +42,7 @@ fun WorkplaceStatusLayout(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = Spacing.page)
+            .padding(horizontal = if (inPage) Spacing.page else Spacing.message)
             .padding(top = if (inPage) Spacing.page * 2 else Spacing.none, bottom = Sizes.statusEnd),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(gap, if (inPage) Alignment.Top else Alignment.CenterVertically)

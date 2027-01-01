@@ -27,4 +27,5 @@
     <string name="design_rule_met">تم</string>
     <string name="design_rule_not_met">لم يكتمل</string>
     <string name="design_or">أو</string>
+    <string name="design_sheet_handle">مقبض السحب</string>
 </resources>

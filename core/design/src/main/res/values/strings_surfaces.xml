@@ -24,4 +24,5 @@
     <string name="design_rule_met">Done</string>
     <string name="design_rule_not_met">Not yet</string>
     <string name="design_or">or</string>
+    <string name="design_sheet_handle">Drag handle</string>
 </resources>
