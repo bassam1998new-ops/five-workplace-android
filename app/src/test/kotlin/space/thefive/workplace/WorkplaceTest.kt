@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.view.View
-import androidx.activity.ComponentDialog
 import androidx.annotation.StringRes
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -14,12 +13,12 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.net.toUri
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -30,7 +29,6 @@ import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
-import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import space.thefive.workplace.core.shell.ItemKind
 import space.thefive.workplace.core.shell.R as ShellR
@@ -80,7 +78,7 @@ class WorkplaceTest(private val look: Look) {
         )
         assertThat(titles.keys).containsExactlyElementsIn(ItemKind.entries)
         titles.forEach { (kind, title) ->
-            open(Link(kind.word, ID), app)
+            open(Link.Item(kind.word, ID).intent(context), app)
             heading(title).assertIsDisplayed()
             assertComingSoon(controls = listOf(context.getString(ShellR.string.shell_back)))
             back(app)
@@ -89,10 +87,38 @@ class WorkplaceTest(private val look: Look) {
     }
 
     @Test
-    fun `an unknown link says so and leads back to Now`() = inApp { app ->
-        listOf(Link("poll", ID), Link("task", "42"), Link(null, null)).forEach { link ->
-            open(link, app)
-            compose.onNodeWithText(context.getString(R.string.link_unknown)).assertIsDisplayed()
+    fun `a web link opens its place, and back leads to the first page of its tab`() = inApp { app ->
+        open(Link.Web("https://workplace.thefive.space/task/$ID").intent(context), app)
+        heading(R.string.item_task).assertIsDisplayed()
+        back(app)
+        tab(Tab.Work).assertIsSelected()
+    }
+
+    @Test
+    fun `the phone offers the app for item links only`() {
+        val site = "https://workplace.thefive.space"
+        fun opensHere(path: String): Boolean {
+            val link = Intent(Intent.ACTION_VIEW, "$site$path".toUri()).setPackage(context.packageName)
+            return context.packageManager.queryIntentActivities(link, 0).isNotEmpty()
+        }
+        ItemKind.entries.forEach { assertThat(opensHere("/${it.word}/$ID")).isTrue() }
+        listOf("/", "/chat", "/signin", "/invite/$ID", "/prices").forEach { assertThat(opensHere(it)).isFalse() }
+    }
+
+    @Test
+    fun `an unknown or strange link shows page not found and leads cleanly back to Now`() = inApp { app ->
+        val broken = listOf(
+            Link.Item("poll", ID).intent(context),
+            Link.Item("task", "42").intent(context),
+            Link.Item(null, null).intent(context),
+            Link.Web(null).intent(context),
+            Link.Web("http://workplace.thefive.space/task/$ID").intent(context),
+            Link.Web("https://evil.example/task/$ID").intent(context),
+            Link.Web("https://workplace.thefive.space/api/workplace/v1/health").intent(context)
+        )
+        broken.forEach { intent ->
+            open(intent, app)
+            compose.onNodeWithText(context.getString(ShellR.string.shell_not_found_title)).assertIsDisplayed()
             assertPageIsReadable()
             back(app)
             tab(Tab.Now).assertIsSelected()
@@ -100,8 +126,18 @@ class WorkplaceTest(private val look: Look) {
     }
 
     @Test
+    fun `page not found buttons lead to search and back to home`() = inApp { app ->
+        open(Link.Web("https://workplace.thefive.space/missing").intent(context), app)
+        compose.onNodeWithText(context.getString(ShellR.string.shell_search)).performClick()
+        heading(R.string.item_search).assertIsDisplayed()
+        back(app)
+        compose.onNodeWithText(context.getString(ShellR.string.shell_go_home)).performClick()
+        tab(Tab.Now).assertIsSelected()
+    }
+
+    @Test
     fun `starts from a link once, and not again from the recent apps`() {
-        val link = Link(ItemKind.Task.word, ID).intent(context)
+        val link = Link.Item(ItemKind.Task.word, ID).intent(context)
         ActivityScenario.launch<MainActivity>(link).use { app ->
             heading(R.string.item_task).assertIsDisplayed()
             back(app)
@@ -146,8 +182,8 @@ class WorkplaceTest(private val look: Look) {
         phone.networkCallbacks.forEach { it.onCapabilitiesChanged(networks.activeNetwork!!, capabilities) }
     }
 
-    private fun open(link: Link, app: ActivityScenario<MainActivity>) {
-        app.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, link.intent(it)) }
+    private fun open(intent: Intent, app: ActivityScenario<MainActivity>) {
+        app.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, intent) }
         compose.waitForIdle()
     }
 

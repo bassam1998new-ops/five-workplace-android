@@ -210,7 +210,7 @@ internal fun SwipeRowFrame(
         else -> null
     }
     val bare = start?.colour == null && end?.colour == null
-    Box(if (bare) modifier else modifier.clip(place.shape), propagateMinConstraints = true) {
+    Box(if (bare) modifier else modifier.clip(place.shape()), propagateMinConstraints = true) {
         if (action != null) {
             Box(
                 Modifier

@@ -92,13 +92,27 @@ object Sizes {
     /** Room at the end of a page, so its last row can be scrolled clear of the main action. */
     val topBar: Dp = 64.dp
     val pageEnd: Dp = 96.dp
+    val iconTile: Dp = 44.dp
+    val iconTileSmall: Dp = 36.dp
+    val logo: Dp = 24.dp
+    val illustration: Dp = 250.dp
+    val illustrationLarge: Dp = 290.dp
+
+    /** Free room under a full-page status, which holds its words a little above the middle. */
+    val statusEnd: Dp = 144.dp
+    val radio: Dp = 22.dp
+    val radioStroke: Dp = 2.5.dp
+    val radioSelectedStroke: Dp = 7.dp
+    val bannerElevation: Dp = 8.dp
 }
 
 /** Corner radii. */
 object Corners {
     val tiny: Dp = 6.dp
+    val optionInner: Dp = 8.dp
     val small: Dp = 12.dp
     val pressed: Dp = 14.dp
+    val tile: Dp = 15.dp
     val switchedOn: Dp = 16.dp
     val medium: Dp = 18.dp
     val group: Dp = 24.dp

@@ -1,6 +1,8 @@
 package space.thefive.workplace.core.shell
 
 import androidx.navigation3.runtime.NavKey
+import java.net.URI
+import java.util.Locale
 import kotlinx.serialization.Serializable
 
 /** The first page of a tab. */
@@ -10,6 +12,10 @@ data class HomePage(val tab: Tab) : NavKey
 /** The page of one thing, wherever it was opened from. */
 @Serializable
 data class ItemPage(val kind: ItemKind, val id: String) : NavKey
+
+/** Search opened from a page that has no result to show. */
+@Serializable
+data object SearchPage : NavKey
 
 /** A link that leads nowhere. */
 @Serializable
@@ -31,11 +37,32 @@ enum class ItemKind(val word: String, val tab: Tab) {
     Agent("agent", Tab.Agents)
 }
 
+const val WORKPLACE_LINK_HOST = "workplace.thefive.space"
+
+private val LinkAuthorities = setOf(WORKPLACE_LINK_HOST, "$WORKPLACE_LINK_HOST:443")
 private val Uuid = Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 
 /** The page a link leads to. What it names may be from a newer app, or not a link of ours at all. */
 fun pageOfLink(kind: String?, id: String?): NavKey {
     val item = ItemKind.entries.find { it.word == kind }
-    val known = id?.lowercase()?.takeIf(Uuid::matches)
+    val known = id?.lowercase(Locale.ROOT)?.takeIf(Uuid::matches)
     return if (item == null || known == null) UnknownLinkPage else ItemPage(item, known)
+}
+
+/**
+ * The item a web link such as `/task/<id>` on [WORKPLACE_LINK_HOST] leads to. Any other host, scheme, malformed URI
+ * or path returns [UnknownLinkPage] and never throws.
+ */
+fun pageOfUrl(rawUrl: String?): NavKey {
+    val path = rawUrl?.let(::workplacePath).orEmpty()
+    val parts = path.removePrefix("/").removeSuffix("/").split('/')
+    return if (parts.size == 2) pageOfLink(parts[0], parts[1]) else UnknownLinkPage
+}
+
+/** The path of a web link, or null when the link is broken or not ours. */
+private fun workplacePath(rawUrl: String): String? {
+    val uri = runCatching { URI(rawUrl) }.getOrNull() ?: return null
+    val secure = uri.scheme.equals("https", ignoreCase = true)
+    val ours = uri.rawAuthority?.lowercase(Locale.ROOT) in LinkAuthorities
+    return uri.rawPath.takeIf { secure && ours }
 }

@@ -33,7 +33,11 @@ class MainActivity : ComponentActivity() {
             val navigator = rememberNavigator()
             val offline by connection.offline.collectAsStateWithLifecycle(initialValue = false)
             LaunchedEffect(link) {
-                link?.let { navigator.openLink(it.kind, it.id) }
+                when (val incoming = link) {
+                    is Link.Item -> navigator.openLink(incoming.kind, incoming.id)
+                    is Link.Web -> navigator.openUrl(incoming.url)
+                    null -> Unit
+                }
                 link = null
             }
             WorkplaceTheme { Workplace(navigator, offline) }

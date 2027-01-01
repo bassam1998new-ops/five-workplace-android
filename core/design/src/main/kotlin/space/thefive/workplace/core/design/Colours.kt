@@ -48,7 +48,10 @@ data class WorkplaceColours(
     /** Half transparent light on a soft coloured card, for the buttons and labels that sit on it. */
     val veil: Color,
     /** Laid thinly over what lies behind, to push it back. */
-    val shade: Color
+    val shade: Color,
+    /** The dark icon tile that marks Workplace itself, unchanged at night. */
+    val appTile: Color,
+    val onAppTile: Color
 )
 
 val DayColours = WorkplaceColours(
@@ -87,7 +90,9 @@ val DayColours = WorkplaceColours(
     mention = Color(0xFF5146C7),
     snackAction = Color(0xFFF6D06A),
     veil = Color(0x80FFFFFF),
-    shade = Color(0xFF000000)
+    shade = Color(0xFF000000),
+    appTile = Color(0xFF121211),
+    onAppTile = Color(0xFFF6D06A)
 )
 
 val NightColours = WorkplaceColours(
@@ -126,7 +131,9 @@ val NightColours = WorkplaceColours(
     mention = Color(0xFFC9C2FF),
     snackAction = Color(0xFF7A5200),
     veil = Color(0x44000000),
-    shade = Color(0xFF000000)
+    shade = Color(0xFF000000),
+    appTile = Color(0xFF121211),
+    onAppTile = Color(0xFFF6D06A)
 )
 
 internal val LocalWorkplaceColours = staticCompositionLocalOf { DayColours }

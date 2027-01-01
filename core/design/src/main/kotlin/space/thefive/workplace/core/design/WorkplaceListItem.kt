@@ -162,7 +162,7 @@ private fun rowColours(container: Color, unread: Boolean): ListItemColors {
 }
 
 private fun rowShapes(place: RowPlace): ListItemShapes {
-    val rest = place.shape
+    val rest = place.shape()
     val pressed = RoundedCornerShape(Corners.medium)
     return ListItemShapes(
         shape = rest,
@@ -197,18 +197,17 @@ private fun Title(text: String, unread: Boolean, done: Boolean) {
     )
 }
 
-internal val RowPlace.shape: RoundedCornerShape
-    get() {
-        val outer = Corners.group
-        val inner = Corners.tiny
-        return when (this) {
-            RowPlace.Plain -> RoundedCornerShape(0.dp)
-            RowPlace.Alone -> RoundedCornerShape(outer)
-            RowPlace.First -> RoundedCornerShape(outer, outer, inner, inner)
-            RowPlace.Middle -> RoundedCornerShape(inner)
-            RowPlace.Last -> RoundedCornerShape(inner, inner, outer, outer)
-        }
+/** Rows that follow each other share one rounded outline; [inner] rounds the corners between them. */
+internal fun RowPlace.shape(inner: Dp = Corners.tiny): RoundedCornerShape {
+    val outer = Corners.group
+    return when (this) {
+        RowPlace.Plain -> RoundedCornerShape(0.dp)
+        RowPlace.Alone -> RoundedCornerShape(outer)
+        RowPlace.First -> RoundedCornerShape(outer, outer, inner, inner)
+        RowPlace.Middle -> RoundedCornerShape(inner)
+        RowPlace.Last -> RoundedCornerShape(inner, inner, outer, outer)
     }
+}
 
 /** Takes the face's place in a selected row, so that selection does not rest on colour alone. */
 @Composable
