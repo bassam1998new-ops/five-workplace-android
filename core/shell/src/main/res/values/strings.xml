@@ -42,6 +42,7 @@
     <string name="shell_planned_title">Workplace is taking a short break</string>
     <string name="shell_planned_text">Back at about %1$s. Your work is safe.</string>
     <string name="shell_planned_text_plain">Your work is safe.</string>
+    <string name="shell_see_status">See the status</string>
     <string name="shell_try_again">Try again</string>
     <string name="shell_next_try_and_check">Next try in %1$s · last check %2$s</string>
     <string name="shell_next_try">Next try in %1$s</string>

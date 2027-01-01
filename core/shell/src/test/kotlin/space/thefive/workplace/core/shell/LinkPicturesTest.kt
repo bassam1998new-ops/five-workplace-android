@@ -112,6 +112,7 @@ class LinkPicturesTest(private val look: Look) {
     fun `3_3 down workplace is down`() = draw("link-3-3-down") {
         WorkplaceUnavailablePage(
             kind = WorkplaceUnavailableKind.Down,
+            onSeeStatus = {},
             onRetry = {},
             nextTrySeconds = 22L,
             lastCheckTime = "9:12",
@@ -123,6 +124,7 @@ class LinkPicturesTest(private val look: Look) {
     fun `3_3 plan planned work`() = draw("link-3-3-plan") {
         WorkplaceUnavailablePage(
             kind = WorkplaceUnavailableKind.PlannedWork(backAtTime = "9:30"),
+            onSeeStatus = {},
             onRetry = {},
             nextTrySeconds = 22L,
             lastCheckTime = "9:12",

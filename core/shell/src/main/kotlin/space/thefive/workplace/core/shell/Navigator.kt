@@ -57,24 +57,9 @@ class Navigator internal constructor(
     }
 
     private fun openLinkTarget(target: NavKey) {
-        when (target) {
-            is HomePage -> {
-                tab = target.tab
-                goHome()
-            }
-
-            is ItemPage -> {
-                tab = target.kind.tab
-                goHome()
-                open(target)
-            }
-
-            else -> {
-                tab = Tab.Now
-                goHome()
-                open(target)
-            }
-        }
+        tab = if (target is ItemPage) target.kind.tab else Tab.Now
+        goHome()
+        open(target)
     }
 
     private fun goHome() {

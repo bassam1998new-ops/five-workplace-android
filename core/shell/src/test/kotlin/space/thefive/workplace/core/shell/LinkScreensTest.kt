@@ -169,10 +169,12 @@ class LinkScreensTest {
         var kind by mutableStateOf<WorkplaceUnavailableKind>(WorkplaceUnavailableKind.Down)
         var retrying by mutableStateOf(false)
         var retries = 0
+        var statusOpened = 0
         compose.setContent {
             WorkplaceTheme(calmMotion = true) {
                 WorkplaceUnavailablePage(
                     kind = kind,
+                    onSeeStatus = { statusOpened++ },
                     onRetry = {
                         retries++
                         retrying = true
@@ -190,6 +192,8 @@ class LinkScreensTest {
         compose.onNodeWithText("Try again").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Try again").performScrollTo().assertIsNotEnabled().performClick()
         assertThat(retries).isEqualTo(1)
+        compose.onNodeWithText("See the status").performScrollTo().performClick()
+        assertThat(statusOpened).isEqualTo(1)
 
         retrying = false
         kind = WorkplaceUnavailableKind.PlannedWork(backAtTime = "9:30")
@@ -207,16 +211,12 @@ class LinkScreensTest {
             }
         }
 
-        compose.runOnIdle { navigator.openUrl("https://workplace.thefive.space/tasks/$ID") }
+        compose.runOnIdle { navigator.openUrl("https://workplace.thefive.space/task/$ID") }
         assertThat(navigator.tab).isEqualTo(Tab.Work)
         assertThat(navigator.page).isEqualTo(ItemPage(ItemKind.Task, ID))
 
         compose.runOnIdle { navigator.back() }
         assertThat(navigator.page).isEqualTo(HomePage(Tab.Work))
-
-        compose.runOnIdle { navigator.openUrl("https://workplace.thefive.space/chat") }
-        assertThat(navigator.tab).isEqualTo(Tab.Chat)
-        assertThat(navigator.page).isEqualTo(HomePage(Tab.Chat))
 
         compose.runOnIdle { navigator.openUrl("https://evil.example/chat/$ID") }
         assertThat(navigator.tab).isEqualTo(Tab.Now)

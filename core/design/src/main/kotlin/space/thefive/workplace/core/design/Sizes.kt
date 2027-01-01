@@ -96,6 +96,10 @@ object Sizes {
     val iconTileSmall: Dp = 36.dp
     val logo: Dp = 24.dp
     val illustration: Dp = 250.dp
+    val illustrationLarge: Dp = 290.dp
+
+    /** Free room under a full-page status, which holds its words a little above the middle. */
+    val statusEnd: Dp = 144.dp
     val radio: Dp = 22.dp
     val radioStroke: Dp = 2.5.dp
     val radioSelectedStroke: Dp = 7.dp

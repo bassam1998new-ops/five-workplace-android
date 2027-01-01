@@ -31,7 +31,8 @@ fun WorkplaceButtonRow(
     equalWidth: Boolean = true,
     secondaryKind: WorkplaceButtonKind = WorkplaceButtonKind.Quiet,
     primaryKind: WorkplaceButtonKind = WorkplaceButtonKind.Main,
-    size: WorkplaceButtonSize = WorkplaceButtonSize.Normal
+    size: WorkplaceButtonSize = WorkplaceButtonSize.Normal,
+    primaryLoading: Boolean = false
 ) {
     if (!equalWidth) {
         FlowRow(
@@ -40,7 +41,13 @@ fun WorkplaceButtonRow(
             verticalArrangement = Arrangement.spacedBy(Spacing.small)
         ) {
             WorkplaceButton(text = secondaryText, onClick = onSecondary, kind = secondaryKind, size = size)
-            WorkplaceButton(text = primaryText, onClick = onPrimary, kind = primaryKind, size = size)
+            WorkplaceButton(
+                text = primaryText,
+                onClick = onPrimary,
+                kind = primaryKind,
+                size = size,
+                loading = primaryLoading
+            )
         }
         return
     }
@@ -64,7 +71,8 @@ fun WorkplaceButtonRow(
                     onClick = onPrimary,
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                     kind = primaryKind,
-                    size = size
+                    size = size,
+                    loading = primaryLoading
                 )
             }
         } else {
@@ -77,7 +85,8 @@ fun WorkplaceButtonRow(
                     onClick = onPrimary,
                     modifier = Modifier.fillMaxWidth(),
                     kind = primaryKind,
-                    size = size
+                    size = size,
+                    loading = primaryLoading
                 )
                 WorkplaceButton(
                     text = secondaryText,

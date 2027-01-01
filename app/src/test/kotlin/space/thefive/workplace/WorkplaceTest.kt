@@ -18,6 +18,7 @@ import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.net.toUri
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -91,11 +92,17 @@ class WorkplaceTest(private val look: Look) {
         heading(R.string.item_task).assertIsDisplayed()
         back(app)
         tab(Tab.Work).assertIsSelected()
+    }
 
-        open(Link.Web("https://workplace.thefive.space/chat").intent(context), app)
-        tab(Tab.Chat).assertIsSelected()
-        back(app)
-        tab(Tab.Now).assertIsSelected()
+    @Test
+    fun `the phone offers the app for item links only`() {
+        val site = "https://workplace.thefive.space"
+        fun opensHere(path: String): Boolean {
+            val link = Intent(Intent.ACTION_VIEW, "$site$path".toUri()).setPackage(context.packageName)
+            return context.packageManager.queryIntentActivities(link, 0).isNotEmpty()
+        }
+        ItemKind.entries.forEach { assertThat(opensHere("/${it.word}/$ID")).isTrue() }
+        listOf("/", "/chat", "/signin", "/invite/$ID", "/prices").forEach { assertThat(opensHere(it)).isFalse() }
     }
 
     @Test

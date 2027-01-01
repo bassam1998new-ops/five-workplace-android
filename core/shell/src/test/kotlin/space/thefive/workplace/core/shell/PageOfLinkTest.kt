@@ -34,49 +34,22 @@ class PageOfLinkTest {
     }
 
     @Test
-    fun `web links open every item kind in singular, plural, or wp-prefixed paths`() {
-        val expected = listOf(
-            "https://workplace.thefive.space/chat/$ID" to ItemPage(ItemKind.Chat, ID),
-            "https://workplace.thefive.space/chats/$ID/" to ItemPage(ItemKind.Chat, ID),
-            "https://workplace.thefive.space/task/$ID?from=email#top" to ItemPage(ItemKind.Task, ID),
-            "https://workplace.thefive.space/tasks/${ID.uppercase()}" to ItemPage(ItemKind.Task, ID),
-            "https://workplace.thefive.space/project/$ID" to ItemPage(ItemKind.Project, ID),
-            "https://workplace.thefive.space/projects/$ID" to ItemPage(ItemKind.Project, ID),
-            "https://workplace.thefive.space/report/$ID" to ItemPage(ItemKind.Report, ID),
-            "https://workplace.thefive.space/reports/$ID" to ItemPage(ItemKind.Report, ID),
-            "https://workplace.thefive.space/person/$ID" to ItemPage(ItemKind.Person, ID),
-            "https://workplace.thefive.space/people/$ID" to ItemPage(ItemKind.Person, ID),
-            "https://workplace.thefive.space/room/$ID" to ItemPage(ItemKind.Room, ID),
-            "https://workplace.thefive.space/rooms/$ID" to ItemPage(ItemKind.Room, ID),
-            "https://workplace.thefive.space/agent/$ID" to ItemPage(ItemKind.Agent, ID),
-            "https://workplace.thefive.space/agents/$ID" to ItemPage(ItemKind.Agent, ID),
-            "https://workplace.thefive.space/wp/task/$ID" to ItemPage(ItemKind.Task, ID),
-            "HTTPS://WORKPLACE.THEFIVE.SPACE:443/chat/$ID" to ItemPage(ItemKind.Chat, ID)
-        )
-
-        expected.forEach { (url, page) ->
-            assertThat(pageOfUrl(url)).isEqualTo(page)
+    fun `web links open every item kind`() {
+        ItemKind.entries.forEach { kind ->
+            assertThat(pageOfUrl("https://workplace.thefive.space/${kind.word}/$ID")).isEqualTo(ItemPage(kind, ID))
         }
     }
 
     @Test
-    fun `web links to root and top-level tabs open their home pages`() {
-        val expected = listOf(
-            "https://workplace.thefive.space" to HomePage(Tab.Now),
-            "https://workplace.thefive.space/" to HomePage(Tab.Now),
-            "https://workplace.thefive.space/wp" to HomePage(Tab.Now),
-            "https://workplace.thefive.space/now" to HomePage(Tab.Now),
-            "https://workplace.thefive.space/home" to HomePage(Tab.Now),
-            "https://workplace.thefive.space/office" to HomePage(Tab.Office),
-            "https://workplace.thefive.space/chat" to HomePage(Tab.Chat),
-            "https://workplace.thefive.space/work" to HomePage(Tab.Work),
-            "https://workplace.thefive.space/tasks" to HomePage(Tab.Work),
-            "https://workplace.thefive.space/wp/agents/" to HomePage(Tab.Agents)
+    fun `the end of a web link, its port and its letter case change nothing`() {
+        val same = listOf(
+            "https://workplace.thefive.space/task/$ID/",
+            "https://workplace.thefive.space/task/$ID?from=email#top",
+            "https://workplace.thefive.space/task/${ID.uppercase()}",
+            "HTTPS://WORKPLACE.THEFIVE.SPACE:443/task/$ID"
         )
 
-        expected.forEach { (url, page) ->
-            assertThat(pageOfUrl(url)).isEqualTo(page)
-        }
+        same.forEach { url -> assertThat(pageOfUrl(url)).isEqualTo(ItemPage(ItemKind.Task, ID)) }
     }
 
     @Test
@@ -108,7 +81,8 @@ class PageOfLinkTest {
             "https://workplace.thefive.space/task%2f$ID",
             "https://workplace.thefive.space/task%5c$ID",
             "https://workplace.thefive.space/task/$ID%00",
-            "https://workplace.thefive.space/wp/wp/task/$ID",
+            "https://workplace.thefive.space",
+            "https://workplace.thefive.space/chat",
             "https://workplace.thefive.space/api/workplace/v1/health",
             "https://workplace.thefive.space/auth/callback",
             "https://workplace.thefive.space/signin",

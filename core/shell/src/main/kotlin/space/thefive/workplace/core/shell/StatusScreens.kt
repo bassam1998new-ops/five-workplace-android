@@ -36,8 +36,7 @@ fun PageNotFoundPage(onSearch: () -> Unit, onGoHome: () -> Unit, onBack: () -> U
             title = stringResource(R.string.shell_not_found_title),
             text = stringResource(R.string.shell_not_found_text),
             modifier = Modifier.padding(padding),
-            showLogo = false,
-            largeHeading = true
+            inPage = true
         ) {
             WorkplaceButtonRow(
                 secondaryText = stringResource(R.string.shell_search),
@@ -58,8 +57,7 @@ fun SignedOutNotFoundPage(onSignIn: () -> Unit, modifier: Modifier = Modifier, o
             illustration = DesignR.drawable.design_dina_point,
             title = stringResource(R.string.shell_not_found_title),
             text = stringResource(R.string.shell_not_found_text),
-            modifier = Modifier.padding(padding),
-            showLogo = true
+            modifier = Modifier.padding(padding)
         ) {
             WorkplaceButton(text = stringResource(R.string.shell_sign_in), onClick = onSignIn)
         }
@@ -75,6 +73,7 @@ fun SignedOutNotFoundPage(onSignIn: () -> Unit, modifier: Modifier = Modifier, o
 @Composable
 fun WorkplaceUnavailablePage(
     kind: WorkplaceUnavailableKind,
+    onSeeStatus: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     nextTrySeconds: Long? = null,
@@ -112,13 +111,15 @@ fun WorkplaceUnavailablePage(
             title = title,
             text = text,
             modifier = Modifier.padding(padding),
-            showLogo = true,
             caption = caption
         ) {
-            WorkplaceButton(
-                text = stringResource(R.string.shell_try_again),
-                onClick = onRetry,
-                loading = retrying
+            WorkplaceButtonRow(
+                secondaryText = stringResource(R.string.shell_see_status),
+                onSecondary = onSeeStatus,
+                primaryText = stringResource(R.string.shell_try_again),
+                onPrimary = onRetry,
+                equalWidth = false,
+                primaryLoading = retrying
             )
         }
     }

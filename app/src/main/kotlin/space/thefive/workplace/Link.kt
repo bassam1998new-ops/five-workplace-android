@@ -31,8 +31,7 @@ internal sealed interface Link {
                 ACTION -> runCatching { Item(intent.getStringExtra(KIND), intent.getStringExtra(ID)) }
                     .getOrDefault(Item(null, null))
 
-                Intent.ACTION_VIEW -> runCatching { Web(intent.dataString) }
-                    .getOrDefault(Web(null))
+                Intent.ACTION_VIEW -> Web(intent.dataString)
 
                 else -> null
             }

@@ -18,52 +18,54 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 
-/** Full-page centred status screen with Dina art, optional wordmark, actions, and optional quiet caption. */
+/**
+ * A message that fills the screen: Dina, a title, a line of text and what the person can do.
+ *
+ * @param inPage for a message inside the signed-in app: it starts under the top bar, larger and without the wordmark.
+ */
 @Composable
 fun WorkplaceStatusLayout(
     @DrawableRes illustration: Int,
     title: String,
     text: String,
     modifier: Modifier = Modifier,
-    showLogo: Boolean = false,
-    largeHeading: Boolean = false,
+    inPage: Boolean = false,
     caption: String? = null,
     actions: @Composable () -> Unit
 ) {
+    val typography = MaterialTheme.typography
+    val gap = if (inPage) Spacing.page else Spacing.large
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = Spacing.page, vertical = Spacing.section),
+            .padding(horizontal = Spacing.page)
+            .padding(top = if (inPage) Spacing.page * 2 else Spacing.none, bottom = Sizes.statusEnd),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.large, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(gap, if (inPage) Alignment.Top else Alignment.CenterVertically)
     ) {
-        if (showLogo) {
-            WorkplaceWordmark(Modifier.padding(bottom = Spacing.small))
-        }
+        if (!inPage) WorkplaceWordmark(Modifier.padding(bottom = Spacing.small))
         Image(
             painter = painterResource(illustration),
             contentDescription = null,
-            modifier = Modifier.height(Sizes.illustration),
+            modifier = Modifier.height(if (inPage) Sizes.illustrationLarge else Sizes.illustration),
             contentScale = ContentScale.Fit
         )
         Text(
             text = title,
             modifier = Modifier.semantics { heading() },
             textAlign = TextAlign.Center,
-            style = if (largeHeading) {
-                MaterialTheme.typography.displayMediumEmphasized
-            } else {
-                MaterialTheme.typography.headlineMediumEmphasized
-            }
+            style = (if (inPage) typography.displayLargeEmphasized else typography.headlineMediumEmphasized)
+                .copy(lineBreak = LineBreak.Heading)
         )
         Text(
             text = text,
             color = WorkplaceTheme.colours.textQuiet,
             textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.bodyLarge
+            style = typography.bodyLarge
         )
         actions()
         if (caption != null) {
@@ -71,7 +73,7 @@ fun WorkplaceStatusLayout(
                 text = caption,
                 color = WorkplaceTheme.colours.textQuiet,
                 textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodySmall
+                style = typography.bodySmall
             )
         }
     }
