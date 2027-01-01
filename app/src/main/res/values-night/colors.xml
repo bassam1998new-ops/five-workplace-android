@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window_background">#121211</color>
+    <color name="opening_circle">#4B4577</color>
+    <color name="opening_shape">#F6F4EC</color>
 </resources>

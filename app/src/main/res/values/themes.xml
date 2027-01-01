@@ -6,7 +6,7 @@
 
     <style name="Theme.Workplace.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/window_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/opening_mark</item>
         <item name="postSplashScreenTheme">@style/Theme.Workplace</item>
     </style>
 </resources>

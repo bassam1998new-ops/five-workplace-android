@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window_background">#FBFAF7</color>
-    <color name="launcher_background">#FBFAF7</color>
-    <color name="launcher_foreground">#1A1A17</color>
+    <color name="launcher_background">#121211</color>
+    <color name="launcher_foreground">#F6D06A</color>
+    <color name="opening_circle">#D3CDF6</color>
+    <color name="opening_shape">#1A1A17</color>
 </resources>

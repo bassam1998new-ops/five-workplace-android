@@ -1,5 +1,6 @@
 plugins {
     id("workplace.app")
+    id("workplace.pictures")
 }
 
 android {
