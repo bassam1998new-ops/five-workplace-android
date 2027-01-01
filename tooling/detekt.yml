@@ -1,0 +1,39 @@
+# Only what differs from detekt's own defaults. The limits are those of the web app's ESLint rules.
+complexity:
+  CyclomaticComplexMethod:
+    threshold: 13
+    ignoreSimpleWhenEntries: true
+  LargeClass:
+    threshold: 400
+  LongMethod:
+    threshold: 61
+  # A Composable takes its look and its actions as parameters with defaults, so only the needed ones count elsewhere.
+  LongParameterList:
+    functionThreshold: 6
+    constructorThreshold: 13
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  NestedBlockDepth:
+    threshold: 5
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    active: false
+
+style:
+  ForbiddenComment:
+    active: false
+  # Typed sizes and colours are found by source_check.py, which knows where they belong.
+  MagicNumber:
+    active: false
+  # ktlint holds the line length.
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    active: false
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']

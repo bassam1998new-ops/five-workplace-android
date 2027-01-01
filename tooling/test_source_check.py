@@ -33,6 +33,13 @@ class SourceCheckTest(unittest.TestCase):
     def test_design_values_are_allowed_in_the_design_module(self) -> None:
         self.assertEqual(set(), names("val gap = 12.dp", "core/design/src/main/kotlin/Sizes.kt"))
 
+    def test_a_file_of_more_than_400_lines_fails(self) -> None:
+        self.assertEqual(set(), names("val a = 1\n" * 400))
+        self.assertEqual({"long-file"}, names("val a = 1\n" * 401))
+
+    def test_the_app_may_need_every_feature(self) -> None:
+        self.assertEqual(set(), names('implementation(project(":feature:chat"))', "app/build.gradle.kts"))
+
 
 if __name__ == "__main__":
     unittest.main()

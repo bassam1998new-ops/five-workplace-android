@@ -60,28 +60,8 @@ internal fun TaskRow(
     val swipes = task.mayChange && !selecting
     WorkplaceSwipeRow(
         modifier = modifier,
-        start = if (swipes) {
-            SwipeAction(
-                icon = if (task.done) DesignR.drawable.design_ic_undo else DesignR.drawable.design_ic_check,
-                name = stringResource(if (task.done) R.string.work_open_again else R.string.work_done),
-                colour = SoftColour.Mint,
-                goesAway = false,
-                onDone = { onAction(TaskAction.Finish(task.id, !task.done)) }
-            )
-        } else {
-            null
-        },
-        end = if (swipes && !task.done) {
-            SwipeAction(
-                icon = DesignR.drawable.design_ic_event_upcoming,
-                name = stringResource(R.string.work_move_later),
-                colour = SoftColour.Butter,
-                goesAway = false,
-                onDone = { onAction(TaskAction.MoveLater(task.id)) }
-            )
-        } else {
-            null
-        }
+        start = if (swipes) finishSwipe(task, onAction) else null,
+        end = if (swipes && !task.done) laterSwipe(task, onAction) else null
     ) { rowModifier ->
         WorkplaceListItem(
             title = task.title,
@@ -111,6 +91,24 @@ internal fun TaskRow(
         )
     }
 }
+
+@Composable
+private fun finishSwipe(task: WorkTask, onAction: (TaskAction) -> Unit) = SwipeAction(
+    icon = if (task.done) DesignR.drawable.design_ic_undo else DesignR.drawable.design_ic_check,
+    name = stringResource(if (task.done) R.string.work_open_again else R.string.work_done),
+    colour = SoftColour.Mint,
+    goesAway = false,
+    onDone = { onAction(TaskAction.Finish(task.id, !task.done)) }
+)
+
+@Composable
+private fun laterSwipe(task: WorkTask, onAction: (TaskAction) -> Unit) = SwipeAction(
+    icon = DesignR.drawable.design_ic_event_upcoming,
+    name = stringResource(R.string.work_move_later),
+    colour = SoftColour.Butter,
+    goesAway = false,
+    onDone = { onAction(TaskAction.MoveLater(task.id)) }
+)
 
 @Composable
 private fun Lead(task: WorkTask, onAction: (TaskAction) -> Unit) {

@@ -33,12 +33,14 @@ import androidx.compose.ui.text.style.TextAlign
 import java.util.Locale
 import space.thefive.workplace.core.design.Corners
 import space.thefive.workplace.core.design.FaceShape
+import space.thefive.workplace.core.design.PickPerson
 import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceFace
 import space.thefive.workplace.core.design.WorkplaceFacePick
+import space.thefive.workplace.core.design.WorkplaceFacePicks
 import space.thefive.workplace.core.design.WorkplaceFirstField
 import space.thefive.workplace.core.design.WorkplaceListItem
 import space.thefive.workplace.core.design.WorkplaceScrollRow
@@ -100,16 +102,7 @@ internal fun NewChannelSheet(
         WorkplaceFirstField(name, { name = it }, stringResource(R.string.chat_name))
         if (people.isNotEmpty()) {
             WorkplaceSectionTitle(stringResource(R.string.chat_who_joins))
-            WorkplaceScrollRow {
-                people.forEach { person ->
-                    WorkplaceFacePick(
-                        face = person.face,
-                        name = person.shortName,
-                        onClick = { chosen = if (person.id in chosen) chosen - person.id else chosen + person.id },
-                        selected = person.id in chosen
-                    )
-                }
-            }
+            WorkplaceFacePicks(people.map { PickPerson(it.id, it.face, it.shortName) }, chosen, { chosen = it })
         }
         WorkplaceSheetButton(
             text = stringResource(R.string.chat_create),

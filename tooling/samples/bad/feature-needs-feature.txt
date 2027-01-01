@@ -1,0 +1,2 @@
+    implementation(project(":feature:chat"))
+    api(projects.feature.work)

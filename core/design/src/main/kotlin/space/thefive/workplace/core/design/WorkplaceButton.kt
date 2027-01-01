@@ -14,6 +14,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +27,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 
@@ -88,18 +90,29 @@ fun WorkplaceButton(
         interactionSource = interactionSource
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Row(
-                modifier = Modifier.alpha(if (loading) 0f else 1f),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (icon != null) {
-                    Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(Sizes.iconSmall))
-                }
-                Text(text = text, textAlign = TextAlign.Center)
-            }
+            ButtonLabel(text, icon, Modifier.alpha(if (loading) 0f else 1f))
             if (loading) Working(content)
         }
+    }
+}
+
+/** The words on a button, after its icon when it has one. */
+@Composable
+internal fun ButtonLabel(
+    text: String,
+    @DrawableRes icon: Int?,
+    modifier: Modifier = Modifier,
+    style: TextStyle = LocalTextStyle.current
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) {
+            Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(Sizes.iconSmall))
+        }
+        Text(text = text, textAlign = TextAlign.Center, style = style)
     }
 }
 

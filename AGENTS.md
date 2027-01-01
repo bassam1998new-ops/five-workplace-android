@@ -50,7 +50,8 @@ Resource names start with their module's name, for example `shell_tab_now`.
 
 | Check | Command | What fails it |
 | --- | --- | --- |
-| `source` | `python3 tooling/test_source_check.py && python3 tooling/source_check.py` | Unfinished code, skipped tests, hidden warnings, empty catches, comments that say nothing, a colour, size or text style typed outside `core/design` |
+| `source` | `python3 tooling/test_source_check.py && python3 tooling/source_check.py` | Unfinished code, skipped tests, hidden warnings, empty catches, comments that say nothing, `!!`, a file over 400 lines, a feature that needs another feature, a colour, size or text style typed outside `core/design` |
+| `source` | `python3 tooling/test_clean_code.py && python3 tooling/clean_code.py` | A function over 60 lines, over 12 branches, nested over 4 deep or with over 5 parameters, a swallowed error, unused private code ([detekt](tooling/detekt.yml)), or a block copied in the app's code ([jscpd](.jscpd.json)) |
 | `source` | `python3 tooling/test_shared_colours_check.py && python3 tooling/shared_colours_check.py` | One of the seven soft brand colours differs from [the one all apps share](https://github.com/bassam1998new-ops/the-five-workplace/blob/main/docs/phone-apps.md#one-set-of-brand-colours) |
 | `ktlint` | `./gradlew ktlintCheck` | Format and Compose rules |
 | `build` | `./gradlew assembleDebug assembleRelease assembleDebugAndroidTest`, then `python3 tooling/release_check.py app/build/outputs/apk/release/*.apk` | Compile errors, compiler warnings, a sample in the release app |

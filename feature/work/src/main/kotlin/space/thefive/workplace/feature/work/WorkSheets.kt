@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import java.time.LocalDate
 import space.thefive.workplace.core.design.FaceShape
+import space.thefive.workplace.core.design.PickPerson
 import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SoftColour
@@ -36,11 +37,10 @@ import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceDialog
 import space.thefive.workplace.core.design.WorkplaceEmpty
 import space.thefive.workplace.core.design.WorkplaceFace
-import space.thefive.workplace.core.design.WorkplaceFacePick
+import space.thefive.workplace.core.design.WorkplaceFacePicks
 import space.thefive.workplace.core.design.WorkplaceFirstField
 import space.thefive.workplace.core.design.WorkplaceListItem
 import space.thefive.workplace.core.design.WorkplaceMonth
-import space.thefive.workplace.core.design.WorkplaceScrollRow
 import space.thefive.workplace.core.design.WorkplaceSheet
 import space.thefive.workplace.core.design.WorkplaceSheetButton
 import space.thefive.workplace.core.design.WorkplaceTile
@@ -74,16 +74,7 @@ internal fun NewProjectSheet(
             }
         }
         if (people.isNotEmpty()) {
-            WorkplaceScrollRow {
-                people.forEach { person ->
-                    WorkplaceFacePick(
-                        face = person.face,
-                        name = person.shortName,
-                        onClick = { chosen = if (person.id in chosen) chosen - person.id else chosen + person.id },
-                        selected = person.id in chosen
-                    )
-                }
-            }
+            WorkplaceFacePicks(people.map { PickPerson(it.id, it.face, it.shortName) }, chosen, { chosen = it })
         }
         WorkplaceSheetButton(
             text = stringResource(R.string.work_create),
