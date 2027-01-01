@@ -151,8 +151,8 @@ internal fun TaskPage(
             }
         }
     ) { padding ->
-        PageContent(state, padding, gone = stringResource(R.string.work_task_gone)) { task ->
-            PageList(padding) { taskContent(task, onAction, onOverlay) }
+        PageContent(state, padding, gone = stringResource(R.string.work_task_gone)) { task, inner ->
+            PageList(inner) { taskContent(task, onAction, onOverlay) }
         }
     }
     if (values != null) {

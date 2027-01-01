@@ -120,8 +120,8 @@ fun ProjectPage(
             padding = padding,
             gone = stringResource(R.string.work_project_gone),
             notAllowed = { PrivateProject(access, { onAction(ProjectAction.AskForAccess) }, it) }
-        ) { project ->
-            PageList(padding) {
+        ) { project, inner ->
+            PageList(inner) {
                 item(key = "hero") { ProjectHero(project, onGetBack = { overlay = ProjectOverlay.GetBack }) }
                 projectContent(project, onAction)
             }

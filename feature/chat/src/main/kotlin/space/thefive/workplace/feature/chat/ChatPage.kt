@@ -122,9 +122,9 @@ internal fun ChatPage(
             { SelectionTools(selected, place, onAction) }
         }
     ) { padding ->
-        PageContent(state, padding) { chats ->
+        PageContent(state, padding) { chats, inner ->
             val refresh = PageRefresh(ready?.refreshing == true) { onAction(ChatsAction.Refresh) }
-            ChatList(chats, selected.map { it.id }.toSet(), place, onAction, padding, refresh)
+            ChatList(chats, selected.map { it.id }.toSet(), place, onAction, inner, refresh)
         }
     }
     if (values != null) {

@@ -20,16 +20,19 @@ import space.thefive.workplace.feature.now.FirstDay
 import space.thefive.workplace.feature.now.FirstStep
 import space.thefive.workplace.feature.now.HoursValues
 import space.thefive.workplace.feature.now.LiveMeeting
+import space.thefive.workplace.feature.now.NowPerson
 import space.thefive.workplace.feature.now.NowTask
 import space.thefive.workplace.feature.now.NowValues
 import space.thefive.workplace.feature.now.ProjectHours
 import space.thefive.workplace.feature.now.R
 
+@Composable
+internal fun meSample(): NowPerson =
+    NowPerson(person(R.string.now_sample_me, FaceShape.Sunny, SoftColour.Butter), Presence.Free)
+
 /** Now with the usual amount in it. */
 @Composable
 internal fun nowSample(): NowValues = NowValues(
-    me = person(R.string.now_sample_me, FaceShape.Sunny, SoftColour.Butter),
-    presence = Presence.Free,
     live = LiveMeeting("live", stringResource(R.string.now_sample_live), listOf(sam(), lee()), minutes = 16),
     decisions = listOf(readySample(), questionSample(), lateSample(), hoursSample()),
     tasks = listOf(taskSample()),
@@ -95,8 +98,6 @@ internal fun clearNowSample(): NowValues = nowSample().run {
 
 @Composable
 internal fun firstDaySample(vararg done: FirstStep): NowValues = NowValues(
-    me = person(R.string.now_sample_me, FaceShape.Sunny, SoftColour.Butter),
-    presence = Presence.Free,
     firstDay = FirstDay(
         stringResource(R.string.now_sample_me),
         stringResource(R.string.now_sample_company),

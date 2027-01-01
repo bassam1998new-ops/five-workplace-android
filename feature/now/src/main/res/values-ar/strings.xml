@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="now_app">The Five</string>
-    <string name="now_ask_dina">سؤال دينا</string>
+    <string name="now_notifications">الإشعارات</string>
     <string name="now_live">مباشر %1$s</string>
     <string name="now_walk_over">دخول الاجتماع</string>
     <string name="now_ready">جاهزة للمراجعة</string>
@@ -21,7 +21,6 @@
     <string name="now_send">إرسال %1$s</string>
     <string name="now_all_clear">لا شيء بانتظارك</string>
     <string name="now_next_is">التالي %1$s في %2$s</string>
-    <string name="now_nothing_else">لا شيء آخر اليوم</string>
     <string name="now_next_today">التالي اليوم</string>
     <string name="now_done">تم: %1$s</string>
     <string name="now_welcome">مرحبًا، %1$s</string>

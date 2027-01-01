@@ -51,4 +51,10 @@
     <string name="shell_next_try_and_check">المحاولة التالية بعد %1$s · آخر فحص %2$s</string>
     <string name="shell_next_try">المحاولة التالية بعد %1$s</string>
     <string name="shell_last_check">آخر فحص %1$s</string>
+    <string name="shell_slow">التحميل أبطأ من المعتاد</string>
+    <string name="shell_you_are_offline">لا يوجد اتصال بالإنترنت</string>
+    <string name="shell_not_saved">غير محفوظ على هذا الهاتف</string>
+    <!-- %s is a time of the day -->
+    <string name="shell_saved_at">بلا اتصال. آخر حفظ %s</string>
+    <string name="shell_ask_dina">سؤال دينا</string>
 </resources>

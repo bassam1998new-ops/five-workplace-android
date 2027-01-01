@@ -70,6 +70,10 @@ object Sizes {
     val menuRow: Dp = 44.dp
     val menuWidth: Dp = 210.dp
     val picture: Dp = 180.dp
+
+    /** The picture of a thing, such as a cone, over a page that did not load. */
+    val thing: Dp = 150.dp
+    val problemButton: Dp = 200.dp
     val dot: Dp = 10.dp
     val chip: Dp = 32.dp
     val chipIcon: Dp = 18.dp

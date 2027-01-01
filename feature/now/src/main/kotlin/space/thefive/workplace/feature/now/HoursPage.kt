@@ -78,8 +78,8 @@ fun HoursPage(state: PageState<HoursValues>, onBack: () -> Unit, onSend: () -> U
         modifier = modifier,
         bottom = { if (values != null) SendHours(values, onSend) }
     ) { padding ->
-        PageContent(state, padding) { hours ->
-            PageList(padding) {
+        PageContent(state, padding) { hours, inner ->
+            PageList(inner) {
                 item(key = "title") {
                     PageTitle(
                         stringResource(R.string.now_hours_last_week, durationText(hours.days.sumOf { it.minutes }))

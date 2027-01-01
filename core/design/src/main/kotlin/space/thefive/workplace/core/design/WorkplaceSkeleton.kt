@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +60,19 @@ fun WorkplaceSkeletonLines(modifier: Modifier = Modifier, shares: List<Float> = 
             )
         }
     }
+}
+
+/** Grey shapes in the places of what will be there. TalkBack hears only that it loads. */
+@Composable
+fun WorkplaceBones(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val loading = stringResource(R.string.design_loading)
+    Column(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = loading }, content = content)
+}
+
+/** One thing of [WorkplaceBones]. It breathes, except in calm motion. */
+@Composable
+fun WorkplaceBone(modifier: Modifier = Modifier, shape: Shape = CircleShape) {
+    Box(modifier.alpha(breath()).background(WorkplaceTheme.colours.fieldStrong, shape))
 }
 
 @Composable

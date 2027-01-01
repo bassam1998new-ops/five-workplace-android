@@ -25,6 +25,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalDensity
@@ -40,10 +41,14 @@ import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceTheme
+import space.thefive.workplace.core.design.WorkplaceWordmark
 import space.thefive.workplace.core.design.background
 import space.thefive.workplace.core.design.content
 
 internal val LocalOffline = compositionLocalOf { false }
+
+/** The way back of an inner page, for what stands in its place when it did not load. */
+internal val LocalGoBack = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 /**
  * The one thing a page is mostly opened for.
@@ -64,6 +69,7 @@ data class MainAction(
  * @param tools the buttons at the end of the bar.
  * @param below stays under the bar while the page scrolls, such as tabs.
  * @param largeTitle the page starts with its own [PageTitle]; the bar shows the title once that has scrolled away.
+ * @param wordmark the sign of the app stands in place of the title.
  * @param selection takes the place of the bar while things on the page are selected.
  * @param menu sits at the main action, for one that offers a choice. [dimmed] pushes the page back behind it.
  * @param content takes the padding that keeps it clear of the bar and the main action.
@@ -77,6 +83,7 @@ fun TabPage(
     tools: @Composable () -> Unit = {},
     below: (@Composable () -> Unit)? = null,
     largeTitle: Boolean = false,
+    wordmark: Boolean = false,
     selection: (@Composable () -> Unit)? = null,
     menu: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
@@ -90,7 +97,9 @@ fun TabPage(
                 if (selection == null) {
                     Bar(
                         title = {
-                            if (largeTitle) {
+                            if (wordmark) {
+                                WorkplaceWordmark(Modifier.padding(start = Spacing.small).semantics { heading() })
+                            } else if (largeTitle) {
                                 BarTitle(
                                     text = title,
                                     shown = scroll.titleInBar,
@@ -171,9 +180,8 @@ fun InnerPage(
             }
         },
         action = action,
-        bottom = bottom,
-        content = content
-    )
+        bottom = bottom
+    ) { padding -> CompositionLocalProvider(LocalGoBack provides onBack) { content(padding) } }
 }
 
 @Composable

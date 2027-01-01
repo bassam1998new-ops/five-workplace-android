@@ -106,8 +106,8 @@ fun EventPage(
             null
         }
     ) { padding ->
-        PageContent(state, padding, gone = stringResource(R.string.work_event_gone)) { event ->
-            PageList(padding) { eventContent(event, onAction) }
+        PageContent(state, padding, gone = stringResource(R.string.work_event_gone)) { event, inner ->
+            PageList(inner) { eventContent(event, onAction) }
         }
     }
 }

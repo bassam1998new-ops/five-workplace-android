@@ -126,21 +126,21 @@ internal fun WorkPage(
         },
         menu = { if (values != null) Choices(values, place, onAction) }
     ) { padding ->
-        PageContent(state, padding) { work ->
+        PageContent(state, padding) { work, inner ->
             val refresh = PageRefresh(ready?.refreshing == true) { onAction(WorkAction.Refresh) }
             key(place.section) {
                 when (place.section) {
-                    WorkSection.Tasks -> TasksSection(work, selected, place, onAction, padding, refresh)
+                    WorkSection.Tasks -> TasksSection(work, selected, place, onAction, inner, refresh)
 
                     WorkSection.Projects -> ProjectsSection(
                         projects = work.projects,
                         onOpen = { onAction(WorkAction.OpenProject(it)) },
                         onNew = { place.overlay = WorkOverlay.NewProject }.takeIf { work.mayLead },
-                        padding = padding,
+                        padding = inner,
                         refresh = refresh
                     )
 
-                    WorkSection.Calendar -> CalendarSection(work, place, onAction, padding, refresh)
+                    WorkSection.Calendar -> CalendarSection(work, place, onAction, inner, refresh)
                 }
             }
         }

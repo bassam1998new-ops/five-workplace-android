@@ -3,7 +3,6 @@ package space.thefive.workplace.feature.now
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
@@ -19,6 +18,7 @@ import space.thefive.workplace.core.shell.WorkplaceShell
 import space.thefive.workplace.core.shell.rememberNavigator
 import space.thefive.workplace.core.testing.Look
 import space.thefive.workplace.core.testing.PhoneRule
+import space.thefive.workplace.feature.now.samples.meSample
 import space.thefive.workplace.feature.now.samples.nowSample
 
 /** On a phone of the usual height the page is longer than the screen, with an invitation as its last row. */
@@ -30,12 +30,12 @@ class NowScrollTest(look: Look) {
     val rules: RuleChain = RuleChain.outerRule(PhoneRule(look)).around(compose)
 
     @Test
-    fun `the last row can be scrolled clear of Dina`() {
+    fun `the last row can be scrolled clear of the tabs`() {
         compose.setContent {
             WorkplaceTheme(calmMotion = true) {
                 WorkplaceShell(rememberNavigator(), offline = false) {
                     val sample = nowSample()
-                    NowPage(PageState.Ready(sample.copy(events = sample.events.take(1))), onAction = {})
+                    NowPage(PageState.Ready(sample.copy(events = sample.events.take(1))), meSample(), onAction = {})
                 }
             }
         }
@@ -44,10 +44,10 @@ class NowScrollTest(look: Look) {
             compose.waitForIdle()
         }
         val accept = compose.onNodeWithText("Accept").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        val dina = compose.onNodeWithContentDescription("Ask Dina").assertIsDisplayed().fetchSemanticsNode()
+        val tabs = compose.onNodeWithText("Office").assertIsDisplayed().fetchSemanticsNode()
 
         compose.onNodeWithText("need you").assertDoesNotExist()
-        assertThat(accept.bottom).isAtMost(dina.boundsInRoot.top)
+        assertThat(accept.bottom).isAtMost(tabs.boundsInRoot.top)
     }
 
     companion object {

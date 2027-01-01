@@ -27,16 +27,17 @@ import androidx.graphics.shapes.RoundedPolygon
 import space.thefive.workplace.core.design.LARGE_TEXT
 import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.Sizes
-import space.thefive.workplace.core.design.SoftColour
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceEvent
+import space.thefive.workplace.core.design.WorkplaceIconButton
+import space.thefive.workplace.core.design.WorkplacePictureMessage
 import space.thefive.workplace.core.design.WorkplaceSectionTitle
 import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.numberText
 import space.thefive.workplace.core.design.rememberMorphingShape
 import space.thefive.workplace.core.design.timeText
 import space.thefive.workplace.core.shell.AccountButton
-import space.thefive.workplace.core.shell.MainAction
+import space.thefive.workplace.core.shell.DinaButton
 import space.thefive.workplace.core.shell.PageContent
 import space.thefive.workplace.core.shell.PageList
 import space.thefive.workplace.core.shell.PageRefresh
@@ -45,29 +46,25 @@ import space.thefive.workplace.core.shell.TabPage
 
 /** What needs the person, decided with one thumb, and then what is next today. */
 @Composable
-fun NowPage(state: PageState<NowValues>, onAction: (NowAction) -> Unit, modifier: Modifier = Modifier) {
-    val values = (state as? PageState.Ready)?.value
+fun NowPage(state: PageState<NowValues>, me: NowPerson, onAction: (NowAction) -> Unit, modifier: Modifier = Modifier) {
     TabPage(
         title = stringResource(R.string.now_app),
         modifier = modifier,
-        action = if (values == null || values.firstDay != null) {
-            null
-        } else {
-            MainAction(
-                text = stringResource(R.string.now_ask_dina),
-                icon = DesignR.drawable.design_ic_auto_awesome,
-                colour = SoftColour.Lilac,
-                onClick = { onAction(NowAction.AskDina) }
-            )
-        },
+        wordmark = true,
         tools = {
-            if (values != null) AccountButton(values.me, values.presence, { onAction(NowAction.OpenAccount) })
+            WorkplaceIconButton(
+                icon = DesignR.drawable.design_ic_notifications,
+                name = stringResource(R.string.now_notifications),
+                onClick = { onAction(NowAction.OpenNotifications) }
+            )
+            DinaButton(onClick = { onAction(NowAction.AskDina) })
+            AccountButton(me.face, me.presence, { onAction(NowAction.OpenAccount) })
         }
     ) { padding ->
-        PageContent(state, padding) { now ->
+        PageContent(state, padding, loading = { NowBones(it) }) { now, inner ->
             val refreshing = (state as? PageState.Ready)?.refreshing == true
             PageList(
-                padding = padding,
+                padding = inner,
                 spacing = Spacing.small,
                 refresh = PageRefresh(refreshing) { onAction(NowAction.Refresh) }
             ) {
@@ -156,15 +153,17 @@ private val CountShapes = listOf(
 @Composable
 private fun AllClear(next: WorkplaceEvent?, modifier: Modifier = Modifier) {
     val start = next?.start
-    Greeting(
+    WorkplacePictureMessage(
+        picture = DesignR.drawable.design_dina_celebrate,
         title = stringResource(R.string.now_all_clear),
+        modifier = modifier,
         text = if (next == null || start == null) {
-            stringResource(R.string.now_nothing_else)
+            null
         } else {
             stringResource(R.string.now_next_is, next.title, timeText(start))
         },
-        icon = DesignR.drawable.design_ic_check,
-        colour = SoftColour.Mint,
-        modifier = modifier
+        pictureSize = Sizes.picture,
+        top = Spacing.section,
+        scrolls = false
     )
 }
