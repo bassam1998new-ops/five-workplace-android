@@ -47,4 +47,10 @@
     <string name="shell_next_try_and_check">Next try in %1$s · last check %2$s</string>
     <string name="shell_next_try">Next try in %1$s</string>
     <string name="shell_last_check">Last check %1$s</string>
+    <string name="shell_slow">This takes longer than usual</string>
+    <string name="shell_you_are_offline">You are offline</string>
+    <string name="shell_not_saved">It is not saved on this phone</string>
+    <!-- %s is a time of the day -->
+    <string name="shell_saved_at">Offline. Saved at %s</string>
+    <string name="shell_ask_dina">Ask Dina</string>
 </resources>

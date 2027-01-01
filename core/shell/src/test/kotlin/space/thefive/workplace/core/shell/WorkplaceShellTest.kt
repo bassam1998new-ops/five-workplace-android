@@ -227,7 +227,7 @@ class WorkplaceShellTest {
         var state by mutableStateOf<PageState<String>>(PageState.Loading)
         compose.setContent {
             WorkplaceTheme(calmMotion = true) {
-                InnerPage("Task", onBack = {}) { padding -> PageContent(state, padding) { Text(it) } }
+                InnerPage("Task", onBack = {}) { padding -> PageContent(state, padding) { text, _ -> Text(text) } }
             }
         }
         compose.onNodeWithContentDescription("Loading").assertIsDisplayed()

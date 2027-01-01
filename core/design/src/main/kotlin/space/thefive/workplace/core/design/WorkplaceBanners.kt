@@ -20,34 +20,55 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 
-/** A floating notice at the top of the screen, such as confirmation that links now open in the app. */
+/**
+ * A floating notice at the top of the screen, such as confirmation that links now open in the app.
+ *
+ * @param colour null for the plain colour of raised things; its icon then stands on yellow.
+ * @param action a button under the words.
+ */
 @Composable
 fun WorkplaceTopBanner(
     text: String,
     @DrawableRes icon: Int,
     modifier: Modifier = Modifier,
-    colour: SoftColour = SoftColour.Mint
+    colour: SoftColour? = SoftColour.Mint,
+    action: WindowAction? = null
 ) {
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            .semantics(mergeDescendants = action == null) { liveRegion = LiveRegionMode.Polite },
         shape = RoundedCornerShape(Corners.group),
-        color = colour.background,
-        contentColor = colour.content,
+        color = colour?.background ?: WorkplaceTheme.colours.raised,
+        contentColor = colour?.content ?: WorkplaceTheme.colours.text,
         shadowElevation = Sizes.bannerElevation
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.medium),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            WorkplaceVeilTile(icon = icon)
-            Text(
-                text = text,
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleSmall
-            )
+        Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (colour == null) {
+                    WorkplaceRoundedTile(icon, SoftColour.Butter, small = true)
+                } else {
+                    WorkplaceVeilTile(icon)
+                }
+                Text(
+                    text = text,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleSmall
+                )
+            }
+            if (action != null) {
+                WorkplaceButton(
+                    text = action.text,
+                    onClick = action.onClick,
+                    modifier = Modifier.fillMaxWidth(),
+                    kind = WorkplaceButtonKind.Quiet,
+                    size = WorkplaceButtonSize.InRow,
+                    enabled = action.enabled
+                )
+            }
         }
     }
 }

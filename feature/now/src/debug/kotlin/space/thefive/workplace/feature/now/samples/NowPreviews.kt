@@ -9,19 +9,19 @@ import space.thefive.workplace.feature.now.NowPage
 
 @Preview(name = "Usual", heightDp = 1200)
 @Composable
-private fun UsualPreview() = PagePreview { NowPage(PageState.Ready(nowSample()), onAction = {}) }
+private fun UsualPreview() = PagePreview { NowPage(PageState.Ready(nowSample()), meSample(), onAction = {}) }
 
 @Preview(name = "Busy", heightDp = 1600)
 @Composable
-private fun BusyPreview() = PagePreview { NowPage(PageState.Ready(busyNowSample()), onAction = {}) }
+private fun BusyPreview() = PagePreview { NowPage(PageState.Ready(busyNowSample()), meSample(), onAction = {}) }
 
 @Preview(name = "All clear")
 @Composable
-private fun ClearPreview() = PagePreview { NowPage(PageState.Ready(clearNowSample()), onAction = {}) }
+private fun ClearPreview() = PagePreview { NowPage(PageState.Ready(clearNowSample()), meSample(), onAction = {}) }
 
 @Preview(name = "First day")
 @Composable
-private fun FirstDayPreview() = PagePreview { NowPage(PageState.Ready(firstDaySample()), onAction = {}) }
+private fun FirstDayPreview() = PagePreview { NowPage(PageState.Ready(firstDaySample()), meSample(), onAction = {}) }
 
 @Preview(name = "Last week's hours")
 @Composable

@@ -30,5 +30,6 @@
     <string name="now_sample_event_three">Supplier call</string>
     <string name="now_sample_event_all">Staff holiday</string>
     <string name="now_sample_room">Garden room</string>
-    <string name="now_sample_problem">Now could not be loaded</string>
+    <string name="now_sample_problem">Your day did not load</string>
+    <string name="now_sample_problem_again">Your day did not load again</string>
 </resources>

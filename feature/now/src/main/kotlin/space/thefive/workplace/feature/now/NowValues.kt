@@ -6,6 +6,10 @@ import space.thefive.workplace.core.design.Face
 import space.thefive.workplace.core.design.Presence
 import space.thefive.workplace.core.design.WorkplaceEvent
 
+/** Who uses the app, for the bar. It is there also while the page loads. */
+@Immutable
+data class NowPerson(val face: Face, val presence: Presence)
+
 /**
  * What Now shows.
  *
@@ -16,8 +20,6 @@ import space.thefive.workplace.core.design.WorkplaceEvent
  */
 @Immutable
 data class NowValues(
-    val me: Face,
-    val presence: Presence,
     val live: LiveMeeting? = null,
     val decisions: List<Decision> = emptyList(),
     val tasks: List<NowTask> = emptyList(),
@@ -86,6 +88,8 @@ sealed interface NowAction {
     data object OpenAccount : NowAction
 
     data object AskDina : NowAction
+
+    data object OpenNotifications : NowAction
 
     data class WalkOver(val meeting: String) : NowAction
 

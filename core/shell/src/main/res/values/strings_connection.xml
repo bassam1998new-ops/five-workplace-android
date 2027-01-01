@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shell_offline_title">You are offline.</string>
+    <string name="shell_offline_text">Changes send when you are back.</string>
+    <string name="shell_checking">Checking…</string>
+    <string name="shell_back_online">Back online</string>
+    <string name="shell_see_them">See them</string>
+    <string name="shell_restart">Restart</string>
+    <string name="shell_update">Update</string>
+    <string name="shell_update_now">Update now</string>
+    <string name="shell_later">Later</string>
+    <string name="shell_hide">Hide</string>
+    <string name="shell_ok">OK</string>
+    <string name="shell_version">Version %1$s</string>
+    <string name="shell_percent">%1$s%%</string>
+    <string name="shell_update_looking">Checking for updates…</string>
+    <string name="shell_update_found">A new version is ready</string>
+    <string name="shell_update_size">%1$s · %2$s MB</string>
+    <string name="shell_update_downloading">Downloading the update</string>
+    <string name="shell_update_part">%1$s%% of %2$s MB</string>
+    <string name="shell_update_ready">Update ready</string>
+    <string name="shell_update_after_call">Update ready. It installs after your call.</string>
+    <string name="shell_update_failed">Couldn\'t update. Try again.</string>
+    <string name="shell_update_no_room">Not enough room on this phone</string>
+    <string name="shell_update_room_needed">The update needs %1$s MB.</string>
+    <string name="shell_update_free_room">Free up room</string>
+    <string name="shell_update_offline">We look for updates when you are back.</string>
+    <string name="shell_update_newest">You have the newest version</string>
+    <string name="shell_update_installed">Workplace is up to date</string>
+    <string name="shell_update_needed">Please update Workplace.</string>
+    <string name="shell_update_needed_text">This version no longer works.</string>
+    <plurals name="shell_unsent">
+        <item quantity="one">%1$s change waits to be sent</item>
+        <item quantity="other">%1$s changes wait to be sent</item>
+    </plurals>
+</resources>

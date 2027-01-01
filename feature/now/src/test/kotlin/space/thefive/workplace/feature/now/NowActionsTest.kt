@@ -9,7 +9,6 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -32,6 +31,7 @@ import space.thefive.workplace.feature.now.samples.firstDaySample
 import space.thefive.workplace.feature.now.samples.hoursPageSample
 import space.thefive.workplace.feature.now.samples.hoursSample
 import space.thefive.workplace.feature.now.samples.lateSample
+import space.thefive.workplace.feature.now.samples.meSample
 import space.thefive.workplace.feature.now.samples.nowSample
 import space.thefive.workplace.feature.now.samples.nowWith
 import space.thefive.workplace.feature.now.samples.questionSample
@@ -48,13 +48,19 @@ class NowActionsTest {
     private val did = mutableListOf<NowAction>()
 
     @Test
-    fun `opens the account and Dina, and walks over to the meeting`() {
+    fun `opens the account, the notifications and Dina, and walks over to the meeting`() {
         show { nowSample() }
         press("Your account")
+        press("Notifications")
         press("Ask Dina")
         press("Walk over")
 
-        assertDid(NowAction.OpenAccount, NowAction.AskDina, NowAction.WalkOver("live"))
+        assertDid(
+            NowAction.OpenAccount,
+            NowAction.OpenNotifications,
+            NowAction.AskDina,
+            NowAction.WalkOver("live")
+        )
     }
 
     @Test
@@ -137,13 +143,12 @@ class NowActionsTest {
     }
 
     @Test
-    fun `the first day leads to the chat and the office, and asks for nothing else`() {
+    fun `the first day leads to the chat and the office`() {
         show { firstDaySample() }
         press("Say hello")
         press("Look around the office")
 
         assertDid(NowAction.TakeFirstStep(FirstStep.SayHello), NowAction.TakeFirstStep(FirstStep.LookAround))
-        compose.onNodeWithContentDescription("Ask Dina").assertDoesNotExist()
     }
 
     @Test
@@ -175,7 +180,7 @@ class NowActionsTest {
     }
 
     private fun show(values: @Composable () -> NowValues) = compose.setContent {
-        WorkplaceTheme(calmMotion = true) { NowPage(PageState.Ready(values()), onAction = { did += it }) }
+        WorkplaceTheme(calmMotion = true) { NowPage(PageState.Ready(values()), meSample(), onAction = { did += it }) }
     }
 
     private fun press(name: String) {

@@ -40,7 +40,7 @@ class ShellPicturesTest(private val look: Look) {
     fun `a tab with a timer and a problem`() = draw("problem") {
         val problem = PageState.Problem(sample("The list could not be loaded", "تعذر تحميل القائمة"), onRetry = {})
         WorkplaceShell(rememberNavigator(), offline = false, timer = timer()) {
-            TabPage(sample("Work", "العمل")) { padding -> PageContent(problem, padding) {} }
+            TabPage(sample("Work", "العمل")) { padding -> PageContent(problem, padding) { _, _ -> } }
         }
     }
 
@@ -54,7 +54,7 @@ class ShellPicturesTest(private val look: Look) {
     @Test
     fun `a page the person may not see`() = draw("no-access") {
         InnerPage(sample("Project", "المشروع"), onBack = {}) { padding ->
-            PageContent(PageState.NotAllowed, padding) {}
+            PageContent(PageState.NotAllowed, padding) { _, _ -> }
         }
     }
 

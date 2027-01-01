@@ -73,7 +73,7 @@ fun ConnectsPage(
         modifier = modifier,
         largeTitle = false
     ) { padding ->
-        PageContent(state, padding) { values -> PageList(padding) { connects(values, onAction) } }
+        PageContent(state, padding) { values, inner -> PageList(inner) { connects(values, onAction) } }
     }
 }
 

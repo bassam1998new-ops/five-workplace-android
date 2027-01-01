@@ -30,5 +30,6 @@
     <string name="now_sample_event_three">مكالمة المورّد</string>
     <string name="now_sample_event_all">عطلة الموظفين</string>
     <string name="now_sample_room">غرفة الحديقة</string>
-    <string name="now_sample_problem">تعذر تحميل الصفحة</string>
+    <string name="now_sample_problem">تعذّر تحميل يومك</string>
+    <string name="now_sample_problem_again">تعذّر تحميل يومك مرة أخرى</string>
 </resources>

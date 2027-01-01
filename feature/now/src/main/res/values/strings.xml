@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="now_app">The Five</string>
-    <string name="now_ask_dina">Ask Dina</string>
+    <string name="now_notifications">Notifications</string>
     <string name="now_live">Live %1$s</string>
     <string name="now_walk_over">Walk over</string>
     <string name="now_ready">Ready to check</string>
@@ -21,7 +21,6 @@
     <string name="now_send">Send %1$s</string>
     <string name="now_all_clear">All clear</string>
     <string name="now_next_is">Next is %1$s at %2$s</string>
-    <string name="now_nothing_else">Nothing else today</string>
     <string name="now_next_today">Next today</string>
     <string name="now_done">Done: %1$s</string>
     <string name="now_welcome">Welcome, %1$s</string>

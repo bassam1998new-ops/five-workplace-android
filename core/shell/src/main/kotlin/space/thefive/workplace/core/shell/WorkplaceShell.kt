@@ -25,6 +25,7 @@ import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -39,12 +40,16 @@ import androidx.navigation3.ui.NavDisplay
 import space.thefive.workplace.core.design.LARGE_TEXT
 import space.thefive.workplace.core.design.Spacing
 import space.thefive.workplace.core.design.WorkplaceBadge
+import space.thefive.workplace.core.design.WorkplaceSnackbarHost
+import space.thefive.workplace.core.design.WorkplaceSnackbarState
 import space.thefive.workplace.core.design.WorkplaceTheme
 
 /**
  * The frame around every page: the tabs, the line of a running call or timer, and moving between pages.
  *
  * @param waiting how many things wait for the person in a tab, shown on it.
+ * @param unsent what the person changed and the app could not send yet.
+ * @param messages the short messages at the bottom of any page.
  * @param page draws a page. It is asked again whenever one opens.
  */
 @Composable
@@ -55,10 +60,13 @@ fun WorkplaceShell(
     call: RunningCall? = null,
     timer: RunningTimer? = null,
     waiting: Map<Tab, Int> = emptyMap(),
+    unsent: Unsent? = null,
+    messages: WorkplaceSnackbarState = remember { WorkplaceSnackbarState() },
     page: @Composable (NavKey) -> Unit
 ) {
     Scaffold(
         modifier = modifier,
+        snackbarHost = { WorkplaceSnackbarHost(messages) },
         bottomBar = {
             AnimatedVisibility(
                 visible = navigator.atHome,
@@ -80,6 +88,7 @@ fun WorkplaceShell(
     ) { padding ->
         CompositionLocalProvider(LocalOffline provides offline) {
             Pages(navigator, Modifier.padding(padding).consumeWindowInsets(padding), page)
+            ConnectionNotice(offline, unsent)
         }
     }
 }

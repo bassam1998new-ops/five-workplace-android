@@ -45,10 +45,10 @@ fun RepliesPage(
             if (values != null) MessageComposer(values.writing, stringResource(R.string.chat_reply), place, onAction)
         }
     ) { padding ->
-        PageContent(state, padding) { thread ->
+        PageContent(state, padding) { thread, inner ->
             val list = rememberLazyListState()
             FollowNewest(list, thread.replies.lastOrNull(), typing = false)
-            PageList(padding = padding, list = list, spacing = Spacing.none, fromEnd = true) {
+            PageList(padding = inner, list = list, spacing = Spacing.none, fromEnd = true) {
                 item(key = "end") { Spacer(Modifier.height(Spacing.small)) }
                 items(thread.replies.asReversed(), key = { "message ${it.id}" }) {
                     ThreadMessage(it, thread.playing, place, onAction, Modifier.animateItem())

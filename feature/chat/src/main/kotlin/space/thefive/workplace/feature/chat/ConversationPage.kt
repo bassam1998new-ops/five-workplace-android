@@ -115,15 +115,15 @@ internal fun ConversationPage(
             if (values != null) MessageComposer(values.writing, writeTo(values), place, onAction)
         }
     ) { padding ->
-        PageContent(state, padding) { chat ->
+        PageContent(state, padding) { chat, inner ->
             if (chat.messages.isEmpty() && chat.typing == null) {
                 WorkplaceEmpty(
                     title = stringResource(R.string.chat_say_hello),
-                    modifier = Modifier.padding(padding).fillMaxSize(),
+                    modifier = Modifier.padding(inner).fillMaxSize(),
                     picture = { PagePicture(DesignR.drawable.design_ic_waving_hand, colour = SoftColour.Lilac) }
                 )
             } else {
-                Messages(chat, place, onAction, padding)
+                Messages(chat, place, onAction, inner)
             }
         }
     }
