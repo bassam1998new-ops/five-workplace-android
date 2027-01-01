@@ -1,6 +1,7 @@
 package space.thefive.workplace.core.design
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,24 +51,19 @@ fun WorkplaceChip(
     mark: ChipMark? = null,
     colour: SoftColour? = null
 ) {
-    val colours = WorkplaceTheme.colours
     val on = selected == true
-    val container = when {
-        on -> colours.action
-        colour != null -> colour.background
-        else -> Color.Transparent
-    }
-    val content = when {
-        on -> colours.onAction
-        colour != null -> colour.content
-        else -> colours.text
-    }
+    val (container, content) = chipColours(on, colour)
     val press = when {
         onClick == null -> Modifier.semantics(mergeDescendants = true) {}
         selected == null -> Modifier.clickable(role = Role.Button, onClick = onClick)
         else -> Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
     }
-    val shape = RoundedCornerShape(if (mark?.face != null) Corners.medium else Corners.small)
+    val corner by animateDpAsState(
+        targetValue = if (on || mark?.face != null) Corners.medium else Corners.chip,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+        label = "chip corner"
+    )
+    val shape = RoundedCornerShape(corner.coerceAtLeast(Corners.none))
     Row(
         modifier = modifier
             .minimumInteractiveComponentSize()
@@ -74,14 +71,18 @@ fun WorkplaceChip(
             .clip(shape)
             .background(container)
             .then(
-                if (on || colour != null) Modifier else Modifier.border(BorderStroke(Sizes.line, colours.line), shape)
+                if (on || colour != null) {
+                    Modifier
+                } else {
+                    Modifier.border(BorderStroke(Sizes.line, WorkplaceTheme.colours.line), shape)
+                }
             )
             .then(press)
             .padding(
                 start = if (mark?.face != null) Spacing.tiny else Spacing.medium,
                 end = Spacing.medium,
-                top = Spacing.tiny,
-                bottom = Spacing.tiny
+                top = Spacing.hair,
+                bottom = Spacing.hair
             ),
         horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
         verticalAlignment = Alignment.CenterVertically
@@ -91,12 +92,23 @@ fun WorkplaceChip(
             Icon(
                 painterResource(icon),
                 contentDescription = null,
-                modifier = Modifier.size(Sizes.iconSmall),
+                modifier = Modifier.size(Sizes.chipIcon),
                 tint = content
             )
         }
         if (mark?.face != null) FaceArt(mark.face, Sizes.faceChip)
         Text(text = text, color = content, style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+/** What fills a chip, and the colour of its words on it. */
+@Composable
+private fun chipColours(on: Boolean, colour: SoftColour?): Pair<Color, Color> {
+    val colours = WorkplaceTheme.colours
+    return when {
+        on -> colours.action to colours.onAction
+        colour != null -> colour.background to colour.content
+        else -> Color.Transparent to colours.text
     }
 }
 

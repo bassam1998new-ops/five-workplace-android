@@ -17,11 +17,16 @@ fun WorkplaceSectionTitle(text: String, modifier: Modifier = Modifier, count: St
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = Spacing.page, end = Spacing.page, top = Spacing.large, bottom = Spacing.small)
+            .padding(start = Spacing.page, end = Spacing.page, top = Spacing.large, bottom = Spacing.tiny)
             .semantics(mergeDescendants = true) { heading() },
         horizontalArrangement = Arrangement.spacedBy(Spacing.small)
     ) {
-        Text(text = text, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = text,
+            modifier = Modifier.weight(1f),
+            color = WorkplaceTheme.colours.textQuiet,
+            style = MaterialTheme.typography.labelLarge
+        )
         if (count != null) {
             Text(
                 text = count,

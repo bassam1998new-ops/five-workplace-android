@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.WorkplaceButton
 import space.thefive.workplace.core.design.WorkplaceButtonRow
+import space.thefive.workplace.core.design.WorkplaceButtonSize
 import space.thefive.workplace.core.design.WorkplaceStatusLayout
 import space.thefive.workplace.core.design.WorkplaceTheme
 import space.thefive.workplace.core.design.elapsedText
@@ -59,7 +60,11 @@ fun SignedOutNotFoundPage(onSignIn: () -> Unit, modifier: Modifier = Modifier, o
             text = stringResource(R.string.shell_not_found_text),
             modifier = Modifier.padding(padding)
         ) {
-            WorkplaceButton(text = stringResource(R.string.shell_sign_in), onClick = onSignIn)
+            WorkplaceButton(
+                text = stringResource(R.string.shell_sign_in),
+                onClick = onSignIn,
+                size = WorkplaceButtonSize.OnPage
+            )
         }
     }
 }

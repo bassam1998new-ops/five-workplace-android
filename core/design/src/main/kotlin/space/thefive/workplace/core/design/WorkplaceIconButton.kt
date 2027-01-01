@@ -12,6 +12,7 @@ import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.IconToggleButtonShapes
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,7 +40,7 @@ fun WorkplaceIconButton(
     IconButton(
         onClick = onClick,
         shapes = IconButtonShapes(shape = CircleShape, pressedShape = RoundedCornerShape(Corners.pressed)),
-        modifier = modifier.size(Sizes.touch),
+        modifier = modifier.minimumInteractiveComponentSize().size(Sizes.iconButton),
         enabled = enabled,
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = container,
@@ -72,9 +73,9 @@ fun WorkplaceIconToggleButton(
         shapes = IconToggleButtonShapes(
             shape = CircleShape,
             pressedShape = RoundedCornerShape(Corners.pressed),
-            checkedShape = RoundedCornerShape(Corners.switchedOn)
+            checkedShape = RoundedCornerShape(Corners.small)
         ),
-        modifier = modifier.size(Sizes.touch),
+        modifier = modifier.minimumInteractiveComponentSize().size(Sizes.iconButton),
         enabled = enabled,
         colors = IconButtonDefaults.iconToggleButtonColors(
             containerColor = colours.field,

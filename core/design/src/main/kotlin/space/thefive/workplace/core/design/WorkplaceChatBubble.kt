@@ -305,7 +305,7 @@ private fun Reactions(
             ) {
                 Box(
                     modifier = Modifier
-                        .widthIn(min = Sizes.buttonSmall)
+                        .widthIn(min = Sizes.iconButton)
                         .heightIn(min = Sizes.pill + Spacing.tiny)
                         .padding(horizontal = Spacing.medium),
                     contentAlignment = Alignment.Center
