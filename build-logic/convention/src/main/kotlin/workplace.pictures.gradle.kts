@@ -1,5 +1,5 @@
+// Apply after workplace.app or workplace.library, which bring the tests this adds to.
 plugins {
-    id("com.android.library")
     id("io.github.takahirom.roborazzi")
 }
 
@@ -8,6 +8,6 @@ roborazzi {
 }
 
 dependencies {
-    testImplementation(catalog.library("roborazzi"))
-    testImplementation(catalog.library("roborazzi-compose"))
+    "testImplementation"(catalog.library("roborazzi"))
+    "testImplementation"(catalog.library("roborazzi-compose"))
 }
