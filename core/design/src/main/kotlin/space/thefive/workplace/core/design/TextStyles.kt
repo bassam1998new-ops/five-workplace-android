@@ -38,11 +38,14 @@ internal val LargeButtonStyle = style(16.sp, 20.sp, 550)
 /** The words typed in a [WorkplaceTextField]. */
 internal val FieldStyle = style(16.sp, 22.sp, 500)
 
-/** The words typed in a field on a page for signing in. */
-internal val SignInFieldStyle = style(16.sp, 22.sp, 400)
+/** The words typed in a low field: alone on a page, or above a list. */
+internal val LowFieldStyle = style(16.sp, 22.sp, 400)
 
 /** A digit in a [WorkplaceCodeField]. */
 internal val DigitStyle = style(22.sp, 28.sp, 650)
+
+/** The hour and the minutes in a [WorkplaceTimeWindow]. */
+internal val TimeStyle = style(36.sp, 40.sp, 650)
 
 /** A line of [WorkplacePoints]. */
 internal val PointStyle = style(16.sp, 22.sp, 400)

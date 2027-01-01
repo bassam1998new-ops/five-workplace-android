@@ -1,5 +1,6 @@
 package space.thefive.workplace.core.design
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,14 +21,19 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 
-/** A field of a form that is filled by picking: it shows what is [chosen], and pressing it opens the choices. */
+/**
+ * A field of a form that is filled by picking: it shows what is [chosen], and pressing it opens the choices.
+ *
+ * @param icon says what opens: a list, or the days.
+ */
 @Composable
 fun WorkplaceSelect(
     label: String,
     chosen: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    @DrawableRes icon: Int = R.drawable.design_ic_expand_more
 ) {
     val colours = WorkplaceTheme.colours
     FieldFrame(label = label, problem = null, enabled = enabled, modifier = modifier) {
@@ -45,7 +51,7 @@ fun WorkplaceSelect(
         ) {
             Text(text = chosen, modifier = Modifier.weight(1f), color = colours.text, style = FieldStyle)
             Icon(
-                painterResource(R.drawable.design_ic_expand_more),
+                painterResource(icon),
                 contentDescription = null,
                 modifier = Modifier.size(Sizes.iconSmall),
                 tint = colours.text

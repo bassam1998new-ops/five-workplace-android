@@ -70,7 +70,7 @@ fun WorkplaceTextField(
     var focused by remember { mutableStateOf(false) }
     // Words in the other direction, such as an email in Arabic, still stand on the side of the label.
     val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
-    val style = if (look == FieldLook.SignIn) SignInFieldStyle else FieldStyle
+    val style = if (look == FieldLook.Low) LowFieldStyle else FieldStyle
     FieldFrame(label = label, problem = problem, enabled = enabled, modifier = modifier) {
         BasicTextField(
             value = text,
@@ -124,8 +124,8 @@ private fun FieldBox(
     content: @Composable BoxScope.() -> Unit
 ) {
     val colours = WorkplaceTheme.colours
-    val signIn = look == FieldLook.SignIn
-    val corner = if (signIn) Corners.pressed else Corners.medium
+    val low = look == FieldLook.Low
+    val corner = if (low) Corners.pressed else Corners.medium
     val shape = RoundedCornerShape(corner)
     val filled = if (look == FieldLook.Plain) {
         Modifier.padding(horizontal = Spacing.tiny)
@@ -134,11 +134,11 @@ private fun FieldBox(
             .then(if (focused) Modifier.focusRing(colours.good, corner) else Modifier)
             .background(colours.field, shape)
             .then(if (wrong) Modifier.border(Sizes.stroke, colours.urgent, shape) else Modifier)
-            .padding(horizontal = if (signIn) Spacing.large else Spacing.fieldSide)
+            .padding(horizontal = if (low) Spacing.large else Spacing.fieldSide)
     }
     val height = when {
         tall -> Sizes.fieldTall
-        signIn -> Sizes.buttonLarge
+        low -> Sizes.buttonLarge
         else -> Sizes.field
     }
     Box(

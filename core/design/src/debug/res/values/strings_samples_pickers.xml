@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_pick_until">Access ends on</string>
+    <string name="design_sample_pick_ends">To</string>
+    <string name="design_sample_pick_length">4 h</string>
+    <string name="design_sample_pick_before">The end must be after the start</string>
+    <string name="design_sample_pick_zone">Time zone</string>
+    <string name="design_sample_pick_cairo">Cairo, UTC+2</string>
+    <string name="design_sample_pick_berlin">Berlin, UTC+1</string>
+    <string name="design_sample_pick_dubai">Dubai, UTC+4</string>
+    <string name="design_sample_pick_lead">Who leads</string>
+    <string name="design_sample_pick_sam">Sam Park</string>
+    <string name="design_sample_pick_sam_work">Head cook</string>
+    <string name="design_sample_pick_lee">Lee Moore</string>
+    <string name="design_sample_pick_lee_work">Waiter</string>
+    <string name="design_sample_pick_photos">Photos</string>
+    <string name="design_sample_pick_photo">Photo %1$s</string>
+    <string name="design_sample_pick_leave">Leave without saving?</string>
+    <string name="design_sample_pick_leave_text">What you typed will be lost.</string>
+    <string name="design_sample_pick_leave_yes">Leave</string>
+    <string name="design_sample_pick_leave_no">Keep editing</string>
+</resources>

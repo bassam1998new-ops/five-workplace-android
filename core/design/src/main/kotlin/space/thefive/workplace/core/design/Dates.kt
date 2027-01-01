@@ -88,3 +88,21 @@ fun timeSpanText(start: LocalTime, end: LocalTime, place: String? = null): Strin
 } else {
     stringResource(R.string.design_time_span_in, timeText(start), timeText(end), place)
 }
+
+/** The hour alone: 2, or 14 when the phone uses the 24-hour clock. */
+@Composable
+internal fun hourText(time: LocalTime): String =
+    formatter(if (DateFormat.is24HourFormat(LocalContext.current)) "H" else "h").format(time)
+
+@Composable
+internal fun minuteText(time: LocalTime): String = formatter("mm").format(time)
+
+/** AM or PM. */
+@Composable
+internal fun halfOfDayText(afternoon: Boolean): String =
+    formatter("a").format(if (afternoon) LocalTime.NOON else LocalTime.MIDNIGHT)
+
+/** Thu, Nov 26, 2026, in the order the language uses. */
+@Composable
+internal fun fullDateText(day: LocalDate): String =
+    formatter(DateFormat.getBestDateTimePattern(locale(), "EEEdMMMMyyyy")).format(day)

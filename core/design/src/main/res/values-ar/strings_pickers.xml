@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_set">تحديد</string>
+    <string name="design_cancel">إلغاء</string>
+    <string name="design_pick_a_day">اختيار يوم</string>
+    <string name="design_search">بحث</string>
+    <string name="design_nothing_with">لا نتائج لـ«%1$s»</string>
+    <string name="design_hour_later">ساعة لاحقًا</string>
+    <string name="design_hour_earlier">ساعة أبكر</string>
+    <string name="design_minutes_later">دقائق لاحقًا</string>
+    <string name="design_minutes_earlier">دقائق أبكر</string>
+</resources>

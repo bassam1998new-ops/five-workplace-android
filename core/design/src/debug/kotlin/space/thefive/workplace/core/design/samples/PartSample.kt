@@ -35,4 +35,4 @@ val partSamples: List<PartSample> = listOf(
     formSample,
     signInSample,
     moveSheetSample
-) + surfaceSamples
+) + pickerSamples + surfaceSamples

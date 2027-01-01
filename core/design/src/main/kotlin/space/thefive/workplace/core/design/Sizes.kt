@@ -24,6 +24,7 @@ object Spacing {
     val large: Dp = 16.dp
     val fieldSide: Dp = 17.dp
     val page: Dp = 16.dp
+    val window: Dp = 24.dp
     val section: Dp = 28.dp
 }
 
@@ -42,6 +43,7 @@ object Sizes {
     val row: Dp = 68.dp
     val faceBar: Dp = 32.dp
     val faceSmall: Dp = 34.dp
+    val facePicked: Dp = 40.dp
     val face: Dp = 50.dp
     val faceTiny: Dp = 28.dp
     val faceLarge: Dp = 132.dp

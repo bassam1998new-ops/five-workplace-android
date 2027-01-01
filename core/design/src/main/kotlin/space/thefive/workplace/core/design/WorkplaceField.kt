@@ -12,8 +12,11 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 
-/** Where a field stands: in a form, on a page for signing in, or in a list, where it has no fill and no ring. */
-enum class FieldLook { Form, SignIn, Plain }
+/**
+ * Where a field stands: in a form; alone on a page or above a list, where it is a little lower; or in a list, where it
+ * has no fill and no ring.
+ */
+enum class FieldLook { Form, Low, Plain }
 
 /** What is written in a field. It decides which keyboard opens. */
 enum class FieldKind(internal val keyboard: KeyboardType, internal val capitals: KeyboardCapitalization) {

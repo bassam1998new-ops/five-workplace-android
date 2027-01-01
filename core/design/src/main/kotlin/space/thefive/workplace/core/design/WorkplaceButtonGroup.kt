@@ -35,13 +35,16 @@ private const val CHOSEN_WEIGHT = 1.2f
 /**
  * Pick one of two to four choices. They share a line, the chosen one rounder and a little wider; when a word
  * would no longer fit, as at the largest text size, they stack.
+ *
+ * @param low for a small window, where there is less room.
  */
 @Composable
 fun WorkplaceButtonGroup(
     choices: List<WorkplaceChoice>,
     chosen: Int,
     onChoose: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    low: Boolean = false
 ) {
     require(choices.size in 2..4) { "a button group holds two to four choices" }
     val word = widestWordWidth(choices.map { it.text }, MaterialTheme.typography.labelLarge)
@@ -63,6 +66,7 @@ fun WorkplaceButtonGroup(
                         choice = choice,
                         chosen = index == chosen,
                         onChoose = { onChoose(index) },
+                        low = low,
                         shapes = connectedShapes(index, choices.size, stacked = false),
                         modifier = Modifier.weight(weight).fillMaxHeight()
                     )
@@ -78,6 +82,7 @@ fun WorkplaceButtonGroup(
                         choice = choice,
                         chosen = index == chosen,
                         onChoose = { onChoose(index) },
+                        low = low,
                         shapes = connectedShapes(index, choices.size, stacked = true),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -92,6 +97,7 @@ private fun Choice(
     choice: WorkplaceChoice,
     chosen: Boolean,
     onChoose: () -> Unit,
+    low: Boolean,
     shapes: ToggleButtonShapes,
     modifier: Modifier = Modifier
 ) {
@@ -99,7 +105,10 @@ private fun Choice(
     ToggleButton(
         checked = chosen,
         onCheckedChange = { onChoose() },
-        modifier = modifier.heightIn(min = Sizes.choice).semantics { role = Role.RadioButton },
+        modifier = modifier.heightIn(min = if (low) Sizes.buttonSmall else Sizes.choice).semantics {
+            role =
+                Role.RadioButton
+        },
         shapes = shapes,
         colors = ToggleButtonDefaults.toggleButtonColors(
             containerColor = colours.field,
@@ -108,7 +117,7 @@ private fun Choice(
             checkedContentColor = colours.onAction
         ),
         elevation = null,
-        contentPadding = PaddingValues(horizontal = Spacing.small, vertical = Spacing.small)
+        contentPadding = PaddingValues(horizontal = Spacing.small, vertical = if (low) Spacing.tiny else Spacing.small)
     ) {
         ButtonLabel(choice.text, choice.icon, gap = Spacing.tiny)
     }

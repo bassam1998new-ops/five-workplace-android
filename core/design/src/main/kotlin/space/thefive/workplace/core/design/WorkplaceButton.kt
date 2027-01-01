@@ -30,8 +30,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 
-/** How much a button asks for: the thing to do, another way, a quiet outline, something urgent, or on a soft card. */
-enum class WorkplaceButtonKind { Main, Quiet, Outlined, Danger, OnSoft }
+/**
+ * How much a button asks for: the thing to do, another way, a quiet outline, only words, something urgent, or on a soft
+ * card.
+ */
+enum class WorkplaceButtonKind { Main, Quiet, Outlined, Text, Danger, OnSoft }
 
 enum class WorkplaceButtonSize(internal val height: Dp, internal val pressedCorner: Dp, internal val side: Dp) {
     Small(Sizes.buttonSmall, Corners.pressed, Spacing.button),
@@ -82,7 +85,7 @@ fun WorkplaceButton(
     val (container, content) = when (kind) {
         WorkplaceButtonKind.Main -> colours.action to colours.onAction
         WorkplaceButtonKind.Quiet -> (if (size.strong) colours.fieldStrong else colours.field) to colours.text
-        WorkplaceButtonKind.Outlined -> Color.Transparent to colours.text
+        WorkplaceButtonKind.Outlined, WorkplaceButtonKind.Text -> Color.Transparent to colours.text
         WorkplaceButtonKind.Danger -> colours.urgent to colours.onUrgent
         WorkplaceButtonKind.OnSoft -> colours.veil to LocalContentColor.current
     }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_pick_until">انتهاء الصلاحية</string>
+    <string name="design_sample_pick_ends">إلى</string>
+    <string name="design_sample_pick_length">4 س</string>
+    <string name="design_sample_pick_before">يجب أن تكون النهاية بعد البداية</string>
+    <string name="design_sample_pick_zone">المنطقة الزمنية</string>
+    <string name="design_sample_pick_cairo">القاهرة، UTC+2</string>
+    <string name="design_sample_pick_berlin">برلين، UTC+1</string>
+    <string name="design_sample_pick_dubai">دبي، UTC+4</string>
+    <string name="design_sample_pick_lead">المسؤول</string>
+    <string name="design_sample_pick_sam">سام بارك</string>
+    <string name="design_sample_pick_sam_work">رئيس الطهاة</string>
+    <string name="design_sample_pick_lee">لي مور</string>
+    <string name="design_sample_pick_lee_work">نادل</string>
+    <string name="design_sample_pick_photos">الصور</string>
+    <string name="design_sample_pick_photo">صورة %1$s</string>
+    <string name="design_sample_pick_leave">الخروج دون حفظ؟</string>
+    <string name="design_sample_pick_leave_text">ستفقد ما كتبته.</string>
+    <string name="design_sample_pick_leave_yes">مغادرة</string>
+    <string name="design_sample_pick_leave_no">متابعة التعديل</string>
+</resources>

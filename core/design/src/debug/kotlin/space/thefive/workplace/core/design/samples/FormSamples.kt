@@ -81,7 +81,7 @@ internal val signInSample = PartSample("sign-in") {
             text = stringResource(R.string.design_sample_form_email_wrong),
             onTextChange = {},
             name = stringResource(R.string.design_sample_form_email),
-            look = FieldLook.SignIn,
+            look = FieldLook.Low,
             kind = FieldKind.Email,
             problem = stringResource(R.string.design_sample_form_email_problem)
         )
@@ -90,7 +90,7 @@ internal val signInSample = PartSample("sign-in") {
             text = "",
             onTextChange = {},
             name = stringResource(R.string.design_sample_form_company),
-            look = FieldLook.SignIn,
+            look = FieldLook.Low,
             kind = FieldKind.Capitals
         )
         WorkplaceCodeField(code = "", onCodeChange = {}, name = code)
