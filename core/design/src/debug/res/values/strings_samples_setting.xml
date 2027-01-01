@@ -4,5 +4,5 @@
     <string name="design_sample_setting_title">Shared folder</string>
     <string name="design_sample_setting_line">Everyone in the team</string>
     <string name="design_sample_setting_good">On</string>
-    <string name="design_sample_setting_button">Change</string>
+    <string name="design_sample_setting_button">Swap it</string>
 </resources>

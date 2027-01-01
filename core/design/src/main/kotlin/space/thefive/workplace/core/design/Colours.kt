@@ -37,6 +37,9 @@ data class WorkplaceColours(
     val mint: Color,
     val peach: Color,
     val sky: Color,
+
+    /** The lighter sky, behind the picture of the office. */
+    val skyPale: Color,
     val lime: Color,
     val cloud: Color,
     val onSoft: Color,
@@ -87,6 +90,7 @@ val DayColours = WorkplaceColours(
     mint = Color(0xFFCBE9D3),
     peach = Color(0xFFF5CBB6),
     sky = Color(0xFFC3D9F1),
+    skyPale = Color(0xFFCFE1F2),
     lime = Color(0xFFD5E39C),
     cloud = Color(0xFFE6E5DF),
     onSoft = Color(0xFF1A1A17),
@@ -130,6 +134,7 @@ val NightColours = WorkplaceColours(
     mint = Color(0xFF2B5238),
     peach = Color(0xFF6B3E2A),
     sky = Color(0xFF2B4B6B),
+    skyPale = Color(0xFF1B2A3A),
     lime = Color(0xFF4C561F),
     cloud = Color(0xFF3B3A35),
     onSoft = Color(0xFFF6F4EC),

@@ -23,7 +23,7 @@
     <string name="design_sample_form_move_todo">To do</string>
     <string name="design_sample_form_move_doing">Doing</string>
     <string name="design_sample_form_move_review">In review</string>
-    <string name="design_sample_form_move_done">Finished</string>
+    <string name="design_sample_form_move_done">All finished</string>
     <string name="design_sample_form_move">Move</string>
     <string name="design_sample_form_cancel">Cancel</string>
 </resources>

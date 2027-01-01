@@ -4,7 +4,7 @@
     <string name="design_sample_controls_saving">Saving…</string>
     <string name="design_sample_controls_not_ticked">Not ticked</string>
     <string name="design_sample_controls_ticked">Ticked</string>
-    <string name="design_sample_controls_locked">Locked</string>
+    <string name="design_sample_controls_locked">Kept as it is</string>
     <string name="design_sample_controls_cancel">Not now</string>
     <string name="design_sample_controls_remove">Remove photo</string>
     <string name="design_sample_controls_join">Join the call</string>
