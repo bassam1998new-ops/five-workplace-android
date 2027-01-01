@@ -190,7 +190,7 @@ class LinkScreensTest {
         compose.onNodeWithText("We are on it. Your work is safe.").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Next try in 0:22 · last check 9:12").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Try again").performScrollTo().performClick()
-        compose.onNodeWithContentDescription("Try again").performScrollTo().assertIsNotEnabled().performClick()
+        compose.onNodeWithText("Trying…").performScrollTo().assertIsNotEnabled().performClick()
         assertThat(retries).isEqualTo(1)
         compose.onNodeWithText("See the status").performScrollTo().performClick()
         assertThat(statusOpened).isEqualTo(1)

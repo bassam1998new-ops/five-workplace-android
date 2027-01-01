@@ -45,8 +45,8 @@ fun WorkplaceIconButton(
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = container,
             contentColor = content,
-            disabledContainerColor = container.faded(),
-            disabledContentColor = content.faded()
+            disabledContainerColor = container.faded(ICON_OFF_ALPHA),
+            disabledContentColor = content.faded(ICON_OFF_ALPHA)
         ),
         interactionSource = interactionSource
     ) {
@@ -80,8 +80,8 @@ fun WorkplaceIconToggleButton(
         colors = IconButtonDefaults.iconToggleButtonColors(
             containerColor = colours.field,
             contentColor = colours.text,
-            disabledContainerColor = (if (checked) colours.action else colours.field).faded(),
-            disabledContentColor = (if (checked) colours.onAction else colours.text).faded(),
+            disabledContainerColor = (if (checked) colours.action else colours.field).faded(ICON_OFF_ALPHA),
+            disabledContentColor = (if (checked) colours.onAction else colours.text).faded(ICON_OFF_ALPHA),
             checkedContainerColor = colours.action,
             checkedContentColor = colours.onAction
         ),

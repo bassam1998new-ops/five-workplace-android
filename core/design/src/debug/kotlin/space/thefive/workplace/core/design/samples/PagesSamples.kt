@@ -7,7 +7,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -147,14 +152,38 @@ internal val timelineSample = PartSample("timeline") {
 }
 
 internal val fieldSample = PartSample("field") {
+    val fieldName = stringResource(R.string.design_sample_field)
+    val project = stringResource(R.string.design_sample_project)
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) {
+        withFrameNanos {}
+        focus.requestFocus()
+    }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-        WorkplaceTextField("", {}, stringResource(R.string.design_sample_field))
+        WorkplaceTextField("", {}, fieldName)
+        WorkplaceTextField(project, {}, fieldName, label = stringResource(R.string.design_sample_field_normal))
         WorkplaceTextField(
-            stringResource(R.string.design_sample_event),
-            {},
-            stringResource(R.string.design_sample_field),
-            tall = true
+            text = project,
+            onTextChange = {},
+            name = fieldName,
+            modifier = Modifier.focusRequester(focus),
+            label = stringResource(R.string.design_sample_field_focus)
         )
+        WorkplaceTextField(
+            text = stringResource(R.string.design_sample_field_bad),
+            onTextChange = {},
+            name = fieldName,
+            label = stringResource(R.string.design_sample_field_wrong),
+            problem = stringResource(R.string.design_sample_field_problem)
+        )
+        WorkplaceTextField(
+            text = project,
+            onTextChange = {},
+            name = fieldName,
+            label = stringResource(R.string.design_sample_field_off),
+            enabled = false
+        )
+        WorkplaceTextField(stringResource(R.string.design_sample_event), {}, fieldName, tall = true)
         WorkplaceSplitButton(
             stringResource(R.string.design_sample_done),
             onClick = {},

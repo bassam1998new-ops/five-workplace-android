@@ -35,6 +35,12 @@ internal val TagStyle = style(12.sp, 15.sp, 550)
 /** The words on a button at the foot of a page or a sheet. */
 internal val LargeButtonStyle = style(16.sp, 20.sp, 550)
 
+/** The words typed in a [WorkplaceTextField]. */
+internal val FieldStyle = style(16.sp, 22.sp, 500)
+
+/** The words of an item in a [WorkplaceMenu]. */
+internal val MenuStyle = style(14.sp, 20.sp, 450)
+
 /** The text under the title of a page that holds only a message. */
 internal val LeadStyle = style(18.sp, 25.sp, 400)
 

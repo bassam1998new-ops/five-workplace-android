@@ -8,9 +8,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -51,10 +54,10 @@ class ControlsTest {
     }
 
     @Test
-    fun `a loading button says it is working and cannot be pressed`() {
-        show { WorkplaceButton("Save", onClick = { presses++ }, loading = true) }
+    fun `a working button shows its word and cannot be pressed`() {
+        show { WorkplaceButton("Save", onClick = { presses++ }, working = "Saving…") }
 
-        compose.onNodeWithContentDescription("Save")
+        compose.onNodeWithText("Saving…")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Working"))
             .assertIsNotEnabled()
             .performClick()
@@ -95,6 +98,60 @@ class ControlsTest {
 
         compose.onNodeWithText("People").assertIsOff()
         assertThat(chosen).isEqualTo(1)
+    }
+
+    @Test
+    fun `a sliding choice moves to the pressed word`() {
+        var chosen by mutableIntStateOf(0)
+        show {
+            WorkplaceSlidingChoice(
+                listOf(WorkplaceChoice("People"), WorkplaceChoice("Rooms")),
+                chosen,
+                onChoose = { chosen = it }
+            )
+        }
+
+        compose.onNodeWithText("People").assertIsSelected()
+        compose.onNodeWithText("Rooms").assertIsNotSelected().performClick().assertIsSelected()
+
+        compose.onNodeWithText("People").assertIsNotSelected()
+        assertThat(chosen).isEqualTo(1)
+    }
+
+    @Test
+    fun `a tick row toggles, and a locked one does not`() {
+        var ticked by mutableStateOf(false)
+        var locked by mutableStateOf(false)
+        show {
+            WorkplaceTickRow(
+                title = "Include weekends",
+                checked = ticked,
+                onCheckedChange = { ticked = it },
+                locked = locked
+            )
+        }
+
+        compose.onNodeWithText("Include weekends").assertIsOff().performClick().assertIsOn()
+        locked = true
+        compose.onNodeWithText("Include weekends").assertIsNotEnabled().performClick().assertIsOn()
+    }
+
+    @Test
+    fun `a text field with a problem tells it to TalkBack`() {
+        val problem = "Use small letters, numbers and dashes."
+        show {
+            WorkplaceTextField(
+                text = "Website!",
+                onTextChange = {},
+                name = "Address",
+                label = "Wrong",
+                problem = problem
+            )
+        }
+
+        compose.onNodeWithContentDescription("Address")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, problem))
+        compose.onNodeWithText(problem).assertIsDisplayed()
     }
 
     @Test

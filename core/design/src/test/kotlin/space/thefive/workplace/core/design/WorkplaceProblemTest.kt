@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
@@ -37,7 +36,7 @@ class WorkplaceProblemTest {
         }
 
         compose.onNodeWithText("Try again").performClick()
-        compose.onNodeWithContentDescription("Try again").assertIsNotEnabled().performClick()
+        compose.onNodeWithText("Trying…").assertIsNotEnabled().performClick()
 
         assertThat(tries).isEqualTo(1)
     }

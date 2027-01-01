@@ -12,25 +12,19 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 
 @Immutable
@@ -116,15 +110,7 @@ private fun Choice(
         elevation = null,
         contentPadding = PaddingValues(horizontal = Spacing.small, vertical = Spacing.small)
     ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (choice.icon != null) {
-                Icon(painterResource(choice.icon), contentDescription = null, modifier = Modifier.size(Sizes.iconSmall))
-            }
-            Text(text = choice.text, textAlign = TextAlign.Center)
-        }
+        ButtonLabel(choice.text, choice.icon, gap = Spacing.tiny)
     }
 }
 

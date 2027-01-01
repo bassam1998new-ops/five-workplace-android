@@ -9,7 +9,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -93,7 +92,7 @@ private fun MenuRow(item: WorkplaceMenuItem, onClose: () -> Unit) {
     val colours = WorkplaceTheme.colours
     val colour = if (item.dangerous) colours.urgentText else colours.text
     DropdownMenuItem(
-        text = { Text(text = item.text, style = MaterialTheme.typography.labelLarge) },
+        text = { Text(text = item.text, style = MenuStyle) },
         onClick = {
             onClose()
             item.onClick()

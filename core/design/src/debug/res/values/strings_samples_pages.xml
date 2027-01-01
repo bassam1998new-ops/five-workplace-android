@@ -12,6 +12,12 @@
     <string name="design_sample_event">Design review</string>
     <string name="design_sample_event_detail">2:00 to 2:30, Meeting room</string>
     <string name="design_sample_field">Name</string>
+    <string name="design_sample_field_normal">Normal</string>
+    <string name="design_sample_field_focus">Focus</string>
+    <string name="design_sample_field_wrong">Wrong</string>
+    <string name="design_sample_field_off">Off</string>
+    <string name="design_sample_field_problem">Use small letters, numbers and dashes.</string>
+    <string name="design_sample_field_bad">Website!</string>
     <string name="design_sample_more">More ways</string>
     <string name="design_sample_due">Due</string>
 </resources>

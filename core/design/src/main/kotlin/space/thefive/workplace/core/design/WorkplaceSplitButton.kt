@@ -18,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
 
 /** The main thing to do, and beside it a menu of other ways. Put the menu in [menu]: it opens at the arrow. */
 @Composable
@@ -36,8 +35,8 @@ fun WorkplaceSplitButton(
         containerColor = colours.action,
         contentColor = colours.onAction
     )
-    val round = Sizes.buttonLarge / 2
-    val inner = Corners.small
+    val round = Corners.splitOuter
+    val inner = Corners.chip
     val pressed = RoundedCornerShape(Corners.menu)
     Row(
         modifier = modifier.fillMaxWidth(),
