@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import java.time.LocalDate
 import space.thefive.workplace.core.design.ChipMark
 import space.thefive.workplace.core.design.Face
+import space.thefive.workplace.core.design.FieldLook
 import space.thefive.workplace.core.design.R as DesignR
 import space.thefive.workplace.core.design.Sizes
 import space.thefive.workplace.core.design.Spacing
@@ -318,7 +319,7 @@ private fun AddStep(onAdd: (String) -> Unit) {
             text = text,
             onTextChange = { text = it },
             name = stringResource(R.string.work_add_a_step),
-            plain = true,
+            look = FieldLook.Plain,
             onDone = {
                 if (text.isNotBlank()) {
                     onAdd(text.trim())

@@ -10,7 +10,7 @@ object Spacing {
     val none: Dp = 0.dp
     val hair: Dp = 3.dp
     val tiny: Dp = 4.dp
-    val rowVertical: Dp = 6.dp
+    val narrow: Dp = 6.dp
     val small: Dp = 8.dp
     val tag: Dp = 9.dp
     val pill: Dp = 10.dp
@@ -124,6 +124,9 @@ object Sizes {
     val radioStroke: Dp = 2.5.dp
     val radioSelectedStroke: Dp = 7.dp
     val tickRow: Dp = 58.dp
+    val digit: Dp = 66.dp
+    val step: Dp = 9.dp
+    val stepNow: Dp = 30.dp
     val bannerElevation: Dp = 8.dp
 }
 

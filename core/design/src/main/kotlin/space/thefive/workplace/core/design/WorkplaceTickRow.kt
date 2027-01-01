@@ -46,7 +46,7 @@ fun WorkplaceTickRow(
                 role = Role.Checkbox,
                 onValueChange = onCheckedChange
             )
-            .padding(vertical = Spacing.rowVertical),
+            .padding(vertical = Spacing.narrow),
         horizontalArrangement = Arrangement.spacedBy(Spacing.rowGap),
         verticalAlignment = Alignment.CenterVertically
     ) {

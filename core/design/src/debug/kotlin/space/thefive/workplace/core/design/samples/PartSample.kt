@@ -31,5 +31,8 @@ val partSamples: List<PartSample> = listOf(
     monthSample,
     composerSample,
     tagSample,
-    dropSample
+    dropSample,
+    formSample,
+    signInSample,
+    moveSheetSample
 ) + surfaceSamples
