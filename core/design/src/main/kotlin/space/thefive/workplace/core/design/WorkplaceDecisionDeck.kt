@@ -277,7 +277,7 @@ private fun BoxScope.Stamp(text: String, corner: Alignment, shown: () -> Float) 
         Text(
             text = text,
             modifier = Modifier.padding(horizontal = Spacing.large, vertical = Spacing.small),
-            style = MaterialTheme.typography.titleMediumEmphasized
+            style = MaterialTheme.typography.titleSmallEmphasized
         )
     }
 }

@@ -128,7 +128,7 @@ private fun SheetHeader(
                 Text(
                     text = title,
                     modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMediumEmphasized
+                    style = MaterialTheme.typography.headlineSmall
                 )
             }
             if (subtitle != null) {

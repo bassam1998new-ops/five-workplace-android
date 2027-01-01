@@ -28,6 +28,6 @@ fun WorkplaceLivePill(text: String, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(Spacing.small).background(colours.urgent, CircleShape))
-        Text(text = text, color = colours.onUrgentSoft, style = MaterialTheme.typography.labelMediumEmphasized)
+        Text(text = text, color = colours.onUrgentSoft, style = MaterialTheme.typography.labelSmallEmphasized)
     }
 }

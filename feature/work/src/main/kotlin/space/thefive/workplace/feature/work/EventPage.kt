@@ -119,7 +119,7 @@ private fun LazyListScope.eventContent(event: EventValues, onAction: (EventActio
             text = whenText(event),
             modifier = Modifier.padding(horizontal = Spacing.page),
             color = WorkplaceTheme.colours.textQuiet,
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyMedium
         )
     }
     if (event.answer != null) {

@@ -57,7 +57,7 @@ fun BarHeader(
     ) {
         picture?.invoke()
         Column {
-            HeaderLine(title, MaterialTheme.typography.titleMedium, Modifier.semantics { heading() })
+            HeaderLine(title, MaterialTheme.typography.titleSmall, Modifier.semantics { heading() })
             if (line != null) {
                 HeaderLine(
                     text = line,

@@ -120,7 +120,7 @@ internal fun SnackbarBar(text: String, actionLabel: String?, onAction: () -> Uni
                     onClick = onAction,
                     colors = ButtonDefaults.textButtonColors(contentColor = colours.snackAction)
                 ) {
-                    Text(text = label, style = MaterialTheme.typography.labelLargeEmphasized)
+                    Text(text = label, style = MaterialTheme.typography.labelLarge)
                 }
             }
         },

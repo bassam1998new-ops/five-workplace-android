@@ -56,7 +56,7 @@ fun WorkplaceMonth(
                     modifier = Modifier.weight(1f).padding(bottom = Spacing.tiny),
                     color = WorkplaceTheme.colours.textQuiet,
                     textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.labelMedium
+                    style = MaterialTheme.typography.labelSmall
                 )
             }
         }

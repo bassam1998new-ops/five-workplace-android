@@ -160,7 +160,7 @@ private fun LazyListScope.projectContent(values: ProjectValues, onAction: (Proje
                 text = stringResource(R.string.work_no_open_tasks),
                 modifier = Modifier.padding(horizontal = Spacing.page, vertical = Spacing.small),
                 color = WorkplaceTheme.colours.textQuiet,
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyMedium
             )
         }
     }

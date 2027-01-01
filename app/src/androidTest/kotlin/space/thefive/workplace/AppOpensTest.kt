@@ -50,7 +50,7 @@ class AppOpensTest {
     fun walksThroughTheAppInArabic() = walkThrough(
         language = "ar",
         layoutDirection = View.LAYOUT_DIRECTION_RTL,
-        tabs = listOf("الآن", "المكتب", "الدردشة", "العمل", "الوكلاء"),
+        tabs = listOf("الآن", "المكتب", "المحادثات", "العمل", "المساعدون"),
         comingSoon = "قريبًا"
     )
 

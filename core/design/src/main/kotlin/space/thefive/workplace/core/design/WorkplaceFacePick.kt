@@ -99,9 +99,9 @@ fun WorkplaceFacePick(
             text = name,
             modifier = Modifier.clearAndSetSemantics {},
             style = if (selected == true) {
-                MaterialTheme.typography.labelMediumEmphasized
+                MaterialTheme.typography.labelSmallEmphasized
             } else {
-                MaterialTheme.typography.labelMedium
+                MaterialTheme.typography.labelSmall
             }
         )
     }

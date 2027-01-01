@@ -122,8 +122,8 @@ private fun HoursOfProject(project: ProjectHours) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         WorkplaceTile(project.icon, project.colour, shape = FaceShape.Square)
-        Text(text = project.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-        Text(text = durationText(project.minutes), style = MaterialTheme.typography.titleMediumEmphasized)
+        Text(text = project.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+        Text(text = durationText(project.minutes), style = MaterialTheme.typography.titleSmallEmphasized)
     }
 }
 
@@ -158,7 +158,7 @@ private fun Sent(text: String) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(painterResource(DesignR.drawable.design_ic_check), null, Modifier.size(Sizes.iconSmall))
-            Text(text = text, style = MaterialTheme.typography.titleMedium)
+            Text(text = text, style = MaterialTheme.typography.titleSmall)
         }
     }
 }

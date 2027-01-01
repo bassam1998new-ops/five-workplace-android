@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -92,10 +93,25 @@ private fun Tabs(open: Tab, waiting: Map<Tab, Int>, onOpen: (Tab) -> Unit, modif
                 selected = selected,
                 onClick = { onOpen(tab) },
                 icon = { TabIcon(tab, selected, waiting[tab] ?: 0) },
-                label = { Text(stringResource(tab.label)) }
+                label = { TabLabel(stringResource(tab.label), selected) }
             )
         }
     }
+}
+
+/** Large text shrinks here until the word fits its fifth of the bar, but never below its normal size. */
+@Composable
+private fun TabLabel(text: String, selected: Boolean) {
+    val typography = MaterialTheme.typography
+    val style = if (selected) typography.labelSmallEmphasized else typography.labelSmall
+    val largest = style.fontSize
+    val smallest = largest / LocalDensity.current.fontScale.coerceAtLeast(1f)
+    Text(
+        text = text,
+        maxLines = 1,
+        autoSize = if (smallest < largest) TextAutoSize.StepBased(smallest, largest) else null,
+        style = style
+    )
 }
 
 @Composable

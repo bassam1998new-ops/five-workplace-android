@@ -175,7 +175,7 @@ private fun Label(text: String, @DrawableRes icon: Int) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(Sizes.iconTiny))
-        Text(text = text, style = MaterialTheme.typography.labelMedium)
+        Text(text = text, style = MaterialTheme.typography.labelSmall)
     }
 }
 

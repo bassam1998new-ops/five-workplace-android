@@ -45,7 +45,7 @@ internal fun Greeting(
             text = text,
             color = WorkplaceTheme.colours.textQuiet,
             textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyMedium
         )
     }
 }

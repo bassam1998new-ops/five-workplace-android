@@ -59,7 +59,7 @@ internal fun LiveStrip(meeting: LiveMeeting, onWalkOver: () -> Unit, modifier: M
             ) {
                 WorkplaceFaceStack(meeting.people, size = Sizes.faceSmall)
                 Column(Modifier.weight(1f)) {
-                    Text(text = meeting.title, style = MaterialTheme.typography.titleMedium)
+                    Text(text = meeting.title, style = MaterialTheme.typography.titleSmall)
                     LiveFor(meeting.minutes)
                 }
                 if (!large) button(Modifier)
@@ -76,7 +76,7 @@ private fun LiveFor(minutes: Int) {
         Text(
             text = stringResource(R.string.now_live, durationText(minutes)),
             color = WorkplaceTheme.colours.onSoftQuiet,
-            style = MaterialTheme.typography.labelMediumEmphasized
+            style = MaterialTheme.typography.labelSmallEmphasized
         )
     }
 }

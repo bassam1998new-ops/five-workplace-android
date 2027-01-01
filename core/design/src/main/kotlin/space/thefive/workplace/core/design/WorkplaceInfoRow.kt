@@ -46,7 +46,7 @@ fun WorkplaceInfoRow(
                 text = title,
                 color = if (done) colours.textQuiet else colours.text,
                 textDecoration = if (done) TextDecoration.LineThrough else null,
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleSmall
             )
             if (secondLine != null) {
                 Text(text = secondLine, color = colours.textQuiet, style = MaterialTheme.typography.bodySmall)

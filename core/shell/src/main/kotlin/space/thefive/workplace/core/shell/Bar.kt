@@ -82,7 +82,7 @@ internal fun BarTitle(text: String, shown: Boolean, large: Boolean, modifier: Mo
             .then(if (large) Modifier.clearAndSetSemantics {} else Modifier.semantics { heading() }.shortenedText()),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        style = MaterialTheme.typography.titleLargeEmphasized
+        style = MaterialTheme.typography.titleLarge
     )
 }
 
@@ -119,6 +119,6 @@ private fun OfflineWords(modifier: Modifier = Modifier) {
             contentDescription = null,
             modifier = Modifier.size(Sizes.iconTiny)
         )
-        Text(stringResource(R.string.shell_offline), style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.shell_offline), style = MaterialTheme.typography.labelSmall)
     }
 }

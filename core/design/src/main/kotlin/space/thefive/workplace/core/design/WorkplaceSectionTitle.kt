@@ -21,12 +21,12 @@ fun WorkplaceSectionTitle(text: String, modifier: Modifier = Modifier, count: St
             .semantics(mergeDescendants = true) { heading() },
         horizontalArrangement = Arrangement.spacedBy(Spacing.small)
     ) {
-        Text(text = text, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmallEmphasized)
+        Text(text = text, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         if (count != null) {
             Text(
                 text = count,
                 color = WorkplaceTheme.colours.textQuiet,
-                style = MaterialTheme.typography.labelMedium
+                style = MaterialTheme.typography.labelSmall
             )
         }
     }

@@ -91,7 +91,7 @@ private fun ActionPill(action: StackAction, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(painterResource(action.icon), contentDescription = null, modifier = Modifier.size(Sizes.icon))
-            Text(text = action.text, style = MaterialTheme.typography.titleMedium)
+            Text(text = action.text, style = MaterialTheme.typography.titleSmall)
         }
     }
 }

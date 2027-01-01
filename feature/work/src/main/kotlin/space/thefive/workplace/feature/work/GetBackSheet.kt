@@ -153,7 +153,7 @@ private fun Step(step: GetBackStep, chosen: Boolean, onChoose: (Boolean) -> Unit
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(Modifier.size(Sizes.checkDone), Alignment.Center) { CheckMark(on) }
-            Text(step.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Text(step.title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Text(
                 text = if (step.done) {
                     stringResource(R.string.work_done)
@@ -161,7 +161,7 @@ private fun Step(step: GetBackStep, chosen: Boolean, onChoose: (Boolean) -> Unit
                     pluralStringResource(R.plurals.work_days, step.days, numberText(step.days))
                 },
                 color = if (on) colours.onSoft else colours.textQuiet,
-                style = MaterialTheme.typography.labelMediumEmphasized
+                style = MaterialTheme.typography.labelSmallEmphasized
             )
         }
     }

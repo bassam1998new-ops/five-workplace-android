@@ -53,7 +53,7 @@ fun SelectionBar(count: Int, onClose: () -> Unit, modifier: Modifier = Modifier,
                     contentDescription = spoken
                     liveRegion = LiveRegionMode.Polite
                 },
-                style = MaterialTheme.typography.titleLargeEmphasized
+                style = MaterialTheme.typography.titleLarge
             )
             tools()
         }

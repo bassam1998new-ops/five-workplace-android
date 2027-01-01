@@ -281,7 +281,7 @@ internal fun DividerText(text: String, modifier: Modifier = Modifier) {
                 .padding(horizontal = Spacing.medium, vertical = Spacing.tiny)
                 .semantics { heading() },
             color = WorkplaceTheme.colours.textQuiet,
-            style = MaterialTheme.typography.labelMediumEmphasized
+            style = MaterialTheme.typography.labelSmallEmphasized
         )
     }
 }

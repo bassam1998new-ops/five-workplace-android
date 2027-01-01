@@ -101,7 +101,7 @@ fun TabPage(
                                 Text(
                                     text = title,
                                     modifier = Modifier.padding(start = Spacing.small).semantics { heading() },
-                                    style = MaterialTheme.typography.headlineLargeEmphasized
+                                    style = MaterialTheme.typography.headlineLarge
                                 )
                             }
                         },
@@ -245,7 +245,7 @@ private fun ActionButton(action: MainAction, shrunk: Boolean) {
         ) { icon() }
     } else {
         ExtendedFloatingActionButton(
-            text = { Text(action.text, style = MaterialTheme.typography.titleMedium) },
+            text = { Text(action.text, style = MaterialTheme.typography.titleSmall) },
             icon = icon,
             onClick = action.onClick,
             expanded = !shrunk,

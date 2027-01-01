@@ -43,7 +43,7 @@ fun WorkplaceDialog(
                 Text(
                     text = title,
                     modifier = Modifier.padding(horizontal = Spacing.medium).semantics { heading() },
-                    style = MaterialTheme.typography.headlineMediumEmphasized
+                    style = MaterialTheme.typography.headlineSmall
                 )
                 content()
                 TextButton(

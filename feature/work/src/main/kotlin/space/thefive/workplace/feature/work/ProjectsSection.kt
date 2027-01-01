@@ -104,7 +104,7 @@ private fun ProjectCard(project: WorkProject, onClick: () -> Unit, modifier: Mod
                     style = MaterialTheme.typography.bodySmall
                 )
                 val due = project.due
-                if (due != null) Text(dateText(due), style = MaterialTheme.typography.labelMediumEmphasized)
+                if (due != null) Text(dateText(due), style = MaterialTheme.typography.labelSmallEmphasized)
             }
         }
     }

@@ -66,7 +66,7 @@ private fun Time(time: String) {
         text = time,
         modifier = Modifier.padding(horizontal = Spacing.tiny),
         color = WorkplaceTheme.colours.textQuiet,
-        style = MaterialTheme.typography.labelMediumEmphasized
+        style = MaterialTheme.typography.labelSmallEmphasized
     )
 }
 
@@ -103,7 +103,7 @@ private fun TimelineCard(
             ) {
                 leading?.invoke()
                 Column(Modifier.weight(1f)) {
-                    Text(text = title, style = MaterialTheme.typography.titleMedium)
+                    Text(text = title, style = MaterialTheme.typography.titleSmall)
                     if (detail != null) {
                         Text(
                             text = detail,

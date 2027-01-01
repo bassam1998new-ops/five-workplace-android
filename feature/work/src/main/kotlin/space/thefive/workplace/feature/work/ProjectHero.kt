@@ -106,7 +106,7 @@ private fun Behind(days: Int, plan: GetBackPlan?, onGetBack: () -> Unit, modifie
         verticalArrangement = Arrangement.spacedBy(Spacing.small),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
-        Text(behindText(days), style = MaterialTheme.typography.titleMediumEmphasized)
+        Text(behindText(days), style = MaterialTheme.typography.titleSmallEmphasized)
         if (plan != null) {
             val started = plan.steps.any { it.done }
             WorkplaceButton(
@@ -166,7 +166,7 @@ private fun MilestoneRow(milestone: Milestone, before: Milestone?, last: Boolean
                 }
             }
         }
-        Text(milestone.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        Text(milestone.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
         Text(dateText(milestone.day), color = colours.textQuiet, style = MaterialTheme.typography.titleSmall)
     }
 }

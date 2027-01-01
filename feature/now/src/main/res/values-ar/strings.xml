@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="now_app">The Five</string>
-    <string name="now_ask_dina">اسأل دينا</string>
+    <string name="now_ask_dina">سؤال دينا</string>
     <string name="now_live">مباشر %1$s</string>
-    <string name="now_walk_over">انضم إليهم</string>
-    <string name="now_ready">جاهز للمراجعة</string>
+    <string name="now_walk_over">دخول الاجتماع</string>
+    <string name="now_ready">جاهزة للمراجعة</string>
     <string name="now_version">الإصدار %1$s</string>
     <string name="now_version_with">الإصدار %1$s، %2$s</string>
-    <string name="now_send_back">إعادة</string>
+    <string name="now_send_back">إعادة للتعديل</string>
     <string name="now_approve">موافقة</string>
     <string name="now_asks">سؤال من %1$s</string>
     <string name="now_stuck">%1$s بحاجة إلى مساعدة</string>
@@ -19,7 +19,7 @@
     <string name="now_hours_title">أرسل ساعات الأسبوع الماضي</string>
     <string name="now_open">فتح</string>
     <string name="now_send">إرسال %1$s</string>
-    <string name="now_all_clear">لا شيء ينتظرك</string>
+    <string name="now_all_clear">لا شيء بانتظارك</string>
     <string name="now_next_is">التالي %1$s في %2$s</string>
     <string name="now_nothing_else">لا شيء آخر اليوم</string>
     <string name="now_next_today">التالي اليوم</string>
@@ -29,7 +29,7 @@
     <string name="now_you_are_set">أنت جاهز</string>
     <string name="now_first_steps">الخطوات الأولى</string>
     <string name="now_step_done">تم</string>
-    <string name="now_say_hello">ألقِ التحية</string>
+    <string name="now_say_hello">تحية</string>
     <string name="now_look_around">تجوّل في المكتب</string>
     <string name="now_last_week">الأسبوع الماضي</string>
     <string name="now_hours_last_week">%1$s الأسبوع الماضي</string>
