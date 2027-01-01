@@ -52,7 +52,7 @@ fun WorkplaceOptionRow(
     }
     val contentColour = if (selected) colours.onSoft else colours.text
     val quietColour = if (selected) colours.onSoftQuiet else colours.textQuiet
-    val shape = if (selected) RoundedCornerShape(Corners.group) else place.optionShape
+    val shape = if (selected) RoundedCornerShape(Corners.group) else place.shape(inner = Corners.optionInner)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = shape,
@@ -92,15 +92,3 @@ private fun RadioMark(selected: Boolean, colour: Color) {
         )
     }
 }
-
-private val RowPlace.optionShape: RoundedCornerShape
-    get() {
-        val outer = Corners.group
-        val inner = Corners.optionInner
-        return when (this) {
-            RowPlace.Plain, RowPlace.Alone -> RoundedCornerShape(outer)
-            RowPlace.First -> RoundedCornerShape(outer, outer, inner, inner)
-            RowPlace.Middle -> RoundedCornerShape(inner)
-            RowPlace.Last -> RoundedCornerShape(inner, inner, outer, outer)
-        }
-    }

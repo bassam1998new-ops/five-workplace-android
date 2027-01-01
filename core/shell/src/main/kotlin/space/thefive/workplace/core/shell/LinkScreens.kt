@@ -119,9 +119,6 @@ fun ThisPhoneLinksPage(
     modifier: Modifier = Modifier,
     host: String = WORKPLACE_LINK_HOST
 ) {
-    val label = stringResource(R.string.shell_links_open_in_app)
-    val displayHost = "\u2066${host.replace(".", ".\u200B")}\u2069"
-    val largeText = LocalDensity.current.fontScale >= LARGE_TEXT
     InnerPage(title = stringResource(R.string.shell_this_phone), onBack = onBack, modifier = modifier) { padding ->
         Column(
             modifier = Modifier
@@ -141,35 +138,31 @@ fun ThisPhoneLinksPage(
                     onAction = onTurnOn
                 )
             }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.large, vertical = Spacing.small),
-                verticalArrangement = Arrangement.spacedBy(Spacing.tiny)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.row),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    WorkplaceRoundedTile(DesignR.drawable.design_ic_link, SoftColour.Sky)
-                    Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-                        Text(text = label, style = MaterialTheme.typography.titleMedium)
-                        if (!largeText) {
-                            Text(
-                                text = displayHost,
-                                color = WorkplaceTheme.colours.textQuiet,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                    }
-                    WorkplaceSwitch(
-                        checked = openLinksInApp,
-                        onCheckedChange = onOpenLinksInAppChange,
-                        name = label
-                    )
-                }
-                if (largeText) {
+            OpenLinksRow(openLinksInApp, onOpenLinksInAppChange, host)
+        }
+    }
+}
+
+@Composable
+private fun OpenLinksRow(on: Boolean, onChange: (Boolean) -> Unit, host: String) {
+    val label = stringResource(R.string.shell_links_open_in_app)
+    val displayHost = "\u2066${host.replace(".", ".\u200B")}\u2069"
+    val largeText = LocalDensity.current.fontScale >= LARGE_TEXT
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.large, vertical = Spacing.small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.tiny)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.row),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            WorkplaceRoundedTile(DesignR.drawable.design_ic_link, SoftColour.Sky)
+            Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+                Text(text = label, style = MaterialTheme.typography.titleMedium)
+                if (!largeText) {
                     Text(
                         text = displayHost,
                         color = WorkplaceTheme.colours.textQuiet,
@@ -177,6 +170,18 @@ fun ThisPhoneLinksPage(
                     )
                 }
             }
+            WorkplaceSwitch(
+                checked = on,
+                onCheckedChange = onChange,
+                name = label
+            )
+        }
+        if (largeText) {
+            Text(
+                text = displayHost,
+                color = WorkplaceTheme.colours.textQuiet,
+                style = MaterialTheme.typography.bodySmall
+            )
         }
     }
 }

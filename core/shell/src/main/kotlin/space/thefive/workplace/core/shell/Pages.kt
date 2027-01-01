@@ -39,8 +39,7 @@ enum class ItemKind(val word: String, val tab: Tab) {
 
 const val WORKPLACE_LINK_HOST = "workplace.thefive.space"
 
-private const val MAX_URL_LENGTH = 2_048
-private const val HTTPS_PORT = 443
+private val LinkAuthorities = setOf(WORKPLACE_LINK_HOST, "$WORKPLACE_LINK_HOST:443")
 private val Uuid = Regex("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 
 /** The page a link leads to. What it names may be from a newer app, or not a link of ours at all. */
@@ -55,18 +54,15 @@ fun pageOfLink(kind: String?, id: String?): NavKey {
  * or path returns [UnknownLinkPage] and never throws.
  */
 fun pageOfUrl(rawUrl: String?): NavKey {
-    val path = parseSafeWorkplaceUri(rawUrl)?.rawPath.orEmpty()
+    val path = rawUrl?.let(::workplacePath).orEmpty()
     val parts = path.removePrefix("/").removeSuffix("/").split('/')
     return if (parts.size == 2) pageOfLink(parts[0], parts[1]) else UnknownLinkPage
 }
 
-private fun parseSafeWorkplaceUri(rawUrl: String?): URI? {
-    if (rawUrl.isNullOrEmpty() || rawUrl.length > MAX_URL_LENGTH) return null
-    if (rawUrl.any { it < ' ' || it == '\u007f' || it.isWhitespace() || it == '\\' }) return null
+/** The path of a web link, or null when the link is broken or not ours. */
+private fun workplacePath(rawUrl: String): String? {
     val uri = runCatching { URI(rawUrl) }.getOrNull() ?: return null
-    val schemeOk = uri.scheme?.equals("https", ignoreCase = true) == true
-    val hostOk = uri.host?.lowercase(Locale.ROOT) == WORKPLACE_LINK_HOST
-    val portOk = uri.port == -1 || uri.port == HTTPS_PORT
-    val authorityOk = uri.rawUserInfo == null && uri.rawAuthority?.contains('@') == false
-    return if (schemeOk && hostOk && portOk && authorityOk) uri else null
+    val secure = uri.scheme.equals("https", ignoreCase = true)
+    val ours = uri.rawAuthority?.lowercase(Locale.ROOT) in LinkAuthorities
+    return uri.rawPath.takeIf { secure && ours }
 }

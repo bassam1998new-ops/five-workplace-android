@@ -3,7 +3,6 @@ package space.thefive.workplace.core.design
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -20,7 +19,6 @@ import androidx.compose.ui.Modifier
  *
  * @param equalWidth fills the width equally as in sheets and dialogs; false keeps each button sized to its words.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WorkplaceButtonRow(
     secondaryText: String,
@@ -29,72 +27,52 @@ fun WorkplaceButtonRow(
     onPrimary: () -> Unit,
     modifier: Modifier = Modifier,
     equalWidth: Boolean = true,
-    secondaryKind: WorkplaceButtonKind = WorkplaceButtonKind.Quiet,
-    primaryKind: WorkplaceButtonKind = WorkplaceButtonKind.Main,
-    size: WorkplaceButtonSize = WorkplaceButtonSize.Normal,
     primaryLoading: Boolean = false
 ) {
-    if (!equalWidth) {
+    val secondary: @Composable (Modifier) -> Unit = {
+        WorkplaceButton(text = secondaryText, onClick = onSecondary, modifier = it, kind = WorkplaceButtonKind.Quiet)
+    }
+    val primary: @Composable (Modifier) -> Unit = {
+        WorkplaceButton(text = primaryText, onClick = onPrimary, modifier = it, loading = primaryLoading)
+    }
+    if (equalWidth) {
+        EqualButtons(listOf(secondaryText, primaryText), secondary, primary, modifier)
+    } else {
         FlowRow(
             modifier = modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(Spacing.small, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(Spacing.small)
         ) {
-            WorkplaceButton(text = secondaryText, onClick = onSecondary, kind = secondaryKind, size = size)
-            WorkplaceButton(
-                text = primaryText,
-                onClick = onPrimary,
-                kind = primaryKind,
-                size = size,
-                loading = primaryLoading
-            )
+            secondary(Modifier)
+            primary(Modifier)
         }
-        return
     }
-    val word = widestWordWidth(listOf(secondaryText, primaryText), MaterialTheme.typography.labelLarge)
+}
+
+@Composable
+private fun EqualButtons(
+    words: List<String>,
+    secondary: @Composable (Modifier) -> Unit,
+    primary: @Composable (Modifier) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val widest = widestWordWidth(words, MaterialTheme.typography.labelLarge)
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val half = (maxWidth - Spacing.small) / 2
-        if (word + size.side * 2 <= half) {
+        if (widest + WorkplaceButtonSize.Normal.side * 2 <= (maxWidth - Spacing.small) / 2) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.small)
             ) {
-                WorkplaceButton(
-                    text = secondaryText,
-                    onClick = onSecondary,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    kind = secondaryKind,
-                    size = size
-                )
-                WorkplaceButton(
-                    text = primaryText,
-                    onClick = onPrimary,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    kind = primaryKind,
-                    size = size,
-                    loading = primaryLoading
-                )
+                secondary(Modifier.weight(1f).fillMaxHeight())
+                primary(Modifier.weight(1f).fillMaxHeight())
             }
         } else {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(Spacing.small)
             ) {
-                WorkplaceButton(
-                    text = primaryText,
-                    onClick = onPrimary,
-                    modifier = Modifier.fillMaxWidth(),
-                    kind = primaryKind,
-                    size = size,
-                    loading = primaryLoading
-                )
-                WorkplaceButton(
-                    text = secondaryText,
-                    onClick = onSecondary,
-                    modifier = Modifier.fillMaxWidth(),
-                    kind = secondaryKind,
-                    size = size
-                )
+                primary(Modifier.fillMaxWidth())
+                secondary(Modifier.fillMaxWidth())
             }
         }
     }
