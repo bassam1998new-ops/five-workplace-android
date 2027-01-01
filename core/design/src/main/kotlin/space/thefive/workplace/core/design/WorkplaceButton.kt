@@ -14,6 +14,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -82,7 +83,7 @@ fun WorkplaceButton(
         WorkplaceButtonKind.Main -> colours.action to colours.onAction
         WorkplaceButtonKind.Quiet -> (if (size.strong) colours.fieldStrong else colours.field) to colours.text
         WorkplaceButtonKind.Danger -> colours.urgent to colours.onUrgent
-        WorkplaceButtonKind.OnSoft -> colours.veil to colours.onSoft
+        WorkplaceButtonKind.OnSoft -> colours.veil to LocalContentColor.current
     }
     val busy = stringResource(R.string.design_controls_busy)
     Button(

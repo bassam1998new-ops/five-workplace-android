@@ -154,7 +154,14 @@ fun InnerPage(
         bar = {
             Column {
                 Bar(
-                    title = header ?: { BarTitle(title, shown = scroll.titleInBar, large = scroll.list != null) },
+                    title = header ?: {
+                        BarTitle(
+                            text = title,
+                            shown = scroll.titleInBar,
+                            large = scroll.list != null,
+                            modifier = Modifier.padding(start = Spacing.pill)
+                        )
+                    },
                     onBack = onBack,
                     tools = tools,
                     offline = !signBelow

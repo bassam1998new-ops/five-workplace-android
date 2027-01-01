@@ -11,6 +11,7 @@ object Spacing {
     val hair: Dp = 3.dp
     val tiny: Dp = 4.dp
     val small: Dp = 8.dp
+    val tag: Dp = 9.dp
     val pill: Dp = 10.dp
     val medium: Dp = 12.dp
 
@@ -35,6 +36,7 @@ object Sizes {
     val buttonOnSheet: Dp = 54.dp
     val iconButton: Dp = 40.dp
     val row: Dp = 68.dp
+    val faceBar: Dp = 32.dp
     val faceSmall: Dp = 34.dp
     val face: Dp = 50.dp
     val faceTiny: Dp = 28.dp
@@ -98,8 +100,11 @@ object Sizes {
     val pickWidth: Dp = 68.dp
     val dialog: Dp = 372.dp
 
-    /** Room at the end of a page, so its last row can be scrolled clear of the main action. */
     val topBar: Dp = 64.dp
+    val skeletonLine: Dp = 13.dp
+    val dropLine: Dp = 4.dp
+
+    /** Room at the end of a page, so its last row can be scrolled clear of the main action. */
     val pageEnd: Dp = 96.dp
     val iconTile: Dp = 44.dp
     val iconTileSmall: Dp = 36.dp
@@ -133,6 +138,7 @@ object Corners {
     val card: Dp = 36.dp
     val project: Dp = 28.dp
     val hero: Dp = 40.dp
+    val place: Dp = 26.dp
     val sheet: Dp = 28.dp
     val dialog: Dp = 32.dp
 }
