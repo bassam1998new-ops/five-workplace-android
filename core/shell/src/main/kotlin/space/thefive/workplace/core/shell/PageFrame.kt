@@ -127,7 +127,7 @@ fun TabPage(
 /**
  * A page inside a tab, with a way back.
  *
- * @param title shows in the bar once the large [PageTitle] of the page has scrolled away.
+ * @param largeTitle the page starts with its own [PageTitle]; the bar shows the title once that has scrolled away.
  * @param header takes the place of the title in the bar, such as who a chat is with.
  * @param tone colours the bar like the top of the page below it.
  * @param bottom stays at the lower edge, such as the main buttons of a task.
@@ -137,6 +137,7 @@ fun InnerPage(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    largeTitle: Boolean = true,
     header: (@Composable () -> Unit)? = null,
     tone: SoftColour? = null,
     action: MainAction? = null,
@@ -157,8 +158,8 @@ fun InnerPage(
                     title = header ?: {
                         BarTitle(
                             text = title,
-                            shown = scroll.titleInBar,
-                            large = scroll.list != null,
+                            shown = !largeTitle || scroll.titleInBar,
+                            large = largeTitle && scroll.list != null,
                             modifier = Modifier.padding(start = Spacing.pill)
                         )
                     },

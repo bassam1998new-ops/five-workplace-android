@@ -39,6 +39,9 @@ enum class WorkplaceButtonKind { Main, Quiet, Outlined, Text, Danger, OnSoft }
 enum class WorkplaceButtonSize(internal val height: Dp, internal val pressedCorner: Dp, internal val side: Dp) {
     Small(Sizes.buttonSmall, Corners.pressed, Spacing.button),
 
+    /** At the end of a row of settings. */
+    InRow(Sizes.buttonSmall, Corners.pressed, Spacing.button),
+
     /** On a page of settings or a page that holds only a message. */
     OnPage(Sizes.buttonOnPage, Corners.pressed, Spacing.wideButton),
     Normal(Sizes.button, Corners.pressed, Spacing.large),
@@ -49,14 +52,14 @@ enum class WorkplaceButtonSize(internal val height: Dp, internal val pressedCorn
     /** Side by side at the end of a sheet with a choice. */
     OnSheet(Sizes.buttonOnSheet, Corners.pressed, Spacing.wideButton);
 
-    /** These sizes lie on cards and sheets, where the lighter quiet colour would be lost. */
-    internal val strong: Boolean get() = this == OnPage || this == OnSheet
+    /** Beside cards, sheets and rows of settings the lighter quiet colour would be lost. */
+    internal val strong: Boolean get() = this == InRow || this == OnPage || this == OnSheet
 
     internal val textStyle: TextStyle
         @Composable @ReadOnlyComposable
         get() = when (this) {
             Small -> MaterialTheme.typography.labelMedium
-            OnPage, Normal -> MaterialTheme.typography.labelLarge
+            InRow, OnPage, Normal -> MaterialTheme.typography.labelLarge
             Large, OnSheet -> LargeButtonStyle
         }
 }

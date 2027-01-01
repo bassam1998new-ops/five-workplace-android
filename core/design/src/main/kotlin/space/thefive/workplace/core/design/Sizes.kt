@@ -125,7 +125,7 @@ object Sizes {
     val radio: Dp = 22.dp
     val radioStroke: Dp = 2.5.dp
     val radioSelectedStroke: Dp = 7.dp
-    val tickRow: Dp = 58.dp
+    val settingRow: Dp = 58.dp
     val digit: Dp = 66.dp
     val step: Dp = 9.dp
     val stepNow: Dp = 30.dp

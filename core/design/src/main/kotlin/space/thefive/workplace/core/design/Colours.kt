@@ -51,7 +51,11 @@ data class WorkplaceColours(
     val shade: Color,
     /** The dark icon tile that marks Workplace itself, unchanged at night. */
     val appTile: Color,
-    val onAppTile: Color
+    val onAppTile: Color,
+
+    /** Under the logo of another company, by day and by night, with a thin ring around it. */
+    val logoTile: Color,
+    val logoRing: Color
 )
 
 val DayColours = WorkplaceColours(
@@ -92,7 +96,9 @@ val DayColours = WorkplaceColours(
     veil = Color(0x80FFFFFF),
     shade = Color(0xFF000000),
     appTile = Color(0xFF121211),
-    onAppTile = Color(0xFFF6D06A)
+    onAppTile = Color(0xFFF6D06A),
+    logoTile = Color(0xFFFFFFFF),
+    logoRing = Color(0xFFE4E2DA)
 )
 
 val NightColours = WorkplaceColours(
@@ -133,7 +139,9 @@ val NightColours = WorkplaceColours(
     veil = Color(0x44000000),
     shade = Color(0xFF000000),
     appTile = Color(0xFF121211),
-    onAppTile = Color(0xFFF6D06A)
+    onAppTile = Color(0xFFF6D06A),
+    logoTile = Color(0xFFFFFFFF),
+    logoRing = Color(0xFFE4E2DA)
 )
 
 internal val LocalWorkplaceColours = staticCompositionLocalOf { DayColours }

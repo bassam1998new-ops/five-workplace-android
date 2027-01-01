@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_connects">What connects</string>
+    <string name="settings_connects_company">The Five</string>
+    <string name="settings_connects_calendar">My calendar</string>
+    <string name="settings_connects_agents">Agents</string>
+    <string name="settings_connects_ai">AI</string>
+
+    <string name="settings_hr" translatable="false">The Five HR</string>
+    <string name="settings_google">Google Calendar</string>
+    <string name="settings_outlook" translatable="false">Outlook</string>
+    <string name="settings_claude" translatable="false">Claude</string>
+    <string name="settings_openai" translatable="false">OpenAI</string>
+
+    <string name="settings_hr_connected">People, leave and attendance come from HR</string>
+    <string name="settings_hr_offer">People, leave and attendance</string>
+    <!-- %s is a length of time, such as 2 min -->
+    <string name="settings_updated">Updated %s ago</string>
+    <!-- %s is the name of an agent -->
+    <string name="settings_works_as">Works as %s</string>
+    <!-- %s is the last characters of a secret key -->
+    <string name="settings_key_ending">Key ending %s</string>
+    <string name="settings_no_key">No key yet</string>
+
+    <string name="settings_connected">Connected</string>
+    <string name="settings_claude_connected">Connected</string>
+    <string name="settings_not_connected">Not connected</string>
+    <string name="settings_stopped">Stopped</string>
+
+    <string name="settings_add">Add</string>
+    <string name="settings_add_key">Add key</string>
+    <string name="settings_connect">Connect</string>
+    <string name="settings_connect_again">Connect again</string>
+    <string name="settings_google_signed_out">Google signed us out. Connect again.</string>
+</resources>

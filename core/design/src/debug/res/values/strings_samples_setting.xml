@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_setting_heading">Your things</string>
+    <string name="design_sample_setting_title">Shared folder</string>
+    <string name="design_sample_setting_line">Everyone in the team</string>
+    <string name="design_sample_setting_good">On</string>
+    <string name="design_sample_setting_button">Change</string>
+</resources>

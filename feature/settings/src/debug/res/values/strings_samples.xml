@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_sample_agent">Nova</string>
+    <string name="settings_sample_problem">What connects could not be loaded</string>
+</resources>

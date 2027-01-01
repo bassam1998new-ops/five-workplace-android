@@ -39,7 +39,7 @@ fun WorkplaceTickRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Sizes.tickRow)
+            .heightIn(min = Sizes.settingRow)
             .toggleable(
                 value = checked,
                 enabled = !locked,
