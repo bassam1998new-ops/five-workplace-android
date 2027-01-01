@@ -1,6 +1,7 @@
 package space.thefive.workplace.core.design
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -17,6 +18,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -39,6 +42,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -75,59 +79,17 @@ fun WorkplaceSwipeRow(
     place: RowPlace = RowPlace.Plain,
     content: @Composable (Modifier) -> Unit
 ) {
-    val startAction by rememberUpdatedState(start)
-    val endAction by rememberUpdatedState(end)
-    var pulled by remember { mutableFloatStateOf(0f) }
-    var shown by remember { mutableFloatStateOf(0f) }
-    var settling by remember { mutableStateOf(false) }
-    var width by remember { mutableFloatStateOf(0f) }
+    val startAction = rememberUpdatedState(start)
+    val endAction = rememberUpdatedState(end)
+    val density = LocalDensity.current
+    val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val state = remember(density, spec) { SwipeState(startAction, endAction, density, spec) }
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val density = LocalDensity.current
-    val threshold = with(density) { Sizes.swipeThreshold.toPx() }
-    val flingDistance = with(density) { Sizes.flingDistance.toPx() }
-    val flingSpeed = with(density) { FlingPerSecond.toPx() }
-    val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-
-    fun actionAt(offset: Float): SwipeAction? = when {
-        offset > 0f -> startAction
-        offset < 0f -> endAction
-        else -> null
-    }
-
-    fun isPast(offset: Float): Boolean = abs(offset) > threshold && actionAt(offset) != null
-
-    val hot by remember(threshold) { derivedStateOf { isPast(pulled) } }
-
-    suspend fun glide(to: Float) {
-        animate(shown, to, animationSpec = spec) { value, _ -> shown = value }
-    }
-
-    suspend fun settle(velocity: Float) {
-        val action = actionAt(pulled)
-        val flung = abs(velocity) > flingSpeed && abs(pulled) > flingDistance && sign(velocity) == sign(pulled)
-        val done = action != null && (isPast(pulled) || flung)
-        val direction = sign(pulled)
-        if (done && action.goesAway) {
-            try {
-                glide(direction * width)
-            } finally {
-                action.onDone()
-            }
-            // A row that is still here was kept by the list, so it comes back.
-            delay(GONE_FOR_MS)
-        } else if (done) {
-            action.onDone()
-        }
-        pulled = 0f
-        glide(0f)
-    }
-
     val drag = rememberDraggableState { delta ->
-        val wasPast = isPast(pulled)
-        pulled += delta
-        shown = if (actionAt(pulled) == null) pulled * RESISTANCE else pulled
-        if (!wasPast && isPast(pulled)) haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+        val wasPast = state.isPast
+        state.pull(delta)
+        if (!wasPast && state.isPast) haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
     }
     val actions = Modifier.semantics {
         customActions = listOfNotNull(start, end).map { action ->
@@ -139,30 +101,90 @@ fun WorkplaceSwipeRow(
     }
 
     SwipeRowFrame(
-        offset = { shown },
-        hot = hot,
+        offset = { state.shown },
+        hot = state.isPast,
         start = start,
         end = end,
         place = place,
         modifier = modifier
-            .onSizeChanged { width = it.width.toFloat() }
+            .onSizeChanged { state.width = it.width.toFloat() }
             .draggable(
                 state = drag,
                 orientation = Orientation.Horizontal,
-                enabled = !settling,
+                enabled = !state.settling,
                 reverseDirection = LocalLayoutDirection.current == LayoutDirection.Rtl,
                 onDragStopped = { velocity ->
-                    settling = true
-                    scope.launch {
-                        try {
-                            settle(velocity)
-                        } finally {
-                            settling = false
-                        }
-                    }
+                    state.settling = true
+                    scope.launch { state.settle(velocity) }
                 }
             )
     ) { content(actions) }
+}
+
+/** How far a row is pulled, and what happens once it is let go. */
+@Stable
+private class SwipeState(
+    start: State<SwipeAction?>,
+    end: State<SwipeAction?>,
+    density: Density,
+    private val spec: AnimationSpec<Float>
+) {
+    private val start by start
+    private val end by end
+    private val threshold = with(density) { Sizes.swipeThreshold.toPx() }
+    private val flingDistance = with(density) { Sizes.flingDistance.toPx() }
+    private val flingSpeed = with(density) { FlingPerSecond.toPx() }
+    private var pulled by mutableFloatStateOf(0f)
+
+    private val action: SwipeAction?
+        get() = when {
+            pulled > 0f -> start
+            pulled < 0f -> end
+            else -> null
+        }
+
+    /** Where the row is drawn: it gives way only a little towards a side without an action. */
+    var shown by mutableFloatStateOf(0f)
+        private set
+    var width by mutableFloatStateOf(0f)
+    var settling by mutableStateOf(false)
+    val isPast by derivedStateOf { abs(pulled) > threshold && action != null }
+
+    fun pull(delta: Float) {
+        pulled += delta
+        shown = if (action == null) pulled * RESISTANCE else pulled
+    }
+
+    suspend fun settle(velocity: Float) {
+        try {
+            action?.takeIf { isPast || isFlung(velocity) }?.let { finish(it) }
+            pulled = 0f
+            glide(0f)
+        } finally {
+            settling = false
+        }
+    }
+
+    private fun isFlung(velocity: Float): Boolean =
+        abs(velocity) > flingSpeed && abs(pulled) > flingDistance && sign(velocity) == sign(pulled)
+
+    private suspend fun finish(action: SwipeAction) {
+        if (!action.goesAway) {
+            action.onDone()
+            return
+        }
+        try {
+            glide(sign(pulled) * width)
+        } finally {
+            action.onDone()
+        }
+        // A row that is still here was kept by the list, so it comes back.
+        delay(GONE_FOR_MS)
+    }
+
+    private suspend fun glide(to: Float) {
+        animate(shown, to, animationSpec = spec) { value, _ -> shown = value }
+    }
 }
 
 /** How the row looks when it is [offset] pixels towards the end. */

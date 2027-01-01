@@ -1,0 +1,2 @@
+val size = name!!.length
+show(people.find(id)!!)

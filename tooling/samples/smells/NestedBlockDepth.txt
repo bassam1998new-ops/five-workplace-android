@@ -1,0 +1,13 @@
+fun deep(a: Int) {
+    if (a > 1) {
+        for (b in 0..a) {
+            if (b > 2) {
+                while (a > b) {
+                    if (a > 9) {
+                        println(a)
+                    }
+                }
+            }
+        }
+    }
+}

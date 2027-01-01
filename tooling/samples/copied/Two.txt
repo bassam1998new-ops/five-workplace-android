@@ -1,0 +1,8 @@
+fun two(names: List<String>): String {
+    val kept = names.filter { it.isNotBlank() }.map { it.trim() }.sorted()
+    val first = kept.firstOrNull() ?: return ""
+    val last = kept.last()
+    val middle = kept.drop(1).dropLast(1).joinToString(separator = ", ")
+    val count = kept.size
+    return listOf(first, middle, last, count.toString()).joinToString(separator = " / ")
+}

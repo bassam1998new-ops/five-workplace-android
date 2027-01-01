@@ -98,47 +98,61 @@ fun WorkplaceChatBubble(
 ) {
     val follows = run == WorkplaceBubbleRun.Middle || run == WorkplaceBubbleRun.Last
     val side = if (own) Alignment.End else Alignment.Start
-    val indent = if (own || face == null) 0.dp else Sizes.faceSmall + Spacing.medium
+    val shownFace = face.takeUnless { own }
+    val indent = if (shownFace == null) 0.dp else Sizes.faceSmall + Spacing.medium
+    val ownDelivery = if (own) delivery else WorkplaceDelivery.Sent
     Column(
         modifier = modifier.fillMaxWidth().padding(top = if (follows) Spacing.hair else Spacing.medium),
         horizontalAlignment = side
     ) {
-        if (sender != null || time != null) Header(sender, time, Modifier.padding(start = indent))
+        Header(sender, time, Modifier.padding(start = indent))
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-            if (!own && face != null) {
-                Box(Modifier.width(Sizes.faceSmall)) {
-                    if (run == WorkplaceBubbleRun.Only || run == WorkplaceBubbleRun.Last) face()
+            if (shownFace != null) FaceAtEnd(run, shownFace)
+            OwnSide(own, Modifier.weight(1f)) {
+                Bubble(own, follows, edgeToEdge, Modifier.presses(onLongPress, onDoublePress)) {
+                    above?.invoke()
+                    if (quote != null) Quote(quote)
+                    if (text != null) Words(text, mentions)
+                    below?.invoke()
                 }
             }
-            Box(Modifier.weight(1f), contentAlignment = if (own) Alignment.CenterEnd else Alignment.CenterStart) {
-                Box(
-                    Modifier.fillMaxWidth(WIDEST),
-                    contentAlignment = if (own) Alignment.CenterEnd else Alignment.CenterStart
-                ) {
-                    Bubble(own, follows, edgeToEdge, Modifier.presses(onLongPress, onDoublePress)) {
-                        above?.invoke()
-                        if (quote != null) Quote(quote)
-                        if (text != null) Words(text, mentions)
-                        below?.invoke()
-                    }
-                }
-            }
-            if (own && delivery == WorkplaceDelivery.Sending) {
-                Icon(
-                    painterResource(R.drawable.design_ic_schedule),
-                    contentDescription = stringResource(R.string.design_bubble_sending),
-                    modifier = Modifier.size(Sizes.iconTiny),
-                    tint = WorkplaceTheme.colours.textQuiet
-                )
-            }
+            if (ownDelivery == WorkplaceDelivery.Sending) Sending()
         }
-        if (own && delivery == WorkplaceDelivery.NotSent) NotSent(onRetry)
+        if (ownDelivery == WorkplaceDelivery.NotSent) NotSent(onRetry)
         if (reactions.isNotEmpty()) Reactions(reactions, onReaction, side, Modifier.padding(start = indent))
     }
 }
 
+/** Keeps the room of the face beside every message of a run, and shows it beside the last. */
+@Composable
+private fun FaceAtEnd(run: WorkplaceBubbleRun, face: @Composable () -> Unit) {
+    Box(Modifier.width(Sizes.faceSmall)) {
+        if (run == WorkplaceBubbleRun.Only || run == WorkplaceBubbleRun.Last) face()
+    }
+}
+
+/** Own messages lie at the end and others at the start; none is as wide as the page. */
+@Composable
+private fun OwnSide(own: Boolean, modifier: Modifier = Modifier, bubble: @Composable () -> Unit) {
+    val side = if (own) Alignment.CenterEnd else Alignment.CenterStart
+    Box(modifier, contentAlignment = side) {
+        Box(Modifier.fillMaxWidth(WIDEST), contentAlignment = side) { bubble() }
+    }
+}
+
+@Composable
+private fun Sending() {
+    Icon(
+        painterResource(R.drawable.design_ic_schedule),
+        contentDescription = stringResource(R.string.design_bubble_sending),
+        modifier = Modifier.size(Sizes.iconTiny),
+        tint = WorkplaceTheme.colours.textQuiet
+    )
+}
+
 @Composable
 private fun Header(sender: String?, time: String?, modifier: Modifier) {
+    if (sender == null && time == null) return
     Row(
         modifier = modifier.padding(bottom = Spacing.hair),
         horizontalArrangement = Arrangement.spacedBy(Spacing.small)
