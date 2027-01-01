@@ -44,14 +44,14 @@ fun WorkplaceSwitch(
             checkedIconColor = colours.action,
             uncheckedThumbColor = colours.textQuiet,
             uncheckedTrackColor = colours.fieldStrong,
-            uncheckedBorderColor = Color.Transparent,
+            uncheckedBorderColor = colours.textQuiet,
             uncheckedIconColor = colours.fieldStrong,
             disabledCheckedThumbColor = colours.onAction,
             disabledCheckedTrackColor = colours.action,
             disabledCheckedIconColor = colours.action,
             disabledUncheckedThumbColor = colours.textQuiet,
             disabledUncheckedTrackColor = colours.fieldStrong,
-            disabledUncheckedBorderColor = Color.Transparent,
+            disabledUncheckedBorderColor = colours.textQuiet,
             disabledUncheckedIconColor = colours.fieldStrong
         ),
         interactionSource = interactionSource

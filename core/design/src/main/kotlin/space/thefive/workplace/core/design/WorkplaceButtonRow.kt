@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,11 +28,18 @@ fun WorkplaceButtonRow(
     equalWidth: Boolean = true,
     primaryLoading: Boolean = false
 ) {
+    val size = if (equalWidth) WorkplaceButtonSize.OnSheet else WorkplaceButtonSize.OnPage
     val secondary: @Composable (Modifier) -> Unit = {
-        WorkplaceButton(text = secondaryText, onClick = onSecondary, modifier = it, kind = WorkplaceButtonKind.Quiet)
+        WorkplaceButton(
+            text = secondaryText,
+            onClick = onSecondary,
+            modifier = it,
+            kind = WorkplaceButtonKind.Quiet,
+            size = size
+        )
     }
     val primary: @Composable (Modifier) -> Unit = {
-        WorkplaceButton(text = primaryText, onClick = onPrimary, modifier = it, loading = primaryLoading)
+        WorkplaceButton(text = primaryText, onClick = onPrimary, modifier = it, size = size, loading = primaryLoading)
     }
     if (equalWidth) {
         EqualButtons(listOf(secondaryText, primaryText), secondary, primary, modifier)
@@ -56,9 +62,10 @@ private fun EqualButtons(
     primary: @Composable (Modifier) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val widest = widestWordWidth(words, MaterialTheme.typography.labelLarge)
+    val size = WorkplaceButtonSize.OnSheet
+    val widest = widestWordWidth(words, size.textStyle)
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (widest + WorkplaceButtonSize.Normal.side * 2 <= (maxWidth - Spacing.small) / 2) {
+        if (widest + size.side * 2 <= (maxWidth - Spacing.small) / 2) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.small)

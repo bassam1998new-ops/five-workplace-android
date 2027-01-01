@@ -11,9 +11,14 @@ object Spacing {
     val hair: Dp = 3.dp
     val tiny: Dp = 4.dp
     val small: Dp = 8.dp
+    val pill: Dp = 10.dp
     val medium: Dp = 12.dp
+
+    /** Beside the words of a small button, and of one on a page. */
+    val button: Dp = 14.dp
+    val wideButton: Dp = 18.dp
     val large: Dp = 16.dp
-    val page: Dp = 20.dp
+    val page: Dp = 16.dp
     val section: Dp = 28.dp
 }
 
@@ -23,15 +28,18 @@ object Sizes {
     val icon: Dp = 24.dp
     val iconSmall: Dp = 20.dp
     val iconTiny: Dp = 16.dp
-    val buttonSmall: Dp = 40.dp
-    val button: Dp = 52.dp
-    val buttonLarge: Dp = 60.dp
+    val buttonSmall: Dp = 36.dp
+    val buttonOnPage: Dp = 44.dp
+    val button: Dp = 48.dp
+    val buttonLarge: Dp = 52.dp
+    val buttonOnSheet: Dp = 54.dp
+    val iconButton: Dp = 40.dp
     val row: Dp = 68.dp
     val faceSmall: Dp = 34.dp
     val face: Dp = 50.dp
     val faceTiny: Dp = 28.dp
     val faceLarge: Dp = 132.dp
-    val pill: Dp = 26.dp
+    val pill: Dp = 24.dp
     val badge: Dp = 22.dp
     val line: Dp = 1.5.dp
     val dockLine: Dp = 62.dp
@@ -49,11 +57,12 @@ object Sizes {
     val wave: Dp = 20.dp
     val handleWidth: Dp = 36.dp
     val handleHeight: Dp = 4.5.dp
-    val menuRow: Dp = 50.dp
+    val menuRow: Dp = 44.dp
     val menuWidth: Dp = 210.dp
     val picture: Dp = 180.dp
     val dot: Dp = 10.dp
-    val chip: Dp = 36.dp
+    val chip: Dp = 32.dp
+    val chipIcon: Dp = 18.dp
     val check: Dp = 26.dp
     val checkDone: Dp = 30.dp
     val tabLine: Dp = 3.5.dp
@@ -108,8 +117,10 @@ object Sizes {
 
 /** Corner radii. */
 object Corners {
+    val none: Dp = 0.dp
     val tiny: Dp = 6.dp
     val optionInner: Dp = 8.dp
+    val chip: Dp = 10.dp
     val small: Dp = 12.dp
     val pressed: Dp = 14.dp
     val tile: Dp = 15.dp
@@ -122,7 +133,8 @@ object Corners {
     val card: Dp = 36.dp
     val project: Dp = 28.dp
     val hero: Dp = 40.dp
-    val sheet: Dp = 32.dp
+    val sheet: Dp = 28.dp
+    val dialog: Dp = 32.dp
 }
 
 internal val WorkplaceShapes = Shapes(

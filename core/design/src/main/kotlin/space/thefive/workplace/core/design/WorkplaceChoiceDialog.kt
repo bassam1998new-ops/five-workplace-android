@@ -41,7 +41,7 @@ fun WorkplaceChoiceDialog(
                 .padding(horizontal = Spacing.section)
                 .widthIn(max = Sizes.dialog)
                 .semantics { paneTitle = title },
-            shape = RoundedCornerShape(Corners.sheet),
+            shape = RoundedCornerShape(Corners.dialog),
             color = colours.sheet,
             contentColor = colours.text
         ) {

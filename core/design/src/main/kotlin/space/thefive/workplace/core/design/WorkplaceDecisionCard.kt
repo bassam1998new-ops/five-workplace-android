@@ -203,8 +203,7 @@ private fun MainAndOther(decision: WorkplaceDecision, onChoose: (WorkplaceDecisi
         WorkplaceButton(
             text = decision.mainAction,
             onClick = { onChoose(WorkplaceDecisionChoice.Main) },
-            modifier = modifier,
-            size = WorkplaceButtonSize.Large
+            modifier = modifier
         )
     }
     val otherAction = decision.otherAction
@@ -217,13 +216,12 @@ private fun MainAndOther(decision: WorkplaceDecision, onChoose: (WorkplaceDecisi
             text = otherAction,
             onClick = { onChoose(WorkplaceDecisionChoice.Other) },
             modifier = modifier,
-            kind = WorkplaceButtonKind.OnSoft,
-            size = WorkplaceButtonSize.Large
+            kind = WorkplaceButtonKind.OnSoft
         )
     }
     val word = widestWordWidth(listOf(otherAction, decision.mainAction), MaterialTheme.typography.labelLarge)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        if (word + Spacing.page * 2 <= (maxWidth - Spacing.small) / 2) {
+        if (word + WorkplaceButtonSize.Normal.side * 2 <= (maxWidth - Spacing.small) / 2) {
             Row(
                 modifier = Modifier.height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.small)

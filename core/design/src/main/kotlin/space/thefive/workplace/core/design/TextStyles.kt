@@ -29,6 +29,9 @@ internal val BigNumberStyle = style(72.sp, 72.sp, 700, (-3).sp)
 /** The number on a [WorkplaceBadge]. */
 internal val BadgeStyle = style(11.sp, 16.sp, 650)
 
+/** The words on a button at the foot of a page or a sheet. */
+internal val LargeButtonStyle = style(16.sp, 20.sp, 550)
+
 /** The text under the title of a page that holds only a message. */
 internal val LeadStyle = style(18.sp, 25.sp, 400)
 

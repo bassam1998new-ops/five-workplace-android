@@ -153,7 +153,7 @@ private fun ConversationHeader(values: ConversationValues, onOpen: () -> Unit) {
             ChatKind.Room -> stringResource(R.string.chat_room)
             ChatKind.Direct, ChatKind.Agent -> values.about
         },
-        picture = { ChatPictureOf(values.picture, values.kind, Sizes.buttonSmall) },
+        picture = { ChatPictureOf(values.picture, values.kind, Sizes.iconButton) },
         onOpen = onOpen
     )
 }

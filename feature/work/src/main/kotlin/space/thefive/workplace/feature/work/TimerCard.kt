@@ -37,7 +37,7 @@ internal fun TimerCard(values: TaskValues, onAction: (TaskPageAction) -> Unit, m
     val timer = values.task.timer
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = Spacing.large, vertical = Spacing.small),
-        shape = RoundedCornerShape(Corners.sheet),
+        shape = RoundedCornerShape(Corners.dialog),
         color = SoftColour.Butter.background,
         contentColor = SoftColour.Butter.content
     ) {

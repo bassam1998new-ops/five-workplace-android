@@ -35,10 +35,10 @@ fun WorkplacePill(
         modifier = modifier
             .background(
                 if (urgent) colours.urgent else colour?.background ?: colours.veil,
-                RoundedCornerShape(Corners.medium)
+                RoundedCornerShape(Corners.small)
             )
             .heightIn(min = Sizes.pill)
-            .padding(horizontal = Spacing.small, vertical = Spacing.tiny),
+            .padding(horizontal = Spacing.pill, vertical = Spacing.hair),
         horizontalArrangement = Arrangement.spacedBy(Spacing.tiny),
         verticalAlignment = Alignment.CenterVertically
     ) {

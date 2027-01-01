@@ -15,8 +15,10 @@ import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -35,9 +37,28 @@ import androidx.compose.ui.unit.Dp
 enum class WorkplaceButtonKind { Main, Quiet, Danger, OnSoft }
 
 enum class WorkplaceButtonSize(internal val height: Dp, internal val pressedCorner: Dp, internal val side: Dp) {
-    Small(Sizes.buttonSmall, Corners.pressed, Spacing.large),
-    Normal(Sizes.button, Corners.pressed, Spacing.page),
-    Large(Sizes.buttonLarge, Corners.medium, Spacing.page)
+    Small(Sizes.buttonSmall, Corners.pressed, Spacing.button),
+
+    /** On a page of settings or a page that holds only a message. */
+    OnPage(Sizes.buttonOnPage, Corners.pressed, Spacing.wideButton),
+    Normal(Sizes.button, Corners.pressed, Spacing.large),
+
+    /** At the foot of a page. */
+    Large(Sizes.buttonLarge, Corners.medium, Spacing.large),
+
+    /** Side by side at the end of a sheet with a choice. */
+    OnSheet(Sizes.buttonOnSheet, Corners.pressed, Spacing.wideButton);
+
+    /** These sizes lie on cards and sheets, where the lighter quiet colour would be lost. */
+    internal val strong: Boolean get() = this == OnPage || this == OnSheet
+
+    internal val textStyle: TextStyle
+        @Composable @ReadOnlyComposable
+        get() = when (this) {
+            Small -> MaterialTheme.typography.labelMedium
+            OnPage, Normal -> MaterialTheme.typography.labelLarge
+            Large, OnSheet -> LargeButtonStyle
+        }
 }
 
 /** How much is left of the colours of something that is off. */
@@ -59,7 +80,7 @@ fun WorkplaceButton(
     val colours = WorkplaceTheme.colours
     val (container, content) = when (kind) {
         WorkplaceButtonKind.Main -> colours.action to colours.onAction
-        WorkplaceButtonKind.Quiet -> colours.field to colours.text
+        WorkplaceButtonKind.Quiet -> (if (size.strong) colours.fieldStrong else colours.field) to colours.text
         WorkplaceButtonKind.Danger -> colours.urgent to colours.onUrgent
         WorkplaceButtonKind.OnSoft -> colours.veil to colours.onSoft
     }
@@ -86,11 +107,11 @@ fun WorkplaceButton(
             disabledContentColor = if (loading) content else content.faded()
         ),
         elevation = null,
-        contentPadding = PaddingValues(horizontal = size.side, vertical = Spacing.small),
+        contentPadding = PaddingValues(horizontal = size.side, vertical = Spacing.tiny),
         interactionSource = interactionSource
     ) {
         Box(contentAlignment = Alignment.Center) {
-            ButtonLabel(text, icon, Modifier.alpha(if (loading) 0f else 1f))
+            ButtonLabel(text, icon, Modifier.alpha(if (loading) 0f else 1f), size.textStyle)
             if (loading) Working(content)
         }
     }
