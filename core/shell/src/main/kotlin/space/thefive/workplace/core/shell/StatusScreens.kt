@@ -124,7 +124,7 @@ fun WorkplaceUnavailablePage(
                 primaryText = stringResource(R.string.shell_try_again),
                 onPrimary = onRetry,
                 equalWidth = false,
-                primaryLoading = retrying
+                primaryWorking = if (retrying) stringResource(DesignR.string.design_problem_retrying) else null
             )
         }
     }

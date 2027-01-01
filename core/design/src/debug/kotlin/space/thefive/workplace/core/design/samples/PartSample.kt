@@ -17,6 +17,7 @@ val partSamples: List<PartSample> = listOf(
     buttonSample,
     iconButtonSample,
     buttonGroupSample,
+    slidingChoiceSample,
     switchSample,
     decisionDeckSample,
     faceSample,
@@ -30,5 +31,9 @@ val partSamples: List<PartSample> = listOf(
     monthSample,
     composerSample,
     tagSample,
-    dropSample
-) + surfaceSamples
+    dropSample,
+    formSample,
+    signInSample,
+    moveSheetSample,
+    settingSample
+) + pickerSamples + surfaceSamples

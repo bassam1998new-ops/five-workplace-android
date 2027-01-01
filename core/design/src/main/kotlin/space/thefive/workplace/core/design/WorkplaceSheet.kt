@@ -1,10 +1,10 @@
 package space.thefive.workplace.core.design
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -26,6 +26,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -53,6 +57,7 @@ fun WorkplaceSheet(
     subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    footer: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     var shown by remember { mutableStateOf(open) }
@@ -98,13 +103,14 @@ fun WorkplaceSheet(
         Column(
             Modifier
                 .fillMaxWidth()
-                .then(if (height == WorkplaceSheetHeight.Tall) Modifier.fillMaxHeight() else Modifier)
+                .weight(1f, fill = height == WorkplaceSheetHeight.Tall)
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = Spacing.large)
         ) {
             if (title != null || subtitle != null) SheetHeader(title, subtitle, leading, trailing)
             CompositionLocalProvider(LocalBehindFace provides colours.sheet) { content() }
         }
+        if (footer != null) SheetFooter(footer)
     }
 }
 
@@ -140,6 +146,28 @@ private fun SheetHeader(
             }
         }
         trailing?.invoke()
+    }
+}
+
+/** Stays in place while the rest of the sheet scrolls and fades away above it. */
+@Composable
+private fun SheetFooter(content: @Composable () -> Unit) {
+    val sheet = WorkplaceTheme.colours.sheet
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .drawBehind {
+                val fade = Spacing.large.toPx()
+                val colours = listOf(sheet.copy(alpha = 0f), sheet)
+                drawRect(
+                    brush = Brush.verticalGradient(colours, startY = -fade, endY = 0f),
+                    topLeft = Offset(0f, -fade),
+                    size = Size(size.width, fade)
+                )
+            }
+            .padding(start = Spacing.page, end = Spacing.page, top = Spacing.tiny, bottom = Spacing.large)
+    ) {
+        content()
     }
 }
 

@@ -62,10 +62,10 @@ fun WorkplaceOptionRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = Sizes.row)
+                .heightIn(min = Sizes.touch)
                 .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
-                .padding(horizontal = Spacing.large, vertical = Spacing.medium),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
+                .padding(horizontal = Spacing.large, vertical = Spacing.rowGap),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.rowGap),
             verticalAlignment = Alignment.CenterVertically
         ) {
             leading?.invoke()

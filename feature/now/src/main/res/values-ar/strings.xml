@@ -36,6 +36,7 @@
     <string name="now_day_off">إجازة</string>
     <string name="now_day_hours">%1$s، %2$s</string>
     <string name="now_send_to">إرسال إلى %1$s</string>
+    <string name="now_sending">جارٍ الإرسال…</string>
     <string name="now_sent_to">أُرسلت إلى %1$s</string>
     <plurals name="now_need_you">
         <item quantity="zero">تنتظرك</item>

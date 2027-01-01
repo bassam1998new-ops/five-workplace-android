@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_form_full_name">Full name</string>
+    <string name="design_sample_form_person">Rana Fathy</string>
+    <string name="design_sample_form_email">Work email</string>
+    <string name="design_sample_form_email_wrong">rana@</string>
+    <string name="design_sample_form_email_problem">Write your work email</string>
+    <string name="design_sample_form_department">Department</string>
+    <string name="design_sample_form_team">Kitchen team</string>
+    <string name="design_sample_form_password">New password</string>
+    <string name="design_sample_form_secret">garden12</string>
+    <string name="design_sample_form_rule_letters">8 letters or more</string>
+    <string name="design_sample_form_rule_number">A number</string>
+    <string name="design_sample_form_rule_capital">A capital letter</string>
+    <string name="design_sample_form_code">Code</string>
+    <string name="design_sample_form_code_wrong">This code is wrong</string>
+    <string name="design_sample_form_company">Company code</string>
+    <string name="design_sample_form_join">Join</string>
+    <string name="design_sample_form_point_first">25 people lose access now.</string>
+    <string name="design_sample_form_point_second">The pictures are kept until 23 March, then they are deleted.</string>
+    <string name="design_sample_form_link">Export the pictures first</string>
+    <string name="design_sample_form_move_title">Move the guest list</string>
+    <string name="design_sample_form_move_todo">To do</string>
+    <string name="design_sample_form_move_doing">Doing</string>
+    <string name="design_sample_form_move_review">In review</string>
+    <string name="design_sample_form_move_done">All finished</string>
+    <string name="design_sample_form_move">Move</string>
+    <string name="design_sample_form_cancel">Cancel</string>
+</resources>

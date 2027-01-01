@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_sample_form_full_name">الاسم الكامل</string>
+    <string name="design_sample_form_person">رنا فتحي</string>
+    <string name="design_sample_form_email">بريد العمل</string>
+    <string name="design_sample_form_email_wrong">rana@</string>
+    <string name="design_sample_form_email_problem">كتابة بريد العمل</string>
+    <string name="design_sample_form_department">القسم</string>
+    <string name="design_sample_form_team">فريق المطبخ</string>
+    <string name="design_sample_form_password">كلمة المرور الجديدة</string>
+    <string name="design_sample_form_secret">garden12</string>
+    <string name="design_sample_form_rule_letters">8 أحرف أو أكثر</string>
+    <string name="design_sample_form_rule_number">رقم</string>
+    <string name="design_sample_form_rule_capital">حرف إنجليزي كبير</string>
+    <string name="design_sample_form_code">الرمز</string>
+    <string name="design_sample_form_code_wrong">الرمز غير صحيح</string>
+    <string name="design_sample_form_company">رمز الشركة</string>
+    <string name="design_sample_form_join">انضمام</string>
+    <string name="design_sample_form_point_first">يفقد 25 شخصًا الدخول الآن.</string>
+    <string name="design_sample_form_point_second">تبقى الصور حتى 23 مارس، ثم تُحذف.</string>
+    <string name="design_sample_form_link">تصدير الصور أولًا</string>
+    <string name="design_sample_form_move_title">نقل قائمة الضيوف</string>
+    <string name="design_sample_form_move_todo">لم تبدأ</string>
+    <string name="design_sample_form_move_doing">قيد التنفيذ</string>
+    <string name="design_sample_form_move_review">قيد المراجعة</string>
+    <string name="design_sample_form_move_done">اكتملت</string>
+    <string name="design_sample_form_move">نقل</string>
+    <string name="design_sample_form_cancel">إلغاء</string>
+</resources>

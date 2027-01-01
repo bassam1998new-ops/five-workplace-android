@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_problem_retry">إعادة المحاولة</string>
+    <string name="design_problem_retrying">جارٍ المحاولة…</string>
     <string name="design_bubble_sending">جارٍ الإرسال</string>
     <string name="design_bubble_not_sent">لم تُرسل. حاول مرة أخرى</string>
     <string name="design_bubble_options">خيارات الرسالة</string>
@@ -20,4 +21,8 @@
     <string name="design_voice_hold">اضغط مطولًا للتسجيل</string>
     <string name="design_send">إرسال</string>
     <string name="design_bubble_typing">%1$s يكتب الآن</string>
+    <string name="design_step">الخطوة %1$s من %2$s</string>
+    <string name="design_rule_met">تم</string>
+    <string name="design_rule_not_met">لم يكتمل</string>
+    <string name="design_or">أو</string>
 </resources>

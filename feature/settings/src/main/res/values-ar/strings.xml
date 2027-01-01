@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_connects">التطبيقات المتصلة</string>
+    <string name="settings_connects_company">The Five</string>
+    <string name="settings_connects_calendar">تقويمي</string>
+    <string name="settings_connects_agents">المساعدون</string>
+    <string name="settings_connects_ai">الذكاء الاصطناعي</string>
+
+    <string name="settings_google">تقويم Google</string>
+
+    <string name="settings_hr_connected">بيانات الأشخاص والإجازات والحضور من HR</string>
+    <string name="settings_hr_offer">الأشخاص والإجازات والحضور</string>
+    <!-- %s is a length of time, such as 2 min -->
+    <string name="settings_updated">حُدّث قبل %s</string>
+    <!-- %s is the name of an agent -->
+    <string name="settings_works_as">يعمل باسم %s</string>
+    <!-- %s is the last characters of a secret key -->
+    <string name="settings_key_ending">مفتاح ينتهي بـ %s</string>
+    <string name="settings_no_key">لا يوجد مفتاح بعد</string>
+
+    <string name="settings_connected">متصل</string>
+    <string name="settings_claude_connected">متصلة</string>
+    <string name="settings_not_connected">غير متصل</string>
+    <string name="settings_stopped">متوقفة</string>
+
+    <string name="settings_add">إضافة</string>
+    <string name="settings_add_key">إضافة مفتاح</string>
+    <string name="settings_connect">ربط</string>
+    <string name="settings_connect_again">إعادة الربط</string>
+    <string name="settings_google_signed_out">انتهت جلسة Google. الربط مطلوب من جديد.</string>
+</resources>

@@ -38,7 +38,7 @@ Settled by the frozen design, so do not ask again: Reports, making a meeting, bo
 | `core/design/` | Colours, text styles, sizes, motion and every part. The only place where such a value is typed |
 | `core/shell/` | Tabs, page history, sheets, the line above the bar, the offline sign, links by id |
 | `core/testing/` | The looks and checks that tests of parts and pages share |
-| `feature/*/` | One module per tab: views and view models only. A feature never depends on another feature |
+| `feature/*/` | One module per tab, and `settings` for the pages of the account and the company: views and view models only. A feature never depends on another feature |
 | `build-logic/` | The build rules every module shares |
 | `tooling/` | The checks that are not Gradle |
 

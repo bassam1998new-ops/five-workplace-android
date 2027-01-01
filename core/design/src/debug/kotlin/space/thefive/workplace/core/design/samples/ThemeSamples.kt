@@ -31,6 +31,7 @@ internal val colourSample = PartSample("colours") {
             colours.mint,
             colours.peach,
             colours.sky,
+            colours.skyPale,
             colours.lime,
             colours.cloud
         ).forEach { ColourRow(background = it, text = colours.onSoft) }

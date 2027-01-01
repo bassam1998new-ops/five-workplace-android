@@ -138,7 +138,7 @@ private fun SendHours(hours: HoursValues, onSend: () -> Unit) {
                 onClick = onSend,
                 modifier = Modifier.fillMaxWidth(),
                 size = WorkplaceButtonSize.Large,
-                loading = hours.sending
+                working = if (hours.sending) stringResource(R.string.now_sending) else null
             )
         }
     }

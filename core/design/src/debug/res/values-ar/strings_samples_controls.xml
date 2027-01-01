@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_sample_controls_save">حفظ</string>
+    <string name="design_sample_controls_saving">جارٍ الحفظ…</string>
+    <string name="design_sample_controls_not_ticked">غير محدد</string>
+    <string name="design_sample_controls_ticked">محدد</string>
+    <string name="design_sample_controls_locked">مقفل</string>
     <string name="design_sample_controls_cancel">ليس الآن</string>
     <string name="design_sample_controls_remove">إزالة الصورة</string>
     <string name="design_sample_controls_join">انضم إلى المكالمة</string>

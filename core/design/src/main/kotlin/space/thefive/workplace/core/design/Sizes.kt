@@ -10,16 +10,21 @@ object Spacing {
     val none: Dp = 0.dp
     val hair: Dp = 3.dp
     val tiny: Dp = 4.dp
+    val narrow: Dp = 6.dp
     val small: Dp = 8.dp
     val tag: Dp = 9.dp
     val pill: Dp = 10.dp
     val medium: Dp = 12.dp
+    val rowGap: Dp = 13.dp
 
     /** Beside the words of a small button, and of one on a page. */
     val button: Dp = 14.dp
+    val fieldVertical: Dp = 15.dp
     val wideButton: Dp = 18.dp
     val large: Dp = 16.dp
+    val fieldSide: Dp = 17.dp
     val page: Dp = 16.dp
+    val window: Dp = 24.dp
     val section: Dp = 28.dp
 }
 
@@ -38,12 +43,15 @@ object Sizes {
     val row: Dp = 68.dp
     val faceBar: Dp = 32.dp
     val faceSmall: Dp = 34.dp
+    val facePicked: Dp = 40.dp
     val face: Dp = 50.dp
     val faceTiny: Dp = 28.dp
     val faceLarge: Dp = 132.dp
     val pill: Dp = 24.dp
     val badge: Dp = 22.dp
     val line: Dp = 1.5.dp
+    val stroke: Dp = 2.dp
+    val focusRing: Dp = 3.dp
     val dockLine: Dp = 62.dp
     val choice: Dp = 44.dp
     val decisionCard: Dp = 376.dp
@@ -117,6 +125,10 @@ object Sizes {
     val radio: Dp = 22.dp
     val radioStroke: Dp = 2.5.dp
     val radioSelectedStroke: Dp = 7.dp
+    val settingRow: Dp = 58.dp
+    val digit: Dp = 66.dp
+    val step: Dp = 9.dp
+    val stepNow: Dp = 30.dp
     val bannerElevation: Dp = 8.dp
 }
 
@@ -125,6 +137,7 @@ object Corners {
     val none: Dp = 0.dp
     val tiny: Dp = 6.dp
     val optionInner: Dp = 8.dp
+    val tick: Dp = 9.dp
     val chip: Dp = 10.dp
     val small: Dp = 12.dp
     val pressed: Dp = 14.dp
@@ -135,6 +148,8 @@ object Corners {
     val snack: Dp = 16.dp
     val menu: Dp = 20.dp
     val bubble: Dp = 22.dp
+    val track: Dp = 26.dp
+    val splitOuter: Dp = 30.dp
     val card: Dp = 36.dp
     val project: Dp = 28.dp
     val hero: Dp = 40.dp

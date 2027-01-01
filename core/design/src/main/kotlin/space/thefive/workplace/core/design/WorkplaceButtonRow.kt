@@ -26,7 +26,7 @@ fun WorkplaceButtonRow(
     onPrimary: () -> Unit,
     modifier: Modifier = Modifier,
     equalWidth: Boolean = true,
-    primaryLoading: Boolean = false
+    primaryWorking: String? = null
 ) {
     val size = if (equalWidth) WorkplaceButtonSize.OnSheet else WorkplaceButtonSize.OnPage
     val secondary: @Composable (Modifier) -> Unit = {
@@ -39,10 +39,10 @@ fun WorkplaceButtonRow(
         )
     }
     val primary: @Composable (Modifier) -> Unit = {
-        WorkplaceButton(text = primaryText, onClick = onPrimary, modifier = it, size = size, loading = primaryLoading)
+        WorkplaceButton(text = primaryText, onClick = onPrimary, modifier = it, size = size, working = primaryWorking)
     }
     if (equalWidth) {
-        EqualButtons(listOf(secondaryText, primaryText), secondary, primary, modifier)
+        EqualButtons(listOf(secondaryText, primaryWorking ?: primaryText), secondary, primary, modifier)
     } else {
         FlowRow(
             modifier = modifier.fillMaxWidth(),

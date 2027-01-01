@@ -23,7 +23,7 @@ fun WorkplaceProblem(
             text = stringResource(R.string.design_problem_retry),
             onClick = onRetry,
             modifier = Modifier.padding(top = Spacing.medium),
-            loading = retrying
+            working = if (retrying) stringResource(R.string.design_problem_retrying) else null
         )
     }
 }

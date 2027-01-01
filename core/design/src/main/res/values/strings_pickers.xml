@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_set">Set</string>
+    <string name="design_cancel">Cancel</string>
+    <string name="design_pick_a_day">Pick a day</string>
+    <string name="design_search">Search</string>
+    <string name="design_nothing_with">Nothing with “%1$s”</string>
+    <string name="design_hour_later">Hour later</string>
+    <string name="design_hour_earlier">Hour earlier</string>
+    <string name="design_minutes_later">Minutes later</string>
+    <string name="design_minutes_earlier">Minutes earlier</string>
+</resources>

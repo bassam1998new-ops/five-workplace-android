@@ -12,6 +12,12 @@
     <string name="design_sample_event">مراجعة التصميم</string>
     <string name="design_sample_event_detail">2:00 إلى 2:30، غرفة الاجتماعات</string>
     <string name="design_sample_field">الاسم</string>
+    <string name="design_sample_field_normal">عادي</string>
+    <string name="design_sample_field_focus">تركيز</string>
+    <string name="design_sample_field_wrong">خطأ</string>
+    <string name="design_sample_field_off">متوقف</string>
+    <string name="design_sample_field_problem">أحرف إنجليزية صغيرة وأرقام وشرطات فقط.</string>
+    <string name="design_sample_field_bad">الموقع!</string>
     <string name="design_sample_more">طرق أخرى</string>
     <string name="design_sample_due">الاستحقاق</string>
 </resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_problem_retry">Try again</string>
+    <string name="design_problem_retrying">Trying…</string>
     <string name="design_bubble_sending">Sending</string>
     <string name="design_bubble_not_sent">Not sent. Try again</string>
     <string name="design_bubble_options">Message options</string>
@@ -17,4 +18,8 @@
     <string name="design_voice_hold">Hold to record</string>
     <string name="design_send">Send</string>
     <string name="design_bubble_typing">%1$s is writing</string>
+    <string name="design_step">Step %1$s of %2$s</string>
+    <string name="design_rule_met">Done</string>
+    <string name="design_rule_not_met">Not yet</string>
+    <string name="design_or">or</string>
 </resources>

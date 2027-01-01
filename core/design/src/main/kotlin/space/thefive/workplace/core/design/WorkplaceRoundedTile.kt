@@ -1,7 +1,9 @@
 package space.thefive.workplace.core.design
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +47,22 @@ fun WorkplaceAppTile(modifier: Modifier = Modifier, @DrawableRes icon: Int = R.d
         corner = Corners.tile,
         modifier = modifier
     )
+}
+
+/** The logo of another company on a white tile. The row says whose it is, so TalkBack skips the tile. */
+@Composable
+fun WorkplaceLogoTile(@DrawableRes logo: Int, modifier: Modifier = Modifier) {
+    val colours = WorkplaceTheme.colours
+    val shape = RoundedCornerShape(Corners.tile)
+    Box(
+        modifier
+            .size(Sizes.iconTile)
+            .background(colours.logoTile, shape)
+            .border(Sizes.line, colours.logoRing, shape),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(painterResource(logo), contentDescription = null, modifier = Modifier.size(Sizes.logo))
+    }
 }
 
 /** A soft translucent tile that sits inside a coloured top banner. */
