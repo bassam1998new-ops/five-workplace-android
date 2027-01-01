@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Fails on unfinished code, skipped tests, comments that say nothing, and design values typed outside core/design."""
+"""Fails on unfinished code, skipped tests, comments that say nothing, long files, unsafe nulls,
+features that need each other, and design values typed outside core/design.
+"""
 
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ SAMPLES = "tooling/samples/"
 SELF = {"tooling/source_check.py", "tooling/test_source_check.py"}
 CODE = {".kt", ".kts", ".java", ".xml", ".toml", ".properties", ".pro", ".yml", ".yaml", ".sh", ".py"}
 KOTLIN = {".kt", ".kts", ".java"}
+LONGEST_FILE = 400
 
 
 class Rule(NamedTuple):
@@ -39,6 +42,13 @@ RULES = [
     rule("comment-history", r"(?i)//\s*(changed|updated|added|removed|fixed|new:|old:)\b", KOTLIN),
     rule("comment-banner", r"//\s*[=\-*#]{4,}|/\*{4,}", KOTLIN),
     rule("commented-out-code", r"^\s*//\s*(val|var|fun|import|return|if \(|for \(|@\w+)\b.*[;){=]?\s*$", KOTLIN),
+    rule("unsafe-null", r"[\w)\]]!!", KOTLIN, not_in_tests=True),
+    rule(
+        "feature-needs-feature",
+        r"project\(\s*\":feature:|\bprojects\.feature\b",
+        KOTLIN,
+        only_under=("feature/", "core/", "build-logic/"),
+    ),
     rule(
         "design-value-in-page",
         r"\bColor\s*\(\s*(0x|red|\d)|\bColor\.(?!Transparent|Unspecified)[A-Z]\w+|\b\d+(\.\d+)?f?\.(dp|sp)\b"
@@ -70,6 +80,9 @@ def problems_in(path: str, text: str) -> list[str]:
         for number, line in enumerate(text.splitlines(), start=1):
             if check.pattern.search(line):
                 found.append(f"{path}:{number}: {check.name}: {line.strip()}")
+    length = len(text.splitlines())
+    if Path(path).suffix in KOTLIN and length > LONGEST_FILE:
+        found.append(f"{path}:{length}: long-file: more than {LONGEST_FILE} lines")
     return found
 
 

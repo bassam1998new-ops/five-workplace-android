@@ -102,7 +102,6 @@ private fun BoxScope.PiledCard(
     picture: (@Composable () -> Unit)?,
     content: @Composable () -> Unit
 ) {
-    val colours = WorkplaceTheme.colours
     val motion = MaterialTheme.motionScheme
     val place by animateFloatAsState(depth.toFloat(), motion.defaultSpatialSpec(), label = "depth")
     val contentAlpha by animateFloatAsState(
@@ -128,22 +127,9 @@ private fun BoxScope.PiledCard(
         }
     }
 
-    val pushedBack = Modifier.graphicsLayer {
-        transformOrigin = TransformOrigin(0.5f, 1f)
-        scaleX = 1f - SHRINK_PER_CARD * place
-        scaleY = 1f - SHRINK_PER_CARD * place
-        translationY = Sizes.deckStep.toPx() * place
-    }
+    val pushedBack = Modifier.pushedBack { place }
     if (depth > 0) {
-        Box(
-            Modifier
-                .matchParentSize()
-                .then(pushedBack)
-                .background(
-                    lerp(decision.tone.background, colours.shade, SHADE_PER_CARD * depth),
-                    RoundedCornerShape(Corners.card)
-                )
-        )
+        CardBehind(decision.tone, depth, Modifier.matchParentSize().then(pushedBack))
     } else {
         FrontCard(
             drag = drag,
@@ -173,6 +159,20 @@ private fun BoxScope.PiledCard(
             )
         }
     }
+}
+
+@Composable
+private fun CardBehind(tone: SoftColour, depth: Int, modifier: Modifier = Modifier) {
+    val colour = lerp(tone.background, WorkplaceTheme.colours.shade, SHADE_PER_CARD * depth)
+    Box(modifier.background(colour, RoundedCornerShape(Corners.card)))
+}
+
+/** Each card further back in the pile is a little smaller and lower; [place] may lie between two cards. */
+private fun Modifier.pushedBack(place: () -> Float): Modifier = graphicsLayer {
+    transformOrigin = TransformOrigin(0.5f, 1f)
+    scaleX = 1f - SHRINK_PER_CARD * place()
+    scaleY = 1f - SHRINK_PER_CARD * place()
+    translationY = Sizes.deckStep.toPx() * place()
 }
 
 /** Follows the finger, leans as it goes, names the action it is heading for and ticks once it is far enough. */

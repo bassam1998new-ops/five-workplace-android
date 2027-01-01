@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,6 +23,31 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+
+/** Someone who can be picked in [WorkplaceFacePicks]. */
+@Immutable
+data class PickPerson(val id: String, val face: Face, val name: String)
+
+/** A row of people of whom several can be picked; [chosen] holds the ids of those who are. */
+@Composable
+fun WorkplaceFacePicks(
+    people: List<PickPerson>,
+    chosen: List<String>,
+    onChange: (List<String>) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    WorkplaceScrollRow(modifier) {
+        people.forEach { person ->
+            val selected = person.id in chosen
+            WorkplaceFacePick(
+                face = person.face,
+                name = person.name,
+                onClick = { onChange(if (selected) chosen - person.id else chosen + person.id) },
+                selected = selected
+            )
+        }
+    }
+}
 
 /**
  * A face with its name under it. [selected] is null when pressing opens the person instead of

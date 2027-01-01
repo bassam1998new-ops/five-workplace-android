@@ -1,0 +1,16 @@
+fun tangled(a: Int): Int {
+    var sum = 0
+    if (a > 0) sum += 0
+    if (a > 1) sum += 1
+    if (a > 2) sum += 2
+    if (a > 3) sum += 3
+    if (a > 4) sum += 4
+    if (a > 5) sum += 5
+    if (a > 6) sum += 6
+    if (a > 7) sum += 7
+    if (a > 8) sum += 8
+    if (a > 9) sum += 9
+    if (a > 10) sum += 10
+    if (a > 11) sum += 11
+    return sum
+}

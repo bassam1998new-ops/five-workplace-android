@@ -1,0 +1,5 @@
+fun anything(text: String): Int = try {
+    text.toInt()
+} catch (error: Exception) {
+    throw IllegalArgumentException(text, error)
+}

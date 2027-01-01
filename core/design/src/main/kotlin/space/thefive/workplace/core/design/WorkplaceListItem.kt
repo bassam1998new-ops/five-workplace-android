@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialShapes
@@ -86,27 +87,6 @@ fun WorkplaceListItem(
 ) {
     val colours = WorkplaceTheme.colours
     val container = if (place == RowPlace.Plain) LocalBehindFace.current.takeOrElse { colours.page } else colours.bar
-    val rowColours = ListItemDefaults.segmentedColors(
-        containerColor = container,
-        contentColor = colours.text,
-        supportingContentColor = if (unread) colours.text else colours.textQuiet,
-        trailingContentColor = colours.textQuiet,
-        disabledContainerColor = container,
-        selectedContainerColor = colours.lilac,
-        selectedContentColor = colours.onSoft,
-        selectedSupportingContentColor = colours.onSoftQuiet,
-        selectedTrailingContentColor = colours.onSoftQuiet
-    )
-    val rest = place.shape
-    val pressed = RoundedCornerShape(Corners.medium)
-    val shapes = ListItemShapes(
-        shape = rest,
-        selectedShape = RoundedCornerShape(Corners.group),
-        pressedShape = pressed,
-        focusedShape = pressed,
-        hoveredShape = rest,
-        draggedShape = pressed
-    )
     val padding = PaddingValues(
         start = start,
         end = if (place == RowPlace.Plain) Spacing.page else Spacing.large,
@@ -117,37 +97,19 @@ fun WorkplaceListItem(
     val rowModifier = modifier
         .heightIn(min = Sizes.row)
         .semantics { if (unread) stateDescription = unreadWords }
-    val behind = if (selected == true) colours.lilac else container
     val leadingContent: (@Composable () -> Unit)? = leading?.let {
-        {
-            CompositionLocalProvider(LocalBehindFace provides behind) {
-                Box(Modifier.alpha(if (enabled) 1f else OFF_ALPHA)) {
-                    if (selected == true) SelectedMark() else it()
-                }
-            }
-        }
+        { Leading(behind = if (selected == true) colours.lilac else container, selected == true, enabled, it) }
     }
     val supporting: (@Composable () -> Unit)? =
         secondContent ?: secondLine?.let { { WorkplaceSecondLine(AnnotatedString(it), unread = unread) } }
-    val content: @Composable () -> Unit = {
-        TitleRow(marks) {
-            Text(
-                text = title,
-                color = if (done) colours.textQuiet else Color.Unspecified,
-                textDecoration = if (done) TextDecoration.LineThrough else null,
-                style = if (unread) {
-                    MaterialTheme.typography.titleMediumEmphasized
-                } else {
-                    MaterialTheme.typography.titleMedium
-                }
-            )
-        }
-    }
+    val content: @Composable () -> Unit = { TitleRow(marks) { Title(title, unread, done) } }
 
+    // Material has one row that can be selected and one that cannot, with the same arguments.
+    // jscpd:ignore-start
     if (selected == null) {
         SegmentedListItem(
             onClick = onClick,
-            shapes = shapes,
+            shapes = rowShapes(place),
             modifier = rowModifier,
             enabled = enabled,
             leadingContent = leadingContent,
@@ -156,7 +118,7 @@ fun WorkplaceListItem(
             verticalAlignment = Alignment.CenterVertically,
             onLongClick = longPress?.action,
             onLongClickLabel = longPress?.label,
-            colors = rowColours,
+            colors = rowColours(container, unread),
             contentPadding = padding,
             interactionSource = interactionSource,
             content = content
@@ -165,7 +127,7 @@ fun WorkplaceListItem(
         SegmentedListItem(
             selected = selected,
             onClick = onClick,
-            shapes = shapes,
+            shapes = rowShapes(place),
             modifier = rowModifier,
             enabled = enabled,
             leadingContent = leadingContent,
@@ -174,12 +136,65 @@ fun WorkplaceListItem(
             verticalAlignment = Alignment.CenterVertically,
             onLongClick = longPress?.action,
             onLongClickLabel = longPress?.label,
-            colors = rowColours,
+            colors = rowColours(container, unread),
             contentPadding = padding,
             interactionSource = interactionSource,
             content = content
         )
     }
+    // jscpd:ignore-end
+}
+
+@Composable
+private fun rowColours(container: Color, unread: Boolean): ListItemColors {
+    val colours = WorkplaceTheme.colours
+    return ListItemDefaults.segmentedColors(
+        containerColor = container,
+        contentColor = colours.text,
+        supportingContentColor = if (unread) colours.text else colours.textQuiet,
+        trailingContentColor = colours.textQuiet,
+        disabledContainerColor = container,
+        selectedContainerColor = colours.lilac,
+        selectedContentColor = colours.onSoft,
+        selectedSupportingContentColor = colours.onSoftQuiet,
+        selectedTrailingContentColor = colours.onSoftQuiet
+    )
+}
+
+private fun rowShapes(place: RowPlace): ListItemShapes {
+    val rest = place.shape
+    val pressed = RoundedCornerShape(Corners.medium)
+    return ListItemShapes(
+        shape = rest,
+        selectedShape = RoundedCornerShape(Corners.group),
+        pressedShape = pressed,
+        focusedShape = pressed,
+        hoveredShape = rest,
+        draggedShape = pressed
+    )
+}
+
+@Composable
+private fun Leading(behind: Color, selected: Boolean, enabled: Boolean, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalBehindFace provides behind) {
+        Box(Modifier.alpha(if (enabled) 1f else OFF_ALPHA)) {
+            if (selected) SelectedMark() else content()
+        }
+    }
+}
+
+@Composable
+private fun Title(text: String, unread: Boolean, done: Boolean) {
+    Text(
+        text = text,
+        color = if (done) WorkplaceTheme.colours.textQuiet else Color.Unspecified,
+        textDecoration = if (done) TextDecoration.LineThrough else null,
+        style = if (unread) {
+            MaterialTheme.typography.titleMediumEmphasized
+        } else {
+            MaterialTheme.typography.titleMedium
+        }
+    )
 }
 
 internal val RowPlace.shape: RoundedCornerShape

@@ -1,0 +1,5 @@
+fun quiet(text: String): Int? = try {
+    text.toInt()
+} catch (error: IllegalStateException) {
+    null
+}

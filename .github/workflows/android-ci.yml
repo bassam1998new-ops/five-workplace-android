@@ -31,6 +31,10 @@ jobs:
         run: python3 tooling/test_release_check.py
       - name: Check the source
         run: python3 tooling/source_check.py
+      - name: Prove the clean code check
+        run: python3 tooling/test_clean_code.py
+      - name: Find tangled functions, swallowed errors, unused and copied code
+        run: python3 tooling/clean_code.py
       - name: Prove the shared colour check
         run: python3 tooling/test_shared_colours_check.py
       - name: Compare the brand colours with the other apps

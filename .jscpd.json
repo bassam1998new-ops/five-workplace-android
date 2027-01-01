@@ -1,0 +1,10 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "mode": "mild",
+  "threshold": 0,
+  "format": ["kotlin"],
+  "ignorePattern": ["import [^\\n]+"],
+  "ignore": ["**/build/**"],
+  "reporters": ["console"]
+}

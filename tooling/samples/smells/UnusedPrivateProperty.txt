@@ -1,0 +1,3 @@
+class Holder {
+    private val forgotten = 1
+}
